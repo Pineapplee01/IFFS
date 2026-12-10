@@ -13,9 +13,6 @@
 *.pdf
 *.zip
 
-# 代码副本（与 gb_feature_selection / CFS-main 重复）
-refs_code/
-
 # Python
 __pycache__/
 *.py[cod]

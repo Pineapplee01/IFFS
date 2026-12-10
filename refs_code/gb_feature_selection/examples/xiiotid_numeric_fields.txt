@@ -1,0 +1,10 @@
+# Example conservative network-field allowlist; source CSV releases may have spelling variants.
+# Match the local CSV header exactly; never include other labels or externally generated alerts.
+Duration
+Scr_bytes
+Des_bytes
+Scr_pkts
+Des_pkts
+Scr_ip_bytes
+Des_ip_bytes
+missed_bytes

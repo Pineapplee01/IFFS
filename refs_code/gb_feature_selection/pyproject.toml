@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustlab-gbfs"
+version = "0.1.0"
+description = "Granular-ball conditional-gain feature selection for multiclass industrial flow benchmarks"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3","pandas>=2,<4","scipy>=1.10,<2","scikit-learn>=1.3,<2","threadpoolctl>=3.1,<4","joblib>=1.3,<2"]
+
+[tool.setuptools]
+packages = ["gbfs"]
+py-modules = ["data_io"]

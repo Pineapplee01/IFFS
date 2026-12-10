@@ -1,0 +1,257 @@
+{
+  "format_version": 1,
+  "synthetic": true,
+  "source_file": "synthetic_flows.csv",
+  "source_sha256": "30c22808d8f0b8b57330e771615dcf768ada9a6a6fd9ea3d016259587973f7e4",
+  "source_rows": 2400,
+  "excluded_rows": 0,
+  "split_mode": "stratified",
+  "seed": 42,
+  "id_column": "record_id",
+  "time_column": null,
+  "group_column": null,
+  "external_splits_sha256": null,
+  "role_id_hashes": {
+    "train": "6faf3a649e00c1a8cc7465450547f1d4e7a49143f3abb6bc75bd0c177107e964",
+    "val": "50bf781247196de3f44c1a9f6a4f4063f16a1869a4c81a4b30a7e2aa8f047674",
+    "test": "04d6e5968a2c9ff2ccb92ea351361d9ac421c403dff2df4b86d350882c642831"
+  },
+  "session_overlap_checked": false,
+  "encoded_vector_match_train_fraction": {
+    "val": 0.0,
+    "test": 0.0
+  },
+  "offline_class_counts": {
+    "train": {
+      "normal": 634,
+      "command_sim": 173,
+      "flood_sim": 273,
+      "scan_sim": 360
+    },
+    "val": {
+      "normal": 169,
+      "command_sim": 46,
+      "flood_sim": 73,
+      "scan_sim": 96
+    },
+    "test": {
+      "normal": 253,
+      "command_sim": 69,
+      "flood_sim": 110,
+      "scan_sim": 144
+    }
+  },
+  "class_names": [
+    "normal",
+    "command_sim",
+    "flood_sim",
+    "scan_sim"
+  ],
+  "normal_id": 0,
+  "feature_names": [
+    "duration_s",
+    "packet_count",
+    "avg_packet_bytes",
+    "gap_cv",
+    "burst_fraction",
+    "up_fraction",
+    "up_bytes",
+    "down_bytes",
+    "packet_rate",
+    "payload_fraction",
+    "duration_ms_copy",
+    "jitter_related",
+    "unrelated_1",
+    "unrelated_2",
+    "unrelated_3",
+    "unrelated_4",
+    "unrelated_5",
+    "unrelated_6"
+  ],
+  "feature_origins": {
+    "duration_s": "duration_s",
+    "packet_count": "packet_count",
+    "avg_packet_bytes": "avg_packet_bytes",
+    "gap_cv": "gap_cv",
+    "burst_fraction": "burst_fraction",
+    "up_fraction": "up_fraction",
+    "up_bytes": "up_bytes",
+    "down_bytes": "down_bytes",
+    "packet_rate": "packet_rate",
+    "payload_fraction": "payload_fraction",
+    "duration_ms_copy": "duration_ms_copy",
+    "jitter_related": "jitter_related",
+    "unrelated_1": "unrelated_1",
+    "unrelated_2": "unrelated_2",
+    "unrelated_3": "unrelated_3",
+    "unrelated_4": "unrelated_4",
+    "unrelated_5": "unrelated_5",
+    "unrelated_6": "unrelated_6"
+  },
+  "train_preprocessing": {
+    "duration_s": {
+      "kind": "numeric",
+      "median": 0.9389107485,
+      "scale": 0.8737046767500001,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "packet_count": {
+      "kind": "numeric",
+      "median": 9.0,
+      "scale": 9.0,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "avg_packet_bytes": {
+      "kind": "numeric",
+      "median": 168.7624765,
+      "scale": 118.06060575000001,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "gap_cv": {
+      "kind": "numeric",
+      "median": 1.071748705,
+      "scale": 0.750152852,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "burst_fraction": {
+      "kind": "numeric",
+      "median": 0.378326811,
+      "scale": 0.29240052950000006,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "up_fraction": {
+      "kind": "numeric",
+      "median": 0.5161404545,
+      "scale": 0.217716087,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "up_bytes": {
+      "kind": "numeric",
+      "median": 769.8985895000001,
+      "scale": 1546.0863255,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "down_bytes": {
+      "kind": "numeric",
+      "median": 652.9317475,
+      "scale": 1010.34992675,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "packet_rate": {
+      "kind": "numeric",
+      "median": 11.48456545,
+      "scale": 12.581494657499997,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "payload_fraction": {
+      "kind": "numeric",
+      "median": 0.5321099819999999,
+      "scale": 0.21088924324999997,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "duration_ms_copy": {
+      "kind": "numeric",
+      "median": 938.9107485,
+      "scale": 873.7046767499999,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "jitter_related": {
+      "kind": "numeric",
+      "median": 1.0788636349999998,
+      "scale": 0.7682971077499999,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "unrelated_1": {
+      "kind": "numeric",
+      "median": 0.03204975555,
+      "scale": 1.297789534,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "unrelated_2": {
+      "kind": "numeric",
+      "median": 0.0282113381,
+      "scale": 1.2842959029999998,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "unrelated_3": {
+      "kind": "numeric",
+      "median": 0.03206495495,
+      "scale": 1.38869694725,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "unrelated_4": {
+      "kind": "numeric",
+      "median": 0.02559840735,
+      "scale": 1.3664001805,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "unrelated_5": {
+      "kind": "numeric",
+      "median": 0.00226846414,
+      "scale": 1.3491939535,
+      "clip": [
+        -8,
+        8
+      ]
+    },
+    "unrelated_6": {
+      "kind": "numeric",
+      "median": -0.03176148205,
+      "scale": 1.3736076025,
+      "clip": [
+        -8,
+        8
+      ]
+    }
+  },
+  "dropped_train_constant_or_empty": [],
+  "bundle_sha256": "c90254918357343c83da88c14782510b6998fabafedc4f61495d0ff1e713fe39"
+}
