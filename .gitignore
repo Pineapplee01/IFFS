@@ -13,6 +13,52 @@
 *.pdf
 *.zip
 
+# 大文件：压缩归档
+*.tar
+*.tar.gz
+*.tgz
+*.tbz2
+*.7z
+*.rar
+*.gz
+*.bz2
+*.xz
+
+# 大文件：数组与表格二进制
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.parquet
+*.feather
+*.arrow
+
+# 大文件：模型权重
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
+
+# 大文件：数据库与转储
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# 原始数据与运行产物目录（锚定仓库根，避免误伤参考代码内的同名目录）
+/data/
+/raw/
+/rawdata/
+/outputs/
+/runs/
+/work/
+/checkpoints/
+
 # Python
 __pycache__/
 *.py[cod]
