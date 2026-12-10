@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+._*
+
+# Git 本地配置（含凭据，禁止入库）
+.git/config
+.git/config.local
+
+# WorkBuddy 运行时数据
+.workbuddy/
+
+# 大体积原始资料，不入库
+*.pdf
+*.zip
+
+# 代码副本（与 gb_feature_selection / CFS-main 重复）
+refs_code/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
