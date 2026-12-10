@@ -1,0 +1,14 @@
+1.dataset：存放数据集的文件夹
+2.record_data：记录实验数据集的文件夹(暂时为空)
+3.image：记录实验图片的文件夹(暂时为空)
+4.relative_probabily_density：RPD-Learning算法实现
+5.Accuracy_on_synthetic_data.py：在人造数据集、不同噪声率下，准确率对比
+6.draw_rpd.py：画出每个样本点的RPD值，并且标出显著性噪声以及非显著性噪声
+7.kernel_hinge_loss.py：在UCI数据集上，并且用kernel_SVM方法进行准确率对比
+8.linear_hinge_loss.py：在UCI数据集上，并且用linear_SVM方法进行准确率对比
+9.kernel_logistic_loss.py：在UCI数据集上，并且用kernel_LR方法进行准确率对比
+10.linear_logistic_loss.py：在UCI数据集上，并且用linear_LR方法进行准确率对比
+11.kliep.py：KLIEP方法，用于计算密度比
+12.relative_density：简称RD，计算相对密度
+13.RPD.py：计算相对概率密度
+14.tools.py：添加翻转噪声；导入数据集；实现IW(importance reweighting)方法

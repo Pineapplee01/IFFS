@@ -1,0 +1,1039 @@
+{
+ "shape": [
+  820834,
+  68
+ ],
+ "placeholder_counts": {
+  "Date": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 331
+  },
+  "Timestamp": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 297
+  },
+  "Scr_IP": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Scr_port": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Des_IP": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Des_port": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Protocol": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Service": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Duration": {
+   "n_dash": 75761,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Scr_bytes": {
+   "n_dash": 223871,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Des_bytes": {
+   "n_dash": 223871,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Conn_state": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "missed_bytes": {
+   "n_dash": 154,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "is_syn_only": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Is_SYN_ACK": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "is_pure_ack": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "is_with_payload": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "FIN or RST": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Bad_checksum": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "is_SYN_with_RST": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Scr_pkts": {
+   "n_dash": 152743,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Scr_ip_bytes": {
+   "n_dash": 152743,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Des_pkts": {
+   "n_dash": 152743,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Des_ip_bytes": {
+   "n_dash": 152743,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "anomaly_alert": {
+   "n_dash": 154,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "total_bytes": {
+   "n_dash": 223872,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "total_packet": {
+   "n_dash": 152743,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "paket_rate": {
+   "n_dash": 223871,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "byte_rate": {
+   "n_dash": 223871,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Scr_packts_ratio": {
+   "n_dash": 152743,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Des_pkts_ratio": {
+   "n_dash": 152743,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Scr_bytes_ratio": {
+   "n_dash": 223872,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Des_bytes_ratio": {
+   "n_dash": 223872,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_user_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_user_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_nice_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_nice_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_system_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_system_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_iowait_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_iowait_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_ideal_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_ideal_time": {
+   "n_dash": 480,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_tps": {
+   "n_dash": 492,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_tps": {
+   "n_dash": 492,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_rtps": {
+   "n_dash": 492,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_rtps": {
+   "n_dash": 492,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_wtps": {
+   "n_dash": 492,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_wtps": {
+   "n_dash": 492,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_ldavg_1": {
+   "n_dash": 526,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_ldavg_1": {
+   "n_dash": 526,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_kbmemused": {
+   "n_dash": 479,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_kbmemused": {
+   "n_dash": 479,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_num_Proc/s": {
+   "n_dash": 479,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Std_num_proc/s": {
+   "n_dash": 479,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Avg_num_cswch/s": {
+   "n_dash": 479,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "std_num_cswch/s": {
+   "n_dash": 479,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "OSSEC_alert": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "OSSEC_alert_level": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Login_attempt": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Succesful_login": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "File_activity": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "Process_activity": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "read_write_physical.process": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "is_privileged": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "class1": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "class2": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  },
+  "class3": {
+   "n_dash": 0,
+   "n_empty": 0,
+   "n_na": 0
+  }
+ },
+ "columns_containing_dash": {
+  "total_bytes": 223872,
+  "Scr_bytes_ratio": 223872,
+  "Des_bytes_ratio": 223872,
+  "Scr_bytes": 223871,
+  "Des_bytes": 223871,
+  "paket_rate": 223871,
+  "byte_rate": 223871,
+  "Scr_pkts": 152743,
+  "Scr_ip_bytes": 152743,
+  "Des_pkts": 152743,
+  "Des_ip_bytes": 152743,
+  "total_packet": 152743,
+  "Scr_packts_ratio": 152743,
+  "Des_pkts_ratio": 152743,
+  "Duration": 75761,
+  "Avg_ldavg_1": 526,
+  "Std_ldavg_1": 526,
+  "Avg_tps": 492,
+  "Std_tps": 492,
+  "Avg_rtps": 492,
+  "Std_rtps": 492,
+  "Avg_wtps": 492,
+  "Std_wtps": 492,
+  "Avg_user_time": 480,
+  "Std_user_time": 480,
+  "Avg_nice_time": 480,
+  "Std_nice_time": 480,
+  "Avg_system_time": 480,
+  "Std_system_time": 480,
+  "Avg_iowait_time": 480,
+  "Std_iowait_time": 480,
+  "Avg_ideal_time": 480,
+  "Std_ideal_time": 480,
+  "Avg_kbmemused": 479,
+  "Std_kbmemused": 479,
+  "Avg_num_Proc/s": 479,
+  "Std_num_proc/s": 479,
+  "Avg_num_cswch/s": 479,
+  "std_num_cswch/s": 479,
+  "missed_bytes": 154,
+  "anomaly_alert": 154
+ },
+ "unparsable_numeric_cells": {
+  "Scr_ip_bytes": 1,
+  "byte_rate": 1,
+  "Avg_user_time": 20,
+  "Avg_system_time": 5,
+  "Std_system_time": 5,
+  "Avg_iowait_time": 5,
+  "Std_iowait_time": 5,
+  "Avg_kbmemused": 634,
+  "Std_kbmemused": 634,
+  "Timestamp": 154
+ },
+ "constant_columns": [
+  "Bad_checksum",
+  "is_SYN_with_RST"
+ ],
+ "near_deterministic_features": [
+  [
+   "Scr_IP",
+   0.9896,
+   36
+  ],
+  [
+   "OSSEC_alert_level",
+   0.9161,
+   6
+  ]
+ ],
+ "ossec_level_by_class1": {
+  "BruteForce": {
+   "0": 22735,
+   "10": 1706,
+   "3": 0,
+   "4": 0,
+   "5": 22800,
+   "6": 0
+  },
+  "C&C": {
+   "0": 2863,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "Dictionary": {
+   "0": 1390,
+   "10": 195,
+   "3": 0,
+   "4": 0,
+   "5": 987,
+   "6": 0
+  },
+  "Discovering_resources": {
+   "0": 23148,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "Exfiltration": {
+   "0": 22134,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "Fake_notification": {
+   "0": 28,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "False_data_injection": {
+   "0": 5094,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "Generic_scanning": {
+   "0": 50277,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "MQTT_cloud_broker_subscription": {
+   "0": 23524,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "MitM": {
+   "0": 117,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "Modbus_register_reading": {
+   "0": 5953,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "Normal": {
+   "0": 419303,
+   "10": 0,
+   "3": 517,
+   "4": 4,
+   "5": 1593,
+   "6": 0
+  },
+  "RDOS": {
+   "0": 141261,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "Reverse_shell": {
+   "0": 1016,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "Scanning_vulnerability": {
+   "0": 38643,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 13000,
+   "6": 1209
+  },
+  "TCP Relay": {
+   "0": 2119,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "crypto-ransomware": {
+   "0": 458,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  },
+  "fuzzing": {
+   "0": 1309,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 4,
+   "6": 0
+  },
+  "insider_malcious": {
+   "0": 17447,
+   "10": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  }
+ },
+ "host_resource_columns": [
+  "Avg_user_time",
+  "Std_user_time",
+  "Avg_nice_time",
+  "Std_nice_time",
+  "Avg_system_time",
+  "Std_system_time",
+  "Avg_iowait_time",
+  "Std_iowait_time",
+  "Avg_ideal_time",
+  "Std_ideal_time",
+  "Avg_tps",
+  "Std_tps",
+  "Avg_rtps",
+  "Std_rtps",
+  "Avg_wtps",
+  "Std_wtps",
+  "Avg_ldavg_1",
+  "Std_ldavg_1",
+  "Avg_kbmemused",
+  "Std_kbmemused",
+  "Avg_num_Proc/s",
+  "Std_num_proc/s",
+  "Avg_num_cswch/s",
+  "std_num_cswch/s"
+ ],
+ "n_host_resource_columns": 24,
+ "time": {
+  "n_date_unparsed": 332,
+  "n_ts_missing": 451,
+  "n_date_ts_day_mismatch": 201582,
+  "date_min": "2019-12-12",
+  "date_max": "2020-03-27",
+  "ts_min_iso": "2019-05-09 09:39:16",
+  "ts_max_iso": "2020-03-07 08:30:03",
+  "mismatch_examples": [
+   {
+    "Date": "13/01/2020",
+    "Timestamp": "1578871873",
+    "class1": "Normal"
+   },
+   {
+    "Date": "9/01/2020",
+    "Timestamp": "1578522486",
+    "class1": "Normal"
+   },
+   {
+    "Date": "27/02/2020",
+    "Timestamp": "1582757640",
+    "class1": "Normal"
+   },
+   {
+    "Date": "16/12/2019",
+    "Timestamp": "1576452612",
+    "class1": "Normal"
+   },
+   {
+    "Date": "12/12/2019",
+    "Timestamp": "1576100087",
+    "class1": "Normal"
+   }
+  ]
+ },
+ "vc_Protocol": {
+  "tcp": 422334,
+  "udp": 395620,
+  "icmp": 2726,
+  "?": 154
+ },
+ "vc_Service": {
+  "http": 237738,
+  "dns": 222713,
+  "coap": 167236,
+  "other": 83699,
+  "websocket": 58462,
+  "mqtt": 17121,
+  "https": 9517,
+  "modbus": 6525,
+  "smtp": 5322,
+  "ssh": 5040,
+  "private": 3607,
+  "simple_service_discovery": 1645,
+  "netbios-ns": 1256,
+  "echo": 642,
+  "imap": 165,
+  "dhcp": 91,
+  "mysql": 55
+ },
+ "vc_Conn_state": {
+  "1": 699041,
+  "0": 121793
+ },
+ "vc_anomaly_alert": {
+  "FALSE": 740250,
+  "TRUE": 80430,
+  "-": 154
+ },
+ "vc_OSSEC_alert": {
+  "0": 778819,
+  "1": 42015
+ },
+ "class1_x_service": {
+  "BruteForce": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 47241,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 0,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "C&C": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 1831,
+   "echo": 0,
+   "http": 0,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 1032,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "Dictionary": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 0,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 0,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 2572,
+   "websocket": 0
+  },
+  "Discovering_resources": {
+   "coap": 13147,
+   "dhcp": 1,
+   "dns": 9975,
+   "echo": 1,
+   "http": 0,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 24,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "Exfiltration": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 1,
+   "http": 22130,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 3,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "Fake_notification": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 0,
+   "https": 0,
+   "imap": 17,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 0,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 11,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "False_data_injection": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 0,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 5094,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 0,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "Generic_scanning": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 58,
+   "echo": 0,
+   "http": 93,
+   "https": 52,
+   "imap": 63,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 40,
+   "netbios-ns": 0,
+   "other": 46573,
+   "private": 2626,
+   "simple_service_discovery": 60,
+   "smtp": 39,
+   "ssh": 673,
+   "websocket": 0
+  },
+  "MQTT_cloud_broker_subscription": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 5867,
+   "https": 5867,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 11790,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 0,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "MitM": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 117,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 0,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "Modbus_register_reading": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 0,
+   "https": 0,
+   "imap": 0,
+   "modbus": 5953,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 0,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "Normal": {
+   "coap": 13223,
+   "dhcp": 86,
+   "dns": 210342,
+   "echo": 632,
+   "http": 131784,
+   "https": 3586,
+   "imap": 73,
+   "modbus": 568,
+   "mqtt": 233,
+   "mysql": 3,
+   "netbios-ns": 1250,
+   "other": 4164,
+   "private": 535,
+   "simple_service_discovery": 1573,
+   "smtp": 3571,
+   "ssh": 586,
+   "websocket": 49208
+  },
+  "RDOS": {
+   "coap": 140866,
+   "dhcp": 0,
+   "dns": 391,
+   "echo": 0,
+   "http": 0,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 4,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "Reverse_shell": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 0,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 1010,
+   "private": 6,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "Scanning_vulnerability": {
+   "coap": 0,
+   "dhcp": 4,
+   "dns": 116,
+   "echo": 8,
+   "http": 13012,
+   "https": 12,
+   "imap": 12,
+   "modbus": 4,
+   "mqtt": 4,
+   "mysql": 12,
+   "netbios-ns": 4,
+   "other": 30001,
+   "private": 440,
+   "simple_service_discovery": 12,
+   "smtp": 12,
+   "ssh": 1209,
+   "websocket": 7990
+  },
+  "TCP Relay": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 0,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 734,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 1385,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "crypto-ransomware": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 0,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 154,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 304,
+   "ssh": 0,
+   "websocket": 0
+  },
+  "fuzzing": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 47,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 2,
+   "other": 0,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 1264
+  },
+  "insider_malcious": {
+   "coap": 0,
+   "dhcp": 0,
+   "dns": 0,
+   "echo": 0,
+   "http": 17447,
+   "https": 0,
+   "imap": 0,
+   "modbus": 0,
+   "mqtt": 0,
+   "mysql": 0,
+   "netbios-ns": 0,
+   "other": 0,
+   "private": 0,
+   "simple_service_discovery": 0,
+   "smtp": 0,
+   "ssh": 0,
+   "websocket": 0
+  }
+ },
+ "n_duplicate_rows": 6222,
+ "n_duplicate_rows_ignoring_labels": 6222
+}

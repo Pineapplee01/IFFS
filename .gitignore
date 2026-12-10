@@ -1,65 +1,30 @@
-# macOS
+# ============================================================
+# IFFS 仓库忽略规则
+# 设计原则：按"文件类型/体积"忽略，不整目录屏蔽。
+#   - datasets/   仅保留目录骨架（.gitkeep），数据文件全部不入库
+#   - references/ 保留源码与说明，仅忽略其中的 pdf/rar/zip 等大文件
+#   - utils/      完整入库，仅忽略其中的压缩包与二进制数据
+# ============================================================
+
+# ---------- 系统文件 ----------
 .DS_Store
 ._*
+Thumbs.db
+desktop.ini
 
-# Git 本地配置（含凭据，禁止入库）
+# ---------- 本地配置与运行时（含凭据，禁止入库） ----------
 .git/config
 .git/config.local
-
-# WorkBuddy 运行时数据
+# 为规避"嵌套仓库"限制而被临时改名的 .git 目录
+.git.bak/
 .workbuddy/
+.workbuddy-ai/
 
-# 大体积原始资料，不入库
-*.pdf
-*.zip
+# ---------- IDE ----------
+.idea/
+.vscode/
 
-# 大文件：压缩归档
-*.tar
-*.tar.gz
-*.tgz
-*.tbz2
-*.7z
-*.rar
-*.gz
-*.bz2
-*.xz
-
-# 大文件：数组与表格二进制
-*.npy
-*.npz
-*.pkl
-*.pickle
-*.joblib
-*.h5
-*.hdf5
-*.parquet
-*.feather
-*.arrow
-
-# 大文件：模型权重
-*.pt
-*.pth
-*.ckpt
-*.onnx
-*.safetensors
-*.bin
-
-# 大文件：数据库与转储
-*.db
-*.sqlite
-*.sqlite3
-*.dump
-
-# 原始数据与运行产物目录（锚定仓库根，避免误伤参考代码内的同名目录）
-/data/
-/raw/
-/rawdata/
-/outputs/
-/runs/
-/work/
-/checkpoints/
-
-# Python
+# ---------- Python ----------
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -68,8 +33,59 @@ venv/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# 本地数据与参考实现（体积大，不入库）
-datasets/
-references/
-utils/
-.workbuddy-ai/
+# ---------- 大文件：文档与压缩归档 ----------
+*.pdf
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.tbz2
+*.gz
+*.bz2
+*.xz
+
+# ---------- 大文件：数组与表格二进制 ----------
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.mat
+*.parquet
+*.feather
+*.arrow
+
+# ---------- 大文件：模型权重 ----------
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
+
+# ---------- 大文件：数据库与转储 ----------
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# ---------- 原始数据与运行产物（锚定仓库根，避免误伤参考代码内的同名目录） ----------
+/data/
+/raw/
+/rawdata/
+/outputs/
+/runs/
+/work/
+/checkpoints/
+
+# ---------- 数据集：保留目录骨架，文件不入库 ----------
+# 先忽略全部内容，再放行所有目录与 .gitkeep 占位文件，
+# 从而在仓库中保留 datasets/ 的层级结构而不提交任何数据文件。
+/datasets/**
+!/datasets/
+!/datasets/**/
+!/datasets/**/.gitkeep
