@@ -21,3 +21,9 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .pytest_cache/
+
+# 本地数据与参考实现（体积大，不入库）
+datasets/
+references/
+utils/
+.workbuddy-ai/
