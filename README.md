@@ -114,10 +114,12 @@ S_{t+1}=S_t\cup\{a_{t+1}\},
 │   ├── scripts/                  冒烟与报表脚本
 │   ├── docs/DATA.md              数据接入说明
 │   └── verified/                 已验证运行产物与测试日志
-├── datasets/                     本地数据（不入库）
-├── references/                   参考文献代码（不入库）
-└── utils/                        上游参考实现（不入库）
+├── datasets/                     数据集目录骨架（仅 .gitkeep 入库，数据文件忽略）
+├── references/                   参考文献源码（入库，仅忽略 pdf/rar/zip）
+└── utils/                        上游参考实现（入库，仅忽略压缩包与二进制）
 ```
+
+忽略策略按文件类型而非目录生效：`datasets/` 只提交 15 个 `.gitkeep` 占位以保留层级，11 GB 数据文件不入库；`references/`、`utils/` 的源码正常入库，仅排除 `pdf`、`rar`、`zip`、`npy`、`mat` 等大体积二进制。规则全文见 `.gitignore`。
 
 ---
 
