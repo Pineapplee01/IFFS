@@ -1,0 +1,26 @@
+{
+  "kind": "synthetic_offline_demo",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "stages": [
+    {
+      "stage": "generate",
+      "exit_code": 0,
+      "seconds": 1.82
+    },
+    {
+      "stage": "fit",
+      "exit_code": 0,
+      "seconds": 4.327
+    },
+    {
+      "stage": "evaluate",
+      "exit_code": 0,
+      "seconds": 1.447
+    },
+    {
+      "stage": "report",
+      "exit_code": 0,
+      "seconds": 0.04
+    }
+  ]
+}

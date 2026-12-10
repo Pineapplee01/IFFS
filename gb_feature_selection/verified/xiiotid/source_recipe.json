@@ -1,0 +1,46 @@
+{
+  "kind": "class-balanced real-data integration check; not paper benchmark",
+  "source": "https://www.kaggle.com/datasets/munaalhawawreh/xiiotid-iiot-intrusion-dataset",
+  "source_file": "raw.zip",
+  "source_sha256": "b3603e2db438b9bf9dfd5579b9dfd89f44b073977330e741b94eb3506fd00a17",
+  "rows_scanned": 820834,
+  "rows_selected": 2400,
+  "target": "class1",
+  "available_counts": {
+    "Normal": 421417,
+    "BruteForce": 47241,
+    "Generic_scanning": 50277,
+    "RDOS": 141261
+  },
+  "sample_counts": {
+    "Generic_scanning": 600,
+    "BruteForce": 600,
+    "Normal": 600,
+    "RDOS": 600
+  },
+  "seed": 42,
+  "per_class_limit": 600,
+  "features": [
+    "Duration",
+    "Scr_bytes",
+    "Des_bytes",
+    "missed_bytes",
+    "is_syn_only",
+    "Is_SYN_ACK",
+    "is_pure_ack",
+    "is_with_payload",
+    "Scr_pkts",
+    "Scr_ip_bytes",
+    "Des_pkts",
+    "Des_ip_bytes",
+    "total_bytes",
+    "total_packet",
+    "paket_rate",
+    "byte_rate"
+  ],
+  "group": "identical observed numeric feature pattern, not capture session",
+  "source_sha256_is_for": "ZIP or CSV file supplied",
+  "pandas_version": "2.2.3",
+  "numpy_version": "2.3.5",
+  "prepared_sha256": "e3573c79322d86589e9037c6d690306eafb5099b3c15599ec7554708ec99ef7d"
+}
