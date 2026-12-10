@@ -4,6 +4,7 @@
   "fallback_k": 5,
   "min_leaf": 32,
   "purity_limit": 0.93,
+  "purity_mode": "gain",
   "max_depth": 10,
   "n_trees": 64,
   "n_jobs": 1,

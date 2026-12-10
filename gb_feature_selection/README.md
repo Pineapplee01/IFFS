@@ -22,7 +22,8 @@ python -m gbfs demo --data data/demo --out runs/demo
 | 目标 | 从项目根目录运行 | 产物 / 数据约束 |
 |---|---|---|
 | 独立创建演示数据 | `python data_io.py demo --out data/demo` | 合成 CSV、角色索引和数据清单 |
-| 校验特征互补机制 | `python -m gbfs mechanism --out runs/mechanism` | `mechanism.csv`：给定正确的两个锚点与从空集贪心分别检验 |
+| 校验特征互补机制 | `python -m gbfs mechanism --out runs/mechanism` | `mechanism.csv`：给定正确的两个锚点与从空集贪心分别检验；可加 `--purity-mode absolute\|gain` |
+| 对比两种停止规则 | `python scripts/purity_ablation.py --data data/demo --config configs/demo.json --out runs/purity_ablation` | `comparison.csv`、`paired_vs_controls.csv`、`granularity.csv`：两种规则的 Macro-F1、入选集合是否相同、叶球按原因的计数 |
 | 只用训练角色拟合，在验证上评估 | `python -m gbfs fit --data data/demo --config configs/demo.json --out runs/val` | 不评估测试集，冻结每个种子和方法的 RF 与入选列 |
 | 验证 k 曲线 | `python -m gbfs grid --data data/demo --budgets 3 5 8 --out runs/grid` | `validation_curve.csv`；全特征参照行的实际 k 始终等于 d |
 | 锁定后一次评估 | `python -m gbfs evaluate --data data/demo --run runs/val` | 在已有表追加 test 行，不重训；同一运行再次执行会报错 |
@@ -69,14 +70,19 @@ configs/              demo、study 两份 JSON 配置
 tests/                回归测试
 ```
 
-在当前已选字段上按欧氏距离做局部二分。根和每个子球的纯度仅来自本轮训练子样本；纯度达到阈值、样本容量不足、相同点或分裂后子球过小都会停止。几何版使用相同初始化、距离、深度和最小容量但不读取标签；因此**实际叶球数可能不同**，请同时查看轨迹。Equal-M 版本在它当轮的当前已选字段上先记录纯度树的组数，再用同组数普通 K-means 替代分区；其中心不用标签。首轮全局锚点使用训练等频离散的多分类 MI。其余轮次在每个球内独立使用中位数二切（并列相等值不拆开；若中位数等于最大值且非恒定，切到前一个不同值）。所有候选共用粒球及切点；某已选字段的二值编码与候选一致时，冗余校正后的条件增益为零。第 1 步以全局 MI 评分，`local_counts` 的中位数计数从第 2 步起才对应局部评分。几何对照、Equal-M 及不校正冗余在 `gb_geometry / gb_equal_m / gb_no_redundancy`。
+在当前已选字段上按欧氏距离做局部二分。根和每个子球的纯度仅来自本轮训练子样本。停止规则由 `purity_mode` 决定，两种都要能说清：
+
+- `absolute`：节点纯度达到 `purity_limit` 即停。教科书写法，也是复现旧结果的方式。但 C 类问题上它容忍的不纯度恒为 `1 - purity_limit`，与 C 无关，所以在二分类上标定的 0.93 只在极少数近乎单类的口袋里生效。4 类快速配置实测：145 个叶球中仅 18 个由该规则产生，入选字段与 `gb_geometry` **逐位相同**，10 个种子里 9 个的 Macro-F1 差值恰好为 0——监督项等于不存在。
+- `gain`（默认）：分裂带来的纯度提升小于 `1 - purity_limit` 才停。提升量是两个纯度之差，与 C 无关，任何类别数下都有工作区间：混杂节点继续分裂，已集中的节点合并。同一配置下叶球由 167 降到 71，入选集合开始与几何对照分离。
+
+叶球按停止原因分别计数（`supervised_stops / size_stops / depth_stops / nosplit_stops`，六项之和等于叶球数）。`supervised_stops` 恒为 0 就说明监督项没起作用，`trajectory.csv` 可直接查，不必靠 Macro-F1 反推。几何版使用相同初始化、距离、深度和最小容量但不读取标签；因此**实际叶球数可能不同**，请同时查看轨迹。Equal-M 版本在它当轮的当前已选字段上先记录纯度树的组数，再用同组数普通 K-means 替代分区；其中心不用标签。首轮全局锚点使用训练等频离散的多分类 MI。其余轮次在每个球内独立使用中位数二切（并列相等值不拆开；若中位数等于最大值且非恒定，切到前一个不同值）。所有候选共用粒球及切点；某已选字段的二值编码与候选一致时，冗余校正后的条件增益为零。第 1 步以全局 MI 评分，`local_counts` 的中位数计数从第 2 步起才对应局部评分。几何对照、Equal-M 及不校正冗余在 `gb_geometry / gb_equal_m / gb_no_redundancy`。
 
 机制数据含未观测独立均匀开关 r 和三列均匀独立二值字段 a,b,c。r=0 时标签为 a OR b；r=1 时为 2+(a XOR b XOR c)。已知 a,b 后，c 理论上提供 0.5 bit；只知道 a 或 b 时 c 的总体增益为零。复制列应有零校正增益。合成实验中从空集贪心找回 c 的次数单独报告，不预设对手一定失败。
 
 ## 5. 查看结果和约定
 
 - `result.csv / summary.csv / paired.csv`：每方法每种子、均值/标准差、完整方法与同预算对照的 Macro-F1 配对差值/中位数 bootstrap 95% 区间/双侧 Wilcoxon。分数以 0–1 输出；需要百分点时乘 100。快速模式的两个种子仅用于跑通，不能用于论文推断。固定测试集下区间描述训练抽样波动，不代表跨工厂外推。
-- `fields.csv / trajectory.csv / candidate_scores.csv`：选列及每步球数、混杂球中的样本比例、剩余类别熵、原始与校正分；候选表为主方法全部候选的逐轮分数。
+- `fields.csv / trajectory.csv / candidate_scores.csv`：选列及每步球数、混杂球中的样本比例、剩余类别熵、原始与校正分；`trajectory.csv` 另记 `n_leaves / stop_rule / supervised_stops / size_stops / depth_stops / nosplit_stops`，用于判断监督项是否真的在控制粒度。候选表为主方法全部候选的逐轮分数。
 - `local_counts.csv`：主方法在训练/验证的相同分区和切点上，按球、字段侧及真类给出的计数；side=0 表示小于等于切点。阈值在预处理后坐标中。
 - `per_class.csv / confusion.csv`：各类支持数、正确数、召回率、完整混淆矩阵。稀有类集合由固定训练角色的样本数定义，取最少三个攻击类（不足时全取），不含正常。attack_recall 是将预测折叠为正常/攻击后的检出率，与攻击子类分类正确率不同。
 - `models/*.joblib / run_meta.json`：冻结的随机森林、特征顺序、类别、划分指纹、包版本、配置、耗时及种子。仅加载自己生成的 joblib。源目录非 Git 仓库时记录 commit=not-set，可自行设环境变量 `GIT_COMMIT`。

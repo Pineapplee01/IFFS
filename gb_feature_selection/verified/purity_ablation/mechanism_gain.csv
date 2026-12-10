@@ -1,0 +1,11 @@
+seed,n,oracle_c_score,oracle_dup_score,gb_retrieved_c,cmim_retrieved_c,gb_selected,cmim_selected
+0,4096,0.48993381393855207,0.0,1,0,"a,b,interaction_c","a,b,noise_7"
+1,4096,0.5061217322987408,0.0,1,0,"b,a,interaction_c","b,a,noise_7"
+2,4096,0.49161348993350096,0.0,1,0,"a,b,interaction_c","a,b,noise_8"
+3,4096,0.49240128387166426,0.0,1,0,"b,a,interaction_c","b,a,noise_5"
+4,4096,0.5012358495616597,0.0,1,1,"a,b,interaction_c","a,b,interaction_c"
+5,4096,0.5098968412251492,0.0,1,0,"a,b,interaction_c","a,b,noise_8"
+6,4096,0.49663706469410085,0.0,1,0,"b,a,interaction_c","b,a,noise_0"
+7,4096,0.5068413443426308,0.0,1,0,"a,b,interaction_c","a,b,noise_4"
+8,4096,0.510387349374044,0.0,1,0,"a,b,interaction_c","a,b,noise_7"
+9,4096,0.49939418353434495,0.0,1,0,"a,b,interaction_c","a,b,noise_8"

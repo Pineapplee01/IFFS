@@ -4,6 +4,8 @@
 
 下面是快速配置的实测，不用于判定方法优劣。特征选择为两个种子的测试 Macro-F1 平均值，半监督为 10% 预算、种子 7 的测试 Macro-F1：
 
+> **2026-12-11 更正。** 下表中 synthetic 与 xiiotid 的 `gb_purity` 都与 `gb_geometry` 逐位相同。这不是巧合，而是缺陷：`purity_limit=0.93` 是绝对纯度阈值，在 4 类问题上几乎不触发，监督项等于不存在。停止规则已改为"分裂纯度增益 < 1 − purity_limit 才停"，复验见 `purity_ablation/`。下表保留为修正前的记录。
+
 | 数据 | 方法 | Macro-F1 |
 |---|---|---:|
 | synthetic | all_features | 0.8688 |

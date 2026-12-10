@@ -38,7 +38,13 @@ class LocalSelector:
             mixed = ((cnt > 0).sum(axis=1) > 1)[g]
             self.history_.append(dict(step=step+1, field=self.names[j], groups=len(np.unique(g)),
                                       mixed_fraction=float(mixed.mean()), residual_entropy=entropy,
-                                      raw_gain=raw, score=score))
+                                      raw_gain=raw, score=score,
+                                      n_leaves=balls.tree.n_leaves,
+                                      stop_rule=balls.tree.purity_mode,
+                                      supervised_stops=balls.tree.supervised_stops,
+                                      size_stops=balls.tree.stops['size'],
+                                      depth_stops=balls.tree.stops['depth'],
+                                      nosplit_stops=balls.tree.stops['no_split']))
         return self
 
     def local_counts(self, X, y, class_names, split):

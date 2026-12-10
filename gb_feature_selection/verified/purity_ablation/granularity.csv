@@ -1,0 +1,5 @@
+purity_mode,method,n_leaves,supervised_stops,size_stops,depth_stops,nosplit_stops
+absolute,gb_geometry,814,0,552,0,252
+absolute,gb_purity,685,96,413,0,166
+gain,gb_geometry,814,0,552,0,252
+gain,gb_purity,298,146,85,0,57

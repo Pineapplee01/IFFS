@@ -10,14 +10,15 @@
 
 **研究进行中。当前实测不支持方法优越性。**
 
-`gb_feature_selection/verified/` 下的快速配置结果（2 种子、64 棵树）为：
+`gb_feature_selection/verified/` 下的快速配置结果（10 种子、64 棵树、预算 k=5）为：
 
-| 数据 | all_features | global_mi | cmim | gb_purity |
-|---|---:|---:|---:|---:|
-| synthetic | 0.8688 | 0.7795 | 0.8608 | 0.8699 |
-| xiiotid | 0.6922 | 0.6922 | 0.6911 | 0.6925 |
+| 数据 | all_features | cmim | gb_equal_m | gb_geometry | gb_purity |
+|---|---:|---:|---:|---:|---:|
+| synthetic | 0.8757 | 0.8669 | 0.8711 | 0.8668 | 0.8689 |
 
-差异在噪声范围内。这份结果**不构成有效性证据**，只说明流水线可端到端运行。正式实验（10 种子、500 棵树、会话级划分、同预算比较、配对检验）尚未完成。
+旧记录（2 种子）中 `gb_purity` 与 `gb_geometry` 并列 0.8699 / 0.6925，**原因是缺陷而非巧合**：`purity_limit=0.93` 是绝对纯度阈值，在 4 类问题上几乎不触发，监督项等于不存在。已改为"分裂纯度增益 < 1 − purity_limit 才停"（`purity_mode=gain`），叶球由 167 降到 71，入选集合开始与几何对照分离；`gb_purity − gb_geometry` 的配对差从 10 个种子中 9 个恰好为 0，变为均值 +0.0021（Wilcoxon p=0.22，n=10 的最小可检测效应为 0.0049，需约 56 个种子才有 80% 功效）。
+
+即便如此，**这仍不构成有效性证据**：同一 fixture 上 18 字段的 all_features 比任何 5 字段方法高 0.6–0.8 个百分点，说明该 fixture 里预算只是减分项；方法要利用的三类结构（字段冗余、标签捷径、会话泄漏）在合成数据里都不存在。正式实验（X-IIoTID 全量 59 字段、会话级划分、10 种子 500 棵树、同预算对照、预注册主对比）尚未完成。机制层面唯一站得住的证据是构造性检验：在已知真值的 oracle fixture 上，本方法 10/10 找回仅通过交互项有效的字段，CMIM 为 1/10。
 
 本项目当前的确定产出是**形式化**，不是性能：把粒球特征选择的局部量从"评价量"改为"排序量"，并给出该改动的代价（漂移项）与边界（退化条件）。详见 `materials/Formalization.md`。
 
@@ -136,7 +137,9 @@ python -m unittest discover -s tests -v
 python -m gbfs demo --data data/demo --out runs/demo
 ```
 
-`demo` 会自动生成合成数据（2,400 条、4 类）、完成选择与评测，产物在 `runs/demo/summary.csv`、`fields.csv`、`trajectory.csv`。
+`demo` 会自动生成合成数据（2,400 条、4 类、18 字段）、完成选择与评测，产物在 `runs/demo/summary.csv`、`fields.csv`、`trajectory.csv`。
+
+**这份合成数据是夹具，不是方法的一部分。** `data_io.py demo` 只是用四个对数正态参数造出四类可分可混的流量画像，作用是让整条管线（准备 → 选列 → 冻结 → 评测 → 报告）在没有真实数据时也能跑通并复现。它既不模拟工业流量的字段冗余与会话结构，也不承担验证方法优劣的功能；对它做的任何排名都不应写进论文。方法与数据生成无关，可作用于任意带标签的连接级表格。
 
 正式配置见 `configs/study.json`（10 种子、500 棵树）。完整命令表、外部基线（FSNID / SFS-GBC）接入方式、自定义数据准备流程见 `gb_feature_selection/README.md` 与 `START_HERE.md`。
 

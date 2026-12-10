@@ -1,12 +1,22 @@
 {
-  "python": "3.12.16",
+  "python": "3.13.14",
   "device": "CPU",
   "gpu_tested": false,
-  "tests_passed": 10,
+  "tests_passed": 12,
   "new_unlabeled_csv_predictions": 10,
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
   "runs": {
     "synthetic": {
       "test_configurations": 14,
+      "purity_mode": "absolute",
+      "stopping_rule_defect": "purity_limit=0.93 is an absolute purity threshold; on 4 classes it almost never fires, so gb_purity and gb_geometry are the same run. The identical values below are the symptom, not a result.",
       "primary_table_macro_f1": {
         "all_features": 0.8687937283866329,
         "cmim": 0.8608185186378927,
@@ -20,6 +30,7 @@
     },
     "xiiotid": {
       "test_configurations": 14,
+      "purity_mode": "absolute",
       "primary_table_macro_f1": {
         "all_features": 0.6922069245224006,
         "cmim": 0.6910592739236936,
@@ -30,7 +41,44 @@
         "global_mi": 0.6922069245224006
       },
       "total_pipeline_seconds": 4.81
+    },
+    "purity_ablation": {
+      "date": "2026-12-11",
+      "detail": "purity_ablation/READ_ME.md",
+      "seeds": 10,
+      "n_trees": 64,
+      "min_leaf": 32,
+      "budget_k": 5,
+      "primary_table_macro_f1_test": {
+        "absolute": {
+          "all_features": 0.8757,
+          "cmim": 0.8669,
+          "gb_equal_m": 0.8697,
+          "gb_geometry": 0.8668,
+          "gb_no_redundancy": 0.8632,
+          "gb_purity": 0.8653,
+          "global_mi": 0.7318
+        },
+        "gain": {
+          "all_features": 0.8757,
+          "cmim": 0.8669,
+          "gb_equal_m": 0.8711,
+          "gb_geometry": 0.8668,
+          "gb_no_redundancy": 0.8597,
+          "gb_purity": 0.8689,
+          "global_mi": 0.7318
+        }
+      },
+      "gb_purity_minus_gb_geometry": {
+        "absolute": {"mean": -0.0016, "identical_seeds": 9, "of": 10},
+        "gain": {"mean": 0.0021, "median": 0.0013, "wilcoxon_p": 0.219,
+                 "min_detectable_effect_n10": 0.0049, "seeds_for_80pct_power": 56}
+      },
+      "leaves_total_10_seeds": {"absolute_purity": 685, "absolute_geometry": 814,
+                                "gain_purity": 298, "gain_geometry": 814},
+      "mechanism_retrieval": {"gain": "10/10", "absolute": "10/10", "cmim": "1/10"},
+      "verdict": "Stopping rule fixed and verified operational; effectiveness not demonstrated. all_features still leads every budget-5 method on this fixture."
     }
   },
-  "science_limit": "Functional verification, not a publication benchmark; same split and very few seeds. The real-data check uses four balanced subtypes, not the original FSNID data split."
+  "science_limit": "Functional verification, not a publication benchmark; same split and very few seeds. The real-data check uses four balanced subtypes, not the original FSNID data split. Absolute Macro-F1 values are not comparable across the 3.12 and 3.13 environments."
 }

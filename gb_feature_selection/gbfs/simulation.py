@@ -18,7 +18,7 @@ def make(seed,n):
     return x,y,names
 
 
-def run(out,seeds=10,samples=4096):
+def run(out,seeds=10,samples=4096,purity_mode='gain'):
     if seeds<1 or samples<50:raise ValueError('positive seed count and >=50 samples required')
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     if (out/'mechanism.csv').exists():raise ValueError('mechanism output already exists')
@@ -29,11 +29,15 @@ def run(out,seeds=10,samples=4096):
         # is the check for the scoring mechanism, independent of tree granularity.
         groups=(2*x[:,0]+x[:,1]).astype(int)
         vals,_,_=scores(x,y,groups,[0,1])
-        ranks=LocalSelector(3,'purity',True,seed,min_leaf=30,purity_limit=.99).fit(x,y,names).selected_
+        ranks=LocalSelector(3,'purity',True,seed,min_leaf=30,purity_limit=.99,
+                            purity_mode=purity_mode).fit(x,y,names).selected_
         cmi=filter_ranking(x,y,3,'cmim')
-        rows.append(dict(seed=seed,n=samples,oracle_c_score=dict((j,s) for j,_,s in vals)[2],
+        rows.append(dict(seed=seed,n=samples,purity_mode=purity_mode,
+                         oracle_c_score=dict((j,s) for j,_,s in vals)[2],
                          oracle_dup_score=dict((j,s) for j,_,s in vals)[3],
                          gb_retrieved_c=int(2 in ranks),cmim_retrieved_c=int(2 in cmi),
                          gb_selected=','.join(names[i] for i in ranks),cmim_selected=','.join(names[i] for i in cmi)))
     pd.DataFrame(rows).to_csv(out/'mechanism.csv',index=False)
-    print(f"Mechanism counts: {out/'mechanism.csv'} (exact population oracle I(Y;c|a,b)=0.5 bit)")
+    hit=int(pd.DataFrame(rows).gb_retrieved_c.sum())
+    print(f"Mechanism counts: {out/'mechanism.csv'} (exact population oracle I(Y;c|a,b)=0.5 bit); "
+          f"gb_retrieved_c={hit}/{seeds}, rule={purity_mode}")

@@ -8,13 +8,14 @@ from scipy.stats import wilcoxon
 from sklearn.ensemble import RandomForestClassifier
 from threadpoolctl import threadpool_limits
 from .protocol import fit_rows, descriptor, load_fsnid
+from .balls import BallTree
 from .information import filter_ranking
 from .selector import LocalSelector
 from .reporting import assess
 
 
 DEFAULT = dict(seeds=[17,37], train_fraction=.8, fallback_k=5, min_leaf=32,
-               purity_limit=.93, max_depth=10, n_trees=64, n_jobs=1,
+               purity_limit=.93, purity_mode="gain", max_depth=10, n_trees=64, n_jobs=1,
                max_iter=15, methods=["gb_purity","gb_geometry","gb_equal_m","gb_no_redundancy",
                                      "global_mi","cmim","all_features"])
 
@@ -28,6 +29,7 @@ def configuration(path):
     if len(set(c['methods']))!=len(c['methods']) or not c['methods'] or not set(c['methods'])<=set(DEFAULT['methods']):
         raise ValueError("unknown/duplicate/empty methods")
     if int(c['fallback_k'])<1: raise ValueError("fallback_k must be positive")
+    if c['purity_mode'] not in BallTree.MODES: raise ValueError(f"purity_mode must be one of {BallTree.MODES}")
     return c
 
 
@@ -121,7 +123,8 @@ def fit(bundle,cfg,out,fsnid=None,sfs=None):
                 group={'gb_purity':'purity','gb_geometry':'geometry','gb_equal_m':'equal_m',
                        'gb_no_redundancy':'purity'}[method]
                 sel=LocalSelector(k,grouping=group,redundancy=method!='gb_no_redundancy',seed=seed,
-                                  **{key:cfg[key] for key in ('min_leaf','purity_limit','max_depth','max_iter')})
+                                  **{key:cfg[key] for key in ('min_leaf','purity_limit','purity_mode',
+                                                              'max_depth','max_iter')})
                 sel.fit(X,y,names); chosen=sel.selected_
             elif method in ('cmim','global_mi'): chosen=filter_ranking(X,y,k,method)
             elif method=='all_features': chosen=list(range(len(names)))
@@ -146,7 +149,9 @@ def fit(bundle,cfg,out,fsnid=None,sfs=None):
             record(model,bundle.X_val[:,chosen],bundle.y_val,classes,info,rare,'validation',outputs)
     for key,rows in outputs.items(): save_rows(out/f'{key}.csv',rows)
     save_rows(out/'fields.csv',fields)
-    save_rows(out/'trajectory.csv',hist,['seed','method','step','field','groups','mixed_fraction','residual_entropy','raw_gain','score'])
+    save_rows(out/'trajectory.csv',hist,['seed','method','step','field','groups','mixed_fraction',
+        'residual_entropy','raw_gain','score','n_leaves','stop_rule','supervised_stops',
+        'size_stops','depth_stops','nosplit_stops'])
     save_rows(out/'candidate_scores.csv',candidates,['seed','step','field','raw_gain','score'])
     if not (out/'local_counts.csv').exists(): save_rows(out/'local_counts.csv',[],['seed','step','field','split','ball','threshold','side','label','count'])
     meta['fit_seconds']=time.perf_counter()-tstart

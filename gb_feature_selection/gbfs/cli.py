@@ -5,6 +5,7 @@ from pathlib import Path
 import joblib, pandas as pd
 from threadpoolctl import threadpool_limits
 from .experiment import fit,evaluate,configuration,check_bundle
+from .balls import BallTree
 from .protocol import export_requests
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -29,6 +30,7 @@ def parser():
     f.add_argument('--id-column',help='optional identifier column in --raw-csv, never a feature')
     m=sub.add_parser('mechanism');m.add_argument('--out',default='runs/mechanism');m.add_argument('--seeds',type=int,default=10)
     m.add_argument('--samples',type=int,default=4096)
+    m.add_argument('--purity-mode',dest='purity_mode',choices=BallTree.MODES,default='gain')
     return p
 
 
@@ -36,7 +38,7 @@ def main(argv=None):
     a=parser().parse_args(argv)
     if a.cmd=='mechanism':
         from .simulation import run
-        with threadpool_limits(limits=1): run(a.out,a.seeds,a.samples)
+        with threadpool_limits(limits=1): run(a.out,a.seeds,a.samples,a.purity_mode)
         return
     from data_io import load_bundle
     d=Path(a.data)
