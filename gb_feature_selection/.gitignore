@@ -1,12 +1,16 @@
+# 运行产物与生成的夹具数据：不入库。
+# 实验只提交 verified/ 下的汇总 CSV（见 verified/exploratory/READ_ME.md），
+# 原始产物（模型 joblib、逐样本计数、日志）体积大且可重生成。
+outputs/
+runs/
+work/
+data/
+checkpoints/
+
 *.py[cod]
 __pycache__/
 .venv*/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
-outputs/
-runs/
-work/
-data/
-checkpoints/
 .DS_Store

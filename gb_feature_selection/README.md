@@ -24,6 +24,8 @@ python -m gbfs demo --data data/demo --out runs/demo
 | 独立创建演示数据 | `python data_io.py demo --out data/demo` | 合成 CSV、角色索引和数据清单 |
 | 校验特征互补机制 | `python -m gbfs mechanism --out runs/mechanism` | `mechanism.csv`：给定正确的两个锚点与从空集贪心分别检验；可加 `--purity-mode absolute\|gain` |
 | 对比两种停止规则 | `python scripts/purity_ablation.py --data data/demo --config configs/demo.json --out runs/purity_ablation` | `comparison.csv`、`paired_vs_controls.csv`、`granularity.csv`：两种规则的 Macro-F1、入选集合是否相同、叶球按原因的计数 |
+| 扫描字段预算（探索性） | `python scripts/budget_sweep.py --data data/demo --config configs/demo.json --out runs/budget_sweep --budgets 3 5 7 9 12 15 18` | `sweep.csv`、`granularity.csv`：每个 k 上各方法的 Macro-F1 与叶球计数。见 `verified/exploratory/`，**非主线依据** |
+| 测量选列与下游成本（探索性） | `python scripts/cost_scaling.py --out runs/cost --repeats 3` | `selection_cost.csv`、`downstream_cost.csv`：球树重建/打分/总耗时的分解，以及训练与推理成本。见 `verified/exploratory/` |
 | 只用训练角色拟合，在验证上评估 | `python -m gbfs fit --data data/demo --config configs/demo.json --out runs/val` | 不评估测试集，冻结每个种子和方法的 RF 与入选列 |
 | 验证 k 曲线 | `python -m gbfs grid --data data/demo --budgets 3 5 8 --out runs/grid` | `validation_curve.csv`；全特征参照行的实际 k 始终等于 d |
 | 锁定后一次评估 | `python -m gbfs evaluate --data data/demo --run runs/val` | 在已有表追加 test 行，不重训；同一运行再次执行会报错 |
