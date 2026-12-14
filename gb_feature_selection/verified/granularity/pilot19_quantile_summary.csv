@@ -1,0 +1,2 @@
+split,method,macro_f1_mean,macro_f1_std,macro_f1_count,attack_recall_mean,attack_recall_std,attack_recall_count,normal_far_mean,normal_far_std,normal_far_count,rare_attack_macro_recall_mean,rare_attack_macro_recall_std,rare_attack_macro_recall_count
+validation,gb_purity,0.8474254811988778,0.0068103504198040316,10,0.9798643147896879,0.0019434534964444708,10,0.21583333333333332,0.014540280364780445,10,0.7167874396135265,0.06339716987546183,10

@@ -23,6 +23,16 @@ def open_csv(path):
             with z.open(names[0]) as f:yield f
     else:
         with path.open('rb') as f:yield f
+def numeric_fields(frame):
+    """Parse the four boolean flags before coercing numeric missing values."""
+    for c in COLS:
+        values = frame[c]
+        if c in ('is_syn_only', 'Is_SYN_ACK', 'is_pure_ack', 'is_with_payload'):
+            values = values.astype('string').str.strip().str.upper().replace({'TRUE':'1','FALSE':'0'})
+        frame[c] = pd.to_numeric(values, errors='coerce').replace([np.inf,-np.inf],np.nan)
+        if not frame[c].notna().any():
+            raise ValueError(f'No numeric values for {c}')
+
 def build(src,out,n,seed):
     if n<30:raise ValueError('Choose at least 30 rows per class (600 recommended).')
     if out.exists() and any(out.iterdir()):raise FileExistsError(f'Output is not empty: {out}')
@@ -42,7 +52,7 @@ def build(src,out,n,seed):
     if set(parts)!=set(CLASSES):raise ValueError(f'Expected subtypes not found: counts={seen}')
     small=pd.concat(list(parts.values()),ignore_index=True).sort_values('source_row').reset_index(drop=True)
     # Never use raw source/destination IPs, target/alert columns or capture order as predictors.
-    for c in COLS:small[c]=pd.to_numeric(small[c],errors='coerce').replace([np.inf,-np.inf],np.nan)
+    numeric_fields(small)
     x=small[list(COLS)].copy()
     # A grouping key for identical observed field patterns, NOT a real session identifier.
     small['vector_group']=pd.util.hash_pandas_object(x,index=False).map(lambda k:f'{k:016x}')

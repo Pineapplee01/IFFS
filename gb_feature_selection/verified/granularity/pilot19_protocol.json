@@ -1,0 +1,28 @@
+{
+  "seeds": [
+    17,
+    37,
+    47,
+    57,
+    67,
+    77,
+    87,
+    97,
+    107,
+    117
+  ],
+  "options": {
+    "min_leaf": 32,
+    "purity_limit": 0.93,
+    "max_depth": 10,
+    "max_iter": 15
+  },
+  "fingerprint": "9a6c594edb00696406a35a455d6d6a2199a34507a74c33b9a3f6a1529c7057a8",
+  "sklearn": "1.10.0",
+  "train_fraction": 0.8,
+  "trees": 64,
+  "k": 5,
+  "split": "validation",
+  "column_order": "original",
+  "script_sha256": "dfb4e803e74d8b61eebf1dc7ef08125d971697f1993176a0b6ee6e9ffcdc0cc9"
+}

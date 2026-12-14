@@ -14,9 +14,9 @@ from .selector import LocalSelector
 from .reporting import assess
 
 
-DEFAULT = dict(seeds=[17,37], train_fraction=.8, fallback_k=5, min_leaf=32,
+DEFAULT = dict(seeds=[17,37], train_fraction=.8, fallback_k=5, min_leaf=32, candidate_encoding='binary',
                purity_limit=.93, purity_mode="gain", max_depth=10, n_trees=64, n_jobs=1,
-               max_iter=15, methods=["gb_purity","gb_geometry","gb_equal_m","gb_no_redundancy",
+               max_iter=15, model_order="rank", methods=["gb_purity","gb_geometry","gb_equal_m","gb_no_redundancy",
                                      "global_mi","cmim","all_features"])
 
 
@@ -30,6 +30,10 @@ def configuration(path):
         raise ValueError("unknown/duplicate/empty methods")
     if int(c['fallback_k'])<1: raise ValueError("fallback_k must be positive")
     if c['purity_mode'] not in BallTree.MODES: raise ValueError(f"purity_mode must be one of {BallTree.MODES}")
+    if c['candidate_encoding'] not in ('binary','quantile'):
+        raise ValueError("candidate_encoding must be binary or quantile")
+    if c['model_order'] not in ('rank', 'original'):
+        raise ValueError("model_order must be rank or original")
     return c
 
 
@@ -123,6 +127,7 @@ def fit(bundle,cfg,out,fsnid=None,sfs=None):
                 group={'gb_purity':'purity','gb_geometry':'geometry','gb_equal_m':'equal_m',
                        'gb_no_redundancy':'purity'}[method]
                 sel=LocalSelector(k,grouping=group,redundancy=method!='gb_no_redundancy',seed=seed,
+                                  candidate_encoding=cfg.get('candidate_encoding','binary'),
                                   **{key:cfg[key] for key in ('min_leaf','purity_limit','purity_mode',
                                                               'max_depth','max_iter')})
                 sel.fit(X,y,names); chosen=sel.selected_
@@ -132,9 +137,12 @@ def fit(bundle,cfg,out,fsnid=None,sfs=None):
             elapsed=time.perf_counter()-start if calc_elapsed else None
             model=RandomForestClassifier(n_estimators=cfg['n_trees'],n_jobs=cfg['n_jobs'],random_state=seed,
                                          class_weight='balanced')
-            model.fit(X[:,chosen],y)
+            # Preserve the selector trajectory for interpretation. Canonicalize
+            # only the model input so identical sets get identical RF draws.
+            model_cols = sorted(chosen) if cfg.get('model_order') == 'original' else chosen
+            model.fit(X[:,model_cols],y)
             modelpath=f'models/{seed}_{method}.joblib';joblib.dump(model,out/modelpath,compress=3)
-            info=dict(seed=seed,method=method,indices=chosen,features=[names[j] for j in chosen],
+            info=dict(seed=seed,method=method,indices=model_cols,features=[names[j] for j in model_cols],
                       file=modelpath,selection_seconds=elapsed,budget_source=meta['budget_mode'])
             meta['models'].append(info)
             fields.extend(dict(seed=seed,method=method,rank=r+1,field=names[j]) for r,j in enumerate(chosen))
@@ -146,7 +154,7 @@ def fit(bundle,cfg,out,fsnid=None,sfs=None):
                         local = [dict(seed=seed,**r) for r in sel.local_counts(Xd,yd,classes,split)]
                         loc=out/'local_counts.csv'
                         pd.DataFrame(local).to_csv(loc,mode='a',header=not loc.exists(),index=False)
-            record(model,bundle.X_val[:,chosen],bundle.y_val,classes,info,rare,'validation',outputs)
+            record(model,bundle.X_val[:,model_cols],bundle.y_val,classes,info,rare,'validation',outputs)
     for key,rows in outputs.items(): save_rows(out/f'{key}.csv',rows)
     save_rows(out/'fields.csv',fields)
     save_rows(out/'trajectory.csv',hist,['seed','method','step','field','groups','mixed_fraction',

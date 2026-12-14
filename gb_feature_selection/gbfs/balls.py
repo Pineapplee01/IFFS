@@ -1,7 +1,11 @@
 """Deterministic 2-means trees with a supervised stopping rule.
 
 The stopping rule decides granularity, so it is the only place where labels
-enter ball generation. Two modes are provided:
+enter ball generation. Three modes are provided:
+
+``bic``
+    Compare sample-weighted class entropy reduction with a complexity
+    penalty. Uses both children and ignores purity_limit.
 
 ``absolute``
     Stop when a node's purity reaches ``purity_limit``. This is the textbook
@@ -29,8 +33,21 @@ def purity(counts):
     return float(counts.max() / counts.sum())
 
 
+def bic_improvement(y, side):
+    """Net bits saved by two multinomial leaves versus one (BIC heuristic)."""
+    def cost(counts):
+        positive = counts[counts > 0]
+        return positive @ np.log2(positive.sum() / positive)
+
+    parent = np.bincount(y)
+    right = np.bincount(y[side], minlength=len(parent))
+    extra = np.count_nonzero(parent) - 1
+    return (cost(parent) - cost(right) - cost(parent - right)
+            - .5 * extra * np.log2(len(y)))
+
+
 class BallTree:
-    MODES = ("absolute", "gain")
+    MODES = ("absolute", "gain", "bic")
 
     def __init__(self, min_leaf=24, purity_limit=.95, max_depth=12, max_iter=20,
                  purity_mode="gain"):
@@ -67,7 +84,7 @@ class BallTree:
         # Every leaf is charged to exactly one reason, so the accounting below
         # sums to n_leaves. A silent zero on the supervised counter is the
         # failure this module is written to expose.
-        self.stops = dict(no_features=0, size=0, depth=0, purity=0, gain=0, no_split=0)
+        self.stops = dict(no_features=0, size=0, depth=0, purity=0, gain=0, bic=0, no_split=0)
 
         def leaf(pos):
             self.nodes[pos] = int(self.n_leaves)
@@ -91,6 +108,9 @@ class BallTree:
             side = self.partition(subset, a, b).astype(bool)
             if min(int(side.sum()), int((~side).sum())) < self.min_leaf:
                 self.stops["no_split"] += 1; return leaf(pos)
+            if y is not None and self.purity_mode == "bic":
+                if bic_improvement(y[idx], side) <= 0:
+                    self.stops["bic"] += 1; return leaf(pos)
             if y is not None and self.purity_mode == "gain":
                 pL = purity(np.bincount(y[idx[~side]]))
                 pR = purity(np.bincount(y[idx[side]]))
@@ -120,7 +140,7 @@ class BallTree:
 
     @property
     def supervised_stops(self):
-        return self.stops["purity"] + self.stops["gain"]
+        return self.stops["purity"] + self.stops["gain"] + self.stops.get("bic", 0)
 
 
 class Grouping:

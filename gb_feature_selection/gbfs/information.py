@@ -15,10 +15,10 @@ def conditional_entropy(y, group, n_classes):
     return float(np.sum(v * np.log2(counts.sum(axis=1)[row] / v)) / len(y))
 
 
-def gain(y, group, binary_code, n_classes, h_before=None):
+def gain(y, group, binary_code, n_classes, h_before=None, radix=2):
     """Groupwise, count-weighted reduction; candidate code belongs to parent ball."""
     h_before = conditional_entropy(y, group, n_classes) if h_before is None else h_before
-    return max(0.0, h_before - conditional_entropy(y, 2 * group + binary_code, n_classes))
+    return max(0.0, h_before - conditional_entropy(y, radix * group + binary_code, n_classes))
 
 
 def binary_cuts(X, groups, n_groups):
@@ -38,7 +38,7 @@ def binary_cuts(X, groups, n_groups):
     return t, (X > t[groups]).astype(np.int64)
 
 
-def scores(X, y, groups, chosen, use_redundancy=True):
+def scores(X, y, groups, chosen, use_redundancy=True, candidate_codes=None):
     C = int(y.max()) + 1
     cut, code = binary_cuts(X, groups, int(groups.max()) + 1)
     base_h = conditional_entropy(y, groups, C)
@@ -47,29 +47,32 @@ def scores(X, y, groups, chosen, use_redundancy=True):
         for j in chosen:
             g = 2 * groups + code[:, j]
             conditioned.append((g, conditional_entropy(y, g, C)))
+    candidates, radix = (code, 2) if candidate_codes is None else (candidate_codes, 10)
     out = []
     for j in range(X.shape[1]):
         if j in chosen:
             continue
-        base = gain(y, groups, code[:, j], C, base_h)
-        net = min((gain(y, g, code[:, j], C, h) for g, h in conditioned), default=base)
+        base = gain(y, groups, candidates[:, j], C, base_h, radix)
+        net = min((gain(y, g, candidates[:, j], C, h, radix) for g, h in conditioned), default=base)
         out.append((j, base, net))
     return out, cut, base_h
 
 
-def global_bins(X, bins=10):
+def global_bins(X, bins=10, return_cuts=False):
     """Equal-frequency cut points learned exclusively on fit samples."""
     out = np.zeros(X.shape, dtype=np.int64)
+    thresholds = []
     for j, x in enumerate(X.T):
         # Binary/discrete low-cardinality inputs must not collapse at a quantile.
         uniq = np.unique(x)
         if len(uniq) <= bins:
-            out[:, j] = np.searchsorted(uniq, x)
+            cuts = uniq[:-1]
         else:
             cuts = np.unique(np.quantile(x, np.arange(1, bins) / bins))
             cuts = cuts[(cuts > x.min()) & (cuts < x.max())]
-            out[:, j] = np.searchsorted(cuts, x, side="left")
-    return out
+        thresholds.append(cuts)
+        out[:, j] = np.searchsorted(cuts, x, side="left")
+    return (out, thresholds) if return_cuts else out
 
 
 def filter_ranking(X, y, k, mode="cmim", bins=10):
