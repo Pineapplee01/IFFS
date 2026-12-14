@@ -1,5 +1,7 @@
 # IFFS
 
+[2026-12-14 真实数据诊断与旧基线更正](gb_feature_selection/verified/reference_diagnosis/README.md) · [预算、分裂和稀疏性实验](gb_feature_selection/verified/followup/README.md)
+
 工业互联网入侵检测中的**粒球局部条件增益**特征选择（Granular-Ball Local Conditional Gain，GB-LCG）。
 
 在固定字段预算下，为多分类流量检测器逐轮选出一个字段子集：用粒球承载已选字段定义的局部样本群，在球内计算候选字段的类别熵下降，并对每个已选字段做最小剩余增益校正。

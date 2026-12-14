@@ -13,7 +13,8 @@ Baselines
            therefore *not* a native output.
   sfs_gbc  SFS-GBC two-stage framework (references/SFS-GBC). Returns both a
            subset (`reduction`) and a native Granularity-Consistency ranking
-           (`GC_sort`).
+           (`GC_sort`). Only own_cardinality evaluates the full selector.
+           Truncated rows evaluate Stage I GC alone.
 
 All methods select on the same training subsample produced by
 `protocol.fit_rows`, and are evaluated on the same held-out test split with
@@ -186,7 +187,9 @@ def main(argv=None):
                 for k in a.budgets:
                     idx = ranking[:k]
                     m2 = evaluate(Xtr, ytr, bundle.X_test, bundle.y_test, classes, idx, seed)
+                    ranking_source = "stage1_gc" if tag == "sfs_gbc" else "reconstructed_removal"
                     trunc.append(dict(method=tag, seed=seed, k=k, mode="truncated",
+                                      ranking_source=ranking_source,
                                       n_fields=len(idx), selection_s=sel_s, **m2))
                     print(f"    {tag} truncated k={k}  f1={m2['macro_f1']:.4f}")
 
