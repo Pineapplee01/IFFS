@@ -15,7 +15,7 @@ from .reporting import assess
 
 
 DEFAULT = dict(seeds=[17,37], train_fraction=.8, fallback_k=5, min_leaf=32, candidate_encoding='binary',
-               purity_limit=.93, purity_mode="gain", max_depth=10, n_trees=64, n_jobs=1,
+               purity_limit=.93, purity_mode="gain", min_gini_drop=.01, max_depth=10, n_trees=64, n_jobs=1,
                max_iter=15, model_order="rank", methods=["gb_purity","gb_geometry","gb_equal_m","gb_no_redundancy",
                                      "global_mi","cmim","all_features"])
 
@@ -30,6 +30,7 @@ def configuration(path):
         raise ValueError("unknown/duplicate/empty methods")
     if int(c['fallback_k'])<1: raise ValueError("fallback_k must be positive")
     if c['purity_mode'] not in BallTree.MODES: raise ValueError(f"purity_mode must be one of {BallTree.MODES}")
+    if not 0 <= c['min_gini_drop'] <= 1: raise ValueError("min_gini_drop must be in [0,1]")
     if c['candidate_encoding'] not in ('binary','quantile'):
         raise ValueError("candidate_encoding must be binary or quantile")
     if c['model_order'] not in ('rank', 'original'):
@@ -128,6 +129,7 @@ def fit(bundle,cfg,out,fsnid=None,sfs=None):
                        'gb_no_redundancy':'purity'}[method]
                 sel=LocalSelector(k,grouping=group,redundancy=method!='gb_no_redundancy',seed=seed,
                                   candidate_encoding=cfg.get('candidate_encoding','binary'),
+                                  min_gini_drop=cfg.get('min_gini_drop',.01),
                                   **{key:cfg[key] for key in ('min_leaf','purity_limit','purity_mode',
                                                               'max_depth','max_iter')})
                 sel.fit(X,y,names); chosen=sel.selected_

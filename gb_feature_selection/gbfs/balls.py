@@ -1,7 +1,10 @@
 """Deterministic 2-means trees with a supervised stopping rule.
 
 The stopping rule decides granularity, so it is the only place where labels
-enter ball generation. Three modes are provided:
+enter ball generation. Four modes are provided:
+
+``gini``
+    Split for a local, sample-weighted Gini decrease above min_gini_drop.
 
 ``bic``
     Compare sample-weighted class entropy reduction with a complexity
@@ -46,11 +49,24 @@ def bic_improvement(y, side):
             - .5 * extra * np.log2(len(y)))
 
 
+def gini_drop(y, side):
+    """Equivalent to parent Gini minus the size-weighted child impurities."""
+    total = np.bincount(y)
+    right = np.bincount(y[side], minlength=len(total))
+    left = total - right
+    fraction = right.sum() / len(y)
+    diff = left / left.sum() - right / right.sum()
+    return fraction * (1 - fraction) * (diff @ diff)
+
+
 class BallTree:
-    MODES = ("absolute", "gain", "bic")
+    MODES = ("absolute", "gain", "bic", "gini")
 
     def __init__(self, min_leaf=24, purity_limit=.95, max_depth=12, max_iter=20,
-                 purity_mode="gain"):
+                 purity_mode="gain", min_gini_drop=.01):
+        if not 0 <= min_gini_drop <= 1:
+            raise ValueError("min_gini_drop must be in [0,1]")
+        self.min_gini_drop = min_gini_drop
         if min_leaf < 1 or not 0 < purity_limit <= 1 or max_depth < 0:
             raise ValueError("invalid tree constraints")
         if purity_mode not in self.MODES:
@@ -84,7 +100,7 @@ class BallTree:
         # Every leaf is charged to exactly one reason, so the accounting below
         # sums to n_leaves. A silent zero on the supervised counter is the
         # failure this module is written to expose.
-        self.stops = dict(no_features=0, size=0, depth=0, purity=0, gain=0, bic=0, no_split=0)
+        self.stops = dict(no_features=0, size=0, depth=0, purity=0, gain=0, bic=0, gini=0, no_split=0)
 
         def leaf(pos):
             self.nodes[pos] = int(self.n_leaves)
@@ -108,6 +124,9 @@ class BallTree:
             side = self.partition(subset, a, b).astype(bool)
             if min(int(side.sum()), int((~side).sum())) < self.min_leaf:
                 self.stops["no_split"] += 1; return leaf(pos)
+            if y is not None and self.purity_mode == "gini":
+                if gini_drop(y[idx], side) <= self.min_gini_drop:
+                    self.stops["gini"] += 1; return leaf(pos)
             if y is not None and self.purity_mode == "bic":
                 if bic_improvement(y[idx], side) <= 0:
                     self.stops["bic"] += 1; return leaf(pos)
@@ -140,7 +159,7 @@ class BallTree:
 
     @property
     def supervised_stops(self):
-        return self.stops["purity"] + self.stops["gain"] + self.stops.get("bic", 0)
+        return sum(self.stops.get(k,0) for k in ("purity","gain","bic","gini"))
 
 
 class Grouping:
