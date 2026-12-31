@@ -1,0 +1,6 @@
+# Preserve byte-exact audit artifacts irrespective of core.autocrlf.
+gb_feature_selection/verified/natural_full/*.csv -text
+gb_feature_selection/verified/natural_full/*.json -text
+gb_feature_selection/verified/safe_full/*.csv -text
+gb_feature_selection/verified/safe_full/*.json -text
+gb_feature_selection/scripts/*.sh text eol=lf

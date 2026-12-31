@@ -1,5 +1,19 @@
 # IFFS
 
+## 当前研究主张与实验记录
+
+**GB-LCG 能将入选字段的经验条件信息得分分解到各个粒球。** 固定全局最小控制项后，各球的样本权重乘局部条件熵下降，相加等于该字段得分。X-IIoTID 的监督版本在第 5 步有 15/15 折退化为单球，因此这些折没有额外的空间定位能力。当前不主张全面优于 CMIM、更快或更容易被人理解。
+
+- [证明、真实案例和适用边界](gb_feature_selection/docs/local_contributions.md) · [后续可视化和可解释性实验](gb_feature_selection/docs/explanation_plan.md)
+- [全量五种子三折](gb_feature_selection/verified/safe_full/README.md) · [自然约简与同预算比较](gb_feature_selection/verified/natural_full/README.md) · [Excel 对照](gb_feature_selection/verified/natural_full/comparison.xlsx)
+- 在仓库根目录运行 `python gb_feature_selection/scripts/check_contributions.py`，无需训练数据即可复核 180 次评分分解和 13,558 条分组记录。
+
+![粒球贡献累计份额](gb_feature_selection/verified/natural_full/concentration.png)
+
+## 早期研究记录
+
+以下历史研究子集和合成实验单独保留。当前结论及全量协议以上方链接为准。
+
 [2026-12-14 真实数据诊断与旧基线更正](gb_feature_selection/verified/reference_diagnosis/README.md) · [预算、分裂和稀疏性实验](gb_feature_selection/verified/followup/README.md)
 
 工业互联网入侵检测中的**粒球局部条件增益**特征选择（Granular-Ball Local Conditional Gain，GB-LCG）。
