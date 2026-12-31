@@ -1,0 +1,235 @@
+dataset,position,field,selected,folds,fraction
+cic,50,Init_Win_bytes_forward,15,15,1.000000
+cic,3,Total Length of Fwd Packets,12,15,0.800000
+cic,11,Bwd Packet Length Mean,11,15,0.733333
+cic,9,Bwd Packet Length Max,9,15,0.600000
+cic,32,Bwd Header Length,6,15,0.400000
+cic,20,Fwd IAT Mean,5,15,0.333333
+cic,31,Fwd Header Length,5,15,0.333333
+cic,5,Fwd Packet Length Max,3,15,0.200000
+cic,22,Fwd IAT Max,3,15,0.200000
+cic,19,Fwd IAT Total,2,15,0.133333
+cic,1,Total Fwd Packets,1,15,0.066667
+cic,14,Flow Packets/s,1,15,0.066667
+cic,15,Flow IAT Mean,1,15,0.066667
+cic,33,Fwd Packets/s,1,15,0.066667
+cic,0,Flow Duration,0,15,0.000000
+cic,2,Total Backward Packets,0,15,0.000000
+cic,4,Total Length of Bwd Packets,0,15,0.000000
+cic,6,Fwd Packet Length Min,0,15,0.000000
+cic,7,Fwd Packet Length Mean,0,15,0.000000
+cic,8,Fwd Packet Length Std,0,15,0.000000
+cic,10,Bwd Packet Length Min,0,15,0.000000
+cic,12,Bwd Packet Length Std,0,15,0.000000
+cic,13,Flow Bytes/s,0,15,0.000000
+cic,16,Flow IAT Std,0,15,0.000000
+cic,17,Flow IAT Max,0,15,0.000000
+cic,18,Flow IAT Min,0,15,0.000000
+cic,21,Fwd IAT Std,0,15,0.000000
+cic,23,Fwd IAT Min,0,15,0.000000
+cic,24,Bwd IAT Total,0,15,0.000000
+cic,25,Bwd IAT Mean,0,15,0.000000
+cic,26,Bwd IAT Std,0,15,0.000000
+cic,27,Bwd IAT Max,0,15,0.000000
+cic,28,Bwd IAT Min,0,15,0.000000
+cic,29,Fwd PSH Flags,0,15,0.000000
+cic,30,Fwd URG Flags,0,15,0.000000
+cic,34,Bwd Packets/s,0,15,0.000000
+cic,35,Min Packet Length,0,15,0.000000
+cic,36,Max Packet Length,0,15,0.000000
+cic,37,Packet Length Mean,0,15,0.000000
+cic,38,Packet Length Std,0,15,0.000000
+cic,39,Packet Length Variance,0,15,0.000000
+cic,40,FIN Flag Count,0,15,0.000000
+cic,41,SYN Flag Count,0,15,0.000000
+cic,42,RST Flag Count,0,15,0.000000
+cic,43,PSH Flag Count,0,15,0.000000
+cic,44,ACK Flag Count,0,15,0.000000
+cic,45,URG Flag Count,0,15,0.000000
+cic,46,CWE Flag Count,0,15,0.000000
+cic,47,ECE Flag Count,0,15,0.000000
+cic,48,Down/Up Ratio,0,15,0.000000
+cic,49,Average Packet Size,0,15,0.000000
+cic,51,Init_Win_bytes_backward,0,15,0.000000
+cic,52,act_data_pkt_fwd,0,15,0.000000
+cic,53,min_seg_size_forward,0,15,0.000000
+cic,54,Active Mean,0,15,0.000000
+cic,55,Active Std,0,15,0.000000
+cic,56,Active Max,0,15,0.000000
+cic,57,Active Min,0,15,0.000000
+cic,58,Idle Mean,0,15,0.000000
+cic,59,Idle Std,0,15,0.000000
+cic,60,Idle Max,0,15,0.000000
+cic,61,Idle Min,0,15,0.000000
+edge,2,http.content_length,15,15,1.000000
+edge,10,tcp.len,15,15,1.000000
+edge,9,tcp.flags.ack,9,15,0.600000
+edge,8,tcp.flags,7,15,0.466667
+edge,20,mqtt.msgtype,6,15,0.400000
+edge,5,tcp.connection.rst,5,15,0.333333
+edge,19,mqtt.len,5,15,0.333333
+edge,6,tcp.connection.syn,3,15,0.200000
+edge,18,mqtt.hdrflags,3,15,0.200000
+edge,3,http.response,2,15,0.133333
+edge,16,mqtt.conflag.cleansess,2,15,0.133333
+edge,0,arp.opcode,1,15,0.066667
+edge,4,tcp.connection.fin,1,15,0.066667
+edge,14,dns.retransmission,1,15,0.066667
+edge,1,arp.hw.size,0,15,0.000000
+edge,7,tcp.connection.synack,0,15,0.000000
+edge,11,udp.time_delta,0,15,0.000000
+edge,12,dns.qry.name.len,0,15,0.000000
+edge,13,dns.qry.qu,0,15,0.000000
+edge,15,dns.retransmit_request,0,15,0.000000
+edge,17,mqtt.conflags,0,15,0.000000
+edge,21,mqtt.proto_len,0,15,0.000000
+edge,22,mqtt.topic_len,0,15,0.000000
+edge,23,mqtt.ver,0,15,0.000000
+farm,5,orig_ip_bytes,15,15,1.000000
+farm,20,flow_SYN_flag_count,14,15,0.933333
+farm,17,fwd_header_size_tot,9,15,0.600000
+farm,4,orig_pkts,6,15,0.400000
+farm,9,fwd_pkts_tot,6,15,0.400000
+farm,15,flow_pkts_per_sec,5,15,0.333333
+farm,7,resp_ip_bytes,4,15,0.266667
+farm,14,bwd_pkts_per_sec,4,15,0.266667
+farm,18,bwd_header_size_tot,4,15,0.266667
+farm,0,duration,2,15,0.133333
+farm,13,fwd_pkts_per_sec,2,15,0.133333
+farm,24,flow_ACK_flag_count,2,15,0.133333
+farm,6,resp_pkts,1,15,0.066667
+farm,10,bwd_pkts_tot,1,15,0.066667
+farm,1,orig_bytes,0,15,0.000000
+farm,2,resp_bytes,0,15,0.000000
+farm,3,missed_bytes,0,15,0.000000
+farm,8,flow_duration,0,15,0.000000
+farm,11,fwd_data_pkts_tot,0,15,0.000000
+farm,12,bwd_data_pkts_tot,0,15,0.000000
+farm,16,down_up_ratio,0,15,0.000000
+farm,19,flow_FIN_flag_count,0,15,0.000000
+farm,21,flow_RST_flag_count,0,15,0.000000
+farm,22,fwd_PSH_flag_count,0,15,0.000000
+farm,23,bwd_PSH_flag_count,0,15,0.000000
+farm,25,fwd_pkts_payload.max,0,15,0.000000
+farm,26,bwd_pkts_payload.max,0,15,0.000000
+farm,27,flow_pkts_payload.avg,0,15,0.000000
+farm,28,flow_pkts_payload.std,0,15,0.000000
+farm,29,fwd_iat.avg,0,15,0.000000
+farm,30,bwd_iat.avg,0,15,0.000000
+farm,31,flow_iat.min,0,15,0.000000
+farm,32,flow_iat.max,0,15,0.000000
+farm,33,flow_iat.std,0,15,0.000000
+farm,34,payload_bytes_per_second,0,15,0.000000
+profile,0,Duration,15,15,1.000000
+profile,1,Scr_bytes,10,15,0.666667
+profile,21,Des_bytes_ratio,8,15,0.533333
+profile,5,is_syn_only,7,15,0.466667
+profile,9,FIN or RST,6,15,0.400000
+profile,20,Scr_bytes_ratio,5,15,0.333333
+profile,13,Des_ip_bytes,4,15,0.266667
+profile,19,Des_pkts_ratio,4,15,0.266667
+profile,2,Des_bytes,3,15,0.200000
+profile,11,Scr_ip_bytes,3,15,0.200000
+profile,8,is_with_payload,2,15,0.133333
+profile,12,Des_pkts,2,15,0.133333
+profile,15,total_packet,2,15,0.133333
+profile,16,paket_rate,2,15,0.133333
+profile,3,Conn_state,1,15,0.066667
+profile,10,Scr_pkts,1,15,0.066667
+profile,4,missed_bytes,0,15,0.000000
+profile,6,Is_SYN_ACK,0,15,0.000000
+profile,7,is_pure_ack,0,15,0.000000
+profile,14,total_bytes,0,15,0.000000
+profile,17,byte_rate,0,15,0.000000
+profile,18,Scr_packts_ratio,0,15,0.000000
+ton,14,src_mean_size,15,15,1.000000
+ton,13,src_ip_byte_share,12,15,0.800000
+ton,7,dst_ip_bytes,10,15,0.666667
+ton,10,packet_rate,8,15,0.533333
+ton,11,ip_byte_rate,7,15,0.466667
+ton,15,dst_mean_size,6,15,0.400000
+ton,4,src_pkts,5,15,0.333333
+ton,9,ip_bytes,4,15,0.266667
+ton,1,src_bytes,3,15,0.200000
+ton,5,src_ip_bytes,2,15,0.133333
+ton,12,src_packet_share,2,15,0.133333
+ton,8,packets,1,15,0.066667
+ton,0,duration,0,15,0.000000
+ton,2,dst_bytes,0,15,0.000000
+ton,3,missed_bytes,0,15,0.000000
+ton,6,dst_pkts,0,15,0.000000
+unsw,3,sbytes,15,15,1.000000
+unsw,26,ct_state_ttl,15,15,1.000000
+unsw,35,ct_srv_dst,15,15,1.000000
+unsw,21,smean,14,15,0.933333
+unsw,11,dloss,6,15,0.400000
+unsw,22,dmean,6,15,0.400000
+unsw,7,dttl,2,15,0.133333
+unsw,4,dbytes,1,15,0.066667
+unsw,30,ct_dst_src_ltm,1,15,0.066667
+unsw,0,dur,0,15,0.000000
+unsw,1,spkts,0,15,0.000000
+unsw,2,dpkts,0,15,0.000000
+unsw,5,rate,0,15,0.000000
+unsw,6,sttl,0,15,0.000000
+unsw,8,sload,0,15,0.000000
+unsw,9,dload,0,15,0.000000
+unsw,10,sloss,0,15,0.000000
+unsw,12,sinpkt,0,15,0.000000
+unsw,13,dinpkt,0,15,0.000000
+unsw,14,sjit,0,15,0.000000
+unsw,15,djit,0,15,0.000000
+unsw,16,swin,0,15,0.000000
+unsw,17,dwin,0,15,0.000000
+unsw,18,tcprtt,0,15,0.000000
+unsw,19,synack,0,15,0.000000
+unsw,20,ackdat,0,15,0.000000
+unsw,23,trans_depth,0,15,0.000000
+unsw,24,response_body_len,0,15,0.000000
+unsw,25,ct_srv_src,0,15,0.000000
+unsw,27,ct_dst_ltm,0,15,0.000000
+unsw,28,ct_src_dport_ltm,0,15,0.000000
+unsw,29,ct_dst_sport_ltm,0,15,0.000000
+unsw,31,is_ftp_login,0,15,0.000000
+unsw,32,ct_ftp_cmd,0,15,0.000000
+unsw,33,ct_flw_http_mthd,0,15,0.000000
+unsw,34,ct_src_ltm,0,15,0.000000
+unsw,36,is_sm_ips_ports,0,15,0.000000
+wustl,28,sTtl,15,15,1.000000
+wustl,29,dTtl,15,15,1.000000
+wustl,4,DstBytes,7,15,0.466667
+wustl,6,TotBytes,6,15,0.400000
+wustl,16,pLoss,6,15,0.400000
+wustl,3,TotPkts,5,15,0.333333
+wustl,36,SrcJitAct,5,15,0.333333
+wustl,5,SrcBytes,4,15,0.266667
+wustl,19,SIntPkt,3,15,0.200000
+wustl,1,SrcPkts,2,15,0.133333
+wustl,12,Rate,2,15,0.133333
+wustl,18,DstJitter,2,15,0.133333
+wustl,21,Proto,2,15,0.133333
+wustl,20,DIntPkt,1,15,0.066667
+wustl,0,Mean,0,15,0.000000
+wustl,2,DstPkts,0,15,0.000000
+wustl,7,SrcLoad,0,15,0.000000
+wustl,8,DstLoad,0,15,0.000000
+wustl,9,Load,0,15,0.000000
+wustl,10,SrcRate,0,15,0.000000
+wustl,11,DstRate,0,15,0.000000
+wustl,13,SrcLoss,0,15,0.000000
+wustl,14,DstLoss,0,15,0.000000
+wustl,15,Loss,0,15,0.000000
+wustl,17,SrcJitter,0,15,0.000000
+wustl,22,Dur,0,15,0.000000
+wustl,23,TcpRtt,0,15,0.000000
+wustl,24,Sum,0,15,0.000000
+wustl,25,Min,0,15,0.000000
+wustl,26,Max,0,15,0.000000
+wustl,27,sDSb,0,15,0.000000
+wustl,30,SAppBytes,0,15,0.000000
+wustl,31,DAppBytes,0,15,0.000000
+wustl,32,TotAppByte,0,15,0.000000
+wustl,33,SynAck,0,15,0.000000
+wustl,34,RunTime,0,15,0.000000
+wustl,35,sTos,0,15,0.000000
+wustl,37,DstJitAct,0,15,0.000000

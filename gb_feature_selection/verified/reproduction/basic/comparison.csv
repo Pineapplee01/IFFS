@@ -1,0 +1,6 @@
+method,k,model,n,macro_f1,balanced_accuracy,accuracy,far,attack_recall
+MI,3,RF,1,1.0,1.0,1.0,0.0,1.0
+GB_local,3,RF,1,1.0,1.0,1.0,0.0,1.0
+CMIM6_split,3,RF,1,1.0,1.0,1.0,0.0,1.0
+KM_local,3,RF,1,1.0,1.0,1.0,0.0,1.0
+Blind_local,3,RF,1,1.0,1.0,1.0,0.0,1.0

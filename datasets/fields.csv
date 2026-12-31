@@ -1,0 +1,235 @@
+source,target,field,position,csv_inputs,basis,pre_export_dependencies
+cic,Label,Flow Duration,0,Flow Duration,as_provided,unknown
+cic,Label,Total Fwd Packets,1,Total Fwd Packets,as_provided,unknown
+cic,Label,Total Backward Packets,2,Total Backward Packets,as_provided,unknown
+cic,Label,Total Length of Fwd Packets,3,Total Length of Fwd Packets,as_provided,unknown
+cic,Label,Total Length of Bwd Packets,4,Total Length of Bwd Packets,as_provided,unknown
+cic,Label,Fwd Packet Length Max,5,Fwd Packet Length Max,as_provided,unknown
+cic,Label,Fwd Packet Length Min,6,Fwd Packet Length Min,as_provided,unknown
+cic,Label,Fwd Packet Length Mean,7,Fwd Packet Length Mean,as_provided,unknown
+cic,Label,Fwd Packet Length Std,8,Fwd Packet Length Std,as_provided,unknown
+cic,Label,Bwd Packet Length Max,9,Bwd Packet Length Max,as_provided,unknown
+cic,Label,Bwd Packet Length Min,10,Bwd Packet Length Min,as_provided,unknown
+cic,Label,Bwd Packet Length Mean,11,Bwd Packet Length Mean,as_provided,unknown
+cic,Label,Bwd Packet Length Std,12,Bwd Packet Length Std,as_provided,unknown
+cic,Label,Flow Bytes/s,13,Flow Bytes/s,as_provided,unknown
+cic,Label,Flow Packets/s,14,Flow Packets/s,as_provided,unknown
+cic,Label,Flow IAT Mean,15,Flow IAT Mean,as_provided,unknown
+cic,Label,Flow IAT Std,16,Flow IAT Std,as_provided,unknown
+cic,Label,Flow IAT Max,17,Flow IAT Max,as_provided,unknown
+cic,Label,Flow IAT Min,18,Flow IAT Min,as_provided,unknown
+cic,Label,Fwd IAT Total,19,Fwd IAT Total,as_provided,unknown
+cic,Label,Fwd IAT Mean,20,Fwd IAT Mean,as_provided,unknown
+cic,Label,Fwd IAT Std,21,Fwd IAT Std,as_provided,unknown
+cic,Label,Fwd IAT Max,22,Fwd IAT Max,as_provided,unknown
+cic,Label,Fwd IAT Min,23,Fwd IAT Min,as_provided,unknown
+cic,Label,Bwd IAT Total,24,Bwd IAT Total,as_provided,unknown
+cic,Label,Bwd IAT Mean,25,Bwd IAT Mean,as_provided,unknown
+cic,Label,Bwd IAT Std,26,Bwd IAT Std,as_provided,unknown
+cic,Label,Bwd IAT Max,27,Bwd IAT Max,as_provided,unknown
+cic,Label,Bwd IAT Min,28,Bwd IAT Min,as_provided,unknown
+cic,Label,Fwd PSH Flags,29,Fwd PSH Flags,as_provided,unknown
+cic,Label,Fwd URG Flags,30,Fwd URG Flags,as_provided,unknown
+cic,Label,Fwd Header Length,31,Fwd Header Length,as_provided,unknown
+cic,Label,Bwd Header Length,32,Bwd Header Length,as_provided,unknown
+cic,Label,Fwd Packets/s,33,Fwd Packets/s,as_provided,unknown
+cic,Label,Bwd Packets/s,34,Bwd Packets/s,as_provided,unknown
+cic,Label,Min Packet Length,35,Min Packet Length,as_provided,unknown
+cic,Label,Max Packet Length,36,Max Packet Length,as_provided,unknown
+cic,Label,Packet Length Mean,37,Packet Length Mean,as_provided,unknown
+cic,Label,Packet Length Std,38,Packet Length Std,as_provided,unknown
+cic,Label,Packet Length Variance,39,Packet Length Variance,as_provided,unknown
+cic,Label,FIN Flag Count,40,FIN Flag Count,as_provided,unknown
+cic,Label,SYN Flag Count,41,SYN Flag Count,as_provided,unknown
+cic,Label,RST Flag Count,42,RST Flag Count,as_provided,unknown
+cic,Label,PSH Flag Count,43,PSH Flag Count,as_provided,unknown
+cic,Label,ACK Flag Count,44,ACK Flag Count,as_provided,unknown
+cic,Label,URG Flag Count,45,URG Flag Count,as_provided,unknown
+cic,Label,CWE Flag Count,46,CWE Flag Count,as_provided,unknown
+cic,Label,ECE Flag Count,47,ECE Flag Count,as_provided,unknown
+cic,Label,Down/Up Ratio,48,Down/Up Ratio,as_provided,unknown
+cic,Label,Average Packet Size,49,Average Packet Size,as_provided,unknown
+cic,Label,Init_Win_bytes_forward,50,Init_Win_bytes_forward,as_provided,unknown
+cic,Label,Init_Win_bytes_backward,51,Init_Win_bytes_backward,as_provided,unknown
+cic,Label,act_data_pkt_fwd,52,act_data_pkt_fwd,as_provided,unknown
+cic,Label,min_seg_size_forward,53,min_seg_size_forward,as_provided,unknown
+cic,Label,Active Mean,54,Active Mean,as_provided,unknown
+cic,Label,Active Std,55,Active Std,as_provided,unknown
+cic,Label,Active Max,56,Active Max,as_provided,unknown
+cic,Label,Active Min,57,Active Min,as_provided,unknown
+cic,Label,Idle Mean,58,Idle Mean,as_provided,unknown
+cic,Label,Idle Std,59,Idle Std,as_provided,unknown
+cic,Label,Idle Max,60,Idle Max,as_provided,unknown
+cic,Label,Idle Min,61,Idle Min,as_provided,unknown
+unsw,attack_cat,dur,0,dur,as_provided,unknown
+unsw,attack_cat,spkts,1,spkts,as_provided,unknown
+unsw,attack_cat,dpkts,2,dpkts,as_provided,unknown
+unsw,attack_cat,sbytes,3,sbytes,as_provided,unknown
+unsw,attack_cat,dbytes,4,dbytes,as_provided,unknown
+unsw,attack_cat,rate,5,rate,as_provided,unknown
+unsw,attack_cat,sttl,6,sttl,as_provided,unknown
+unsw,attack_cat,dttl,7,dttl,as_provided,unknown
+unsw,attack_cat,sload,8,sload,as_provided,unknown
+unsw,attack_cat,dload,9,dload,as_provided,unknown
+unsw,attack_cat,sloss,10,sloss,as_provided,unknown
+unsw,attack_cat,dloss,11,dloss,as_provided,unknown
+unsw,attack_cat,sinpkt,12,sinpkt,as_provided,unknown
+unsw,attack_cat,dinpkt,13,dinpkt,as_provided,unknown
+unsw,attack_cat,sjit,14,sjit,as_provided,unknown
+unsw,attack_cat,djit,15,djit,as_provided,unknown
+unsw,attack_cat,swin,16,swin,as_provided,unknown
+unsw,attack_cat,dwin,17,dwin,as_provided,unknown
+unsw,attack_cat,tcprtt,18,tcprtt,as_provided,unknown
+unsw,attack_cat,synack,19,synack,as_provided,unknown
+unsw,attack_cat,ackdat,20,ackdat,as_provided,unknown
+unsw,attack_cat,smean,21,smean,as_provided,unknown
+unsw,attack_cat,dmean,22,dmean,as_provided,unknown
+unsw,attack_cat,trans_depth,23,trans_depth,as_provided,unknown
+unsw,attack_cat,response_body_len,24,response_body_len,as_provided,unknown
+unsw,attack_cat,ct_srv_src,25,ct_srv_src,as_provided,unknown
+unsw,attack_cat,ct_state_ttl,26,ct_state_ttl,as_provided,unknown
+unsw,attack_cat,ct_dst_ltm,27,ct_dst_ltm,as_provided,unknown
+unsw,attack_cat,ct_src_dport_ltm,28,ct_src_dport_ltm,as_provided,unknown
+unsw,attack_cat,ct_dst_sport_ltm,29,ct_dst_sport_ltm,as_provided,unknown
+unsw,attack_cat,ct_dst_src_ltm,30,ct_dst_src_ltm,as_provided,unknown
+unsw,attack_cat,is_ftp_login,31,is_ftp_login,as_provided,unknown
+unsw,attack_cat,ct_ftp_cmd,32,ct_ftp_cmd,as_provided,unknown
+unsw,attack_cat,ct_flw_http_mthd,33,ct_flw_http_mthd,as_provided,unknown
+unsw,attack_cat,ct_src_ltm,34,ct_src_ltm,as_provided,unknown
+unsw,attack_cat,ct_srv_dst,35,ct_srv_dst,as_provided,unknown
+unsw,attack_cat,is_sm_ips_ports,36,is_sm_ips_ports,as_provided,unknown
+wustl,Traffic,Mean,0,Mean,as_provided,unknown
+wustl,Traffic,SrcPkts,1,SrcPkts,as_provided,unknown
+wustl,Traffic,DstPkts,2,DstPkts,as_provided,unknown
+wustl,Traffic,TotPkts,3,TotPkts,as_provided,unknown
+wustl,Traffic,DstBytes,4,DstBytes,as_provided,unknown
+wustl,Traffic,SrcBytes,5,SrcBytes,as_provided,unknown
+wustl,Traffic,TotBytes,6,TotBytes,as_provided,unknown
+wustl,Traffic,SrcLoad,7,SrcLoad,as_provided,unknown
+wustl,Traffic,DstLoad,8,DstLoad,as_provided,unknown
+wustl,Traffic,Load,9,Load,as_provided,unknown
+wustl,Traffic,SrcRate,10,SrcRate,as_provided,unknown
+wustl,Traffic,DstRate,11,DstRate,as_provided,unknown
+wustl,Traffic,Rate,12,Rate,as_provided,unknown
+wustl,Traffic,SrcLoss,13,SrcLoss,as_provided,unknown
+wustl,Traffic,DstLoss,14,DstLoss,as_provided,unknown
+wustl,Traffic,Loss,15,Loss,as_provided,unknown
+wustl,Traffic,pLoss,16,pLoss,as_provided,unknown
+wustl,Traffic,SrcJitter,17,SrcJitter,as_provided,unknown
+wustl,Traffic,DstJitter,18,DstJitter,as_provided,unknown
+wustl,Traffic,SIntPkt,19,SIntPkt,as_provided,unknown
+wustl,Traffic,DIntPkt,20,DIntPkt,as_provided,unknown
+wustl,Traffic,Proto,21,Proto,as_provided,unknown
+wustl,Traffic,Dur,22,Dur,as_provided,unknown
+wustl,Traffic,TcpRtt,23,TcpRtt,as_provided,unknown
+wustl,Traffic,Sum,24,Sum,as_provided,unknown
+wustl,Traffic,Min,25,Min,as_provided,unknown
+wustl,Traffic,Max,26,Max,as_provided,unknown
+wustl,Traffic,sDSb,27,sDSb,as_provided,unknown
+wustl,Traffic,sTtl,28,sTtl,as_provided,unknown
+wustl,Traffic,dTtl,29,dTtl,as_provided,unknown
+wustl,Traffic,SAppBytes,30,SAppBytes,as_provided,unknown
+wustl,Traffic,DAppBytes,31,DAppBytes,as_provided,unknown
+wustl,Traffic,TotAppByte,32,TotAppByte,as_provided,unknown
+wustl,Traffic,SynAck,33,SynAck,as_provided,unknown
+wustl,Traffic,RunTime,34,RunTime,as_provided,unknown
+wustl,Traffic,sTos,35,sTos,as_provided,unknown
+wustl,Traffic,SrcJitAct,36,SrcJitAct,as_provided,unknown
+wustl,Traffic,DstJitAct,37,DstJitAct,as_provided,unknown
+profile,class2,Duration,0,Duration,as_provided,unknown
+profile,class2,Scr_bytes,1,Scr_bytes,as_provided,unknown
+profile,class2,Des_bytes,2,Des_bytes,as_provided,unknown
+profile,class2,Conn_state,3,Conn_state,as_provided,unknown
+profile,class2,missed_bytes,4,missed_bytes,as_provided,unknown
+profile,class2,is_syn_only,5,is_syn_only,as_provided,unknown
+profile,class2,Is_SYN_ACK,6,Is_SYN_ACK,as_provided,unknown
+profile,class2,is_pure_ack,7,is_pure_ack,as_provided,unknown
+profile,class2,is_with_payload,8,is_with_payload,as_provided,unknown
+profile,class2,FIN or RST,9,FIN or RST,as_provided,unknown
+profile,class2,Scr_pkts,10,Scr_pkts,as_provided,unknown
+profile,class2,Scr_ip_bytes,11,Scr_ip_bytes,as_provided,unknown
+profile,class2,Des_pkts,12,Des_pkts,as_provided,unknown
+profile,class2,Des_ip_bytes,13,Des_ip_bytes,as_provided,unknown
+profile,class2,total_bytes,14,total_bytes,as_provided,unknown
+profile,class2,total_packet,15,total_packet,as_provided,unknown
+profile,class2,paket_rate,16,paket_rate,as_provided,unknown
+profile,class2,byte_rate,17,byte_rate,as_provided,unknown
+profile,class2,Scr_packts_ratio,18,Scr_packts_ratio,as_provided,unknown
+profile,class2,Des_pkts_ratio,19,Des_pkts_ratio,as_provided,unknown
+profile,class2,Scr_bytes_ratio,20,Scr_bytes_ratio,as_provided,unknown
+profile,class2,Des_bytes_ratio,21,Des_bytes_ratio,as_provided,unknown
+ton,type,duration,0,duration,as_provided,unknown
+ton,type,src_bytes,1,src_bytes,as_provided,unknown
+ton,type,dst_bytes,2,dst_bytes,as_provided,unknown
+ton,type,missed_bytes,3,missed_bytes,as_provided,unknown
+ton,type,src_pkts,4,src_pkts,as_provided,unknown
+ton,type,src_ip_bytes,5,src_ip_bytes,as_provided,unknown
+ton,type,dst_pkts,6,dst_pkts,as_provided,unknown
+ton,type,dst_ip_bytes,7,dst_ip_bytes,as_provided,unknown
+ton,type,packets,8,src_pkts|dst_pkts,project_formula,unknown
+ton,type,ip_bytes,9,src_ip_bytes|dst_ip_bytes,project_formula,unknown
+ton,type,packet_rate,10,src_pkts|dst_pkts|duration,project_formula,unknown
+ton,type,ip_byte_rate,11,src_ip_bytes|dst_ip_bytes|duration,project_formula,unknown
+ton,type,src_packet_share,12,src_pkts|dst_pkts,project_formula,unknown
+ton,type,src_ip_byte_share,13,src_ip_bytes|dst_ip_bytes,project_formula,unknown
+ton,type,src_mean_size,14,src_ip_bytes|src_pkts,project_formula,unknown
+ton,type,dst_mean_size,15,dst_ip_bytes|dst_pkts,project_formula,unknown
+edge,Attack_type,arp.opcode,0,arp.opcode,as_provided,unknown
+edge,Attack_type,arp.hw.size,1,arp.hw.size,as_provided,unknown
+edge,Attack_type,http.content_length,2,http.content_length,as_provided,unknown
+edge,Attack_type,http.response,3,http.response,as_provided,unknown
+edge,Attack_type,tcp.connection.fin,4,tcp.connection.fin,as_provided,unknown
+edge,Attack_type,tcp.connection.rst,5,tcp.connection.rst,as_provided,unknown
+edge,Attack_type,tcp.connection.syn,6,tcp.connection.syn,as_provided,unknown
+edge,Attack_type,tcp.connection.synack,7,tcp.connection.synack,as_provided,unknown
+edge,Attack_type,tcp.flags,8,tcp.flags,as_provided,unknown
+edge,Attack_type,tcp.flags.ack,9,tcp.flags.ack,as_provided,unknown
+edge,Attack_type,tcp.len,10,tcp.len,as_provided,unknown
+edge,Attack_type,udp.time_delta,11,udp.time_delta,as_provided,unknown
+edge,Attack_type,dns.qry.name.len,12,dns.qry.name.len,as_provided,unknown
+edge,Attack_type,dns.qry.qu,13,dns.qry.qu,as_provided,unknown
+edge,Attack_type,dns.retransmission,14,dns.retransmission,as_provided,unknown
+edge,Attack_type,dns.retransmit_request,15,dns.retransmit_request,as_provided,unknown
+edge,Attack_type,mqtt.conflag.cleansess,16,mqtt.conflag.cleansess,as_provided,unknown
+edge,Attack_type,mqtt.conflags,17,mqtt.conflags,as_provided,unknown
+edge,Attack_type,mqtt.hdrflags,18,mqtt.hdrflags,as_provided,unknown
+edge,Attack_type,mqtt.len,19,mqtt.len,as_provided,unknown
+edge,Attack_type,mqtt.msgtype,20,mqtt.msgtype,as_provided,unknown
+edge,Attack_type,mqtt.proto_len,21,mqtt.proto_len,as_provided,unknown
+edge,Attack_type,mqtt.topic_len,22,mqtt.topic_len,as_provided,unknown
+edge,Attack_type,mqtt.ver,23,mqtt.ver,as_provided,unknown
+farm,traffic,duration,0,duration,as_provided,unknown
+farm,traffic,orig_bytes,1,orig_bytes,as_provided,unknown
+farm,traffic,resp_bytes,2,resp_bytes,as_provided,unknown
+farm,traffic,missed_bytes,3,missed_bytes,as_provided,unknown
+farm,traffic,orig_pkts,4,orig_pkts,as_provided,unknown
+farm,traffic,orig_ip_bytes,5,orig_ip_bytes,as_provided,unknown
+farm,traffic,resp_pkts,6,resp_pkts,as_provided,unknown
+farm,traffic,resp_ip_bytes,7,resp_ip_bytes,as_provided,unknown
+farm,traffic,flow_duration,8,flow_duration,as_provided,unknown
+farm,traffic,fwd_pkts_tot,9,fwd_pkts_tot,as_provided,unknown
+farm,traffic,bwd_pkts_tot,10,bwd_pkts_tot,as_provided,unknown
+farm,traffic,fwd_data_pkts_tot,11,fwd_data_pkts_tot,as_provided,unknown
+farm,traffic,bwd_data_pkts_tot,12,bwd_data_pkts_tot,as_provided,unknown
+farm,traffic,fwd_pkts_per_sec,13,fwd_pkts_per_sec,as_provided,unknown
+farm,traffic,bwd_pkts_per_sec,14,bwd_pkts_per_sec,as_provided,unknown
+farm,traffic,flow_pkts_per_sec,15,flow_pkts_per_sec,as_provided,unknown
+farm,traffic,down_up_ratio,16,down_up_ratio,as_provided,unknown
+farm,traffic,fwd_header_size_tot,17,fwd_header_size_tot,as_provided,unknown
+farm,traffic,bwd_header_size_tot,18,bwd_header_size_tot,as_provided,unknown
+farm,traffic,flow_FIN_flag_count,19,flow_FIN_flag_count,as_provided,unknown
+farm,traffic,flow_SYN_flag_count,20,flow_SYN_flag_count,as_provided,unknown
+farm,traffic,flow_RST_flag_count,21,flow_RST_flag_count,as_provided,unknown
+farm,traffic,fwd_PSH_flag_count,22,fwd_PSH_flag_count,as_provided,unknown
+farm,traffic,bwd_PSH_flag_count,23,bwd_PSH_flag_count,as_provided,unknown
+farm,traffic,flow_ACK_flag_count,24,flow_ACK_flag_count,as_provided,unknown
+farm,traffic,fwd_pkts_payload.max,25,fwd_pkts_payload.max,as_provided,unknown
+farm,traffic,bwd_pkts_payload.max,26,bwd_pkts_payload.max,as_provided,unknown
+farm,traffic,flow_pkts_payload.avg,27,flow_pkts_payload.avg,as_provided,unknown
+farm,traffic,flow_pkts_payload.std,28,flow_pkts_payload.std,as_provided,unknown
+farm,traffic,fwd_iat.avg,29,fwd_iat.avg,as_provided,unknown
+farm,traffic,bwd_iat.avg,30,bwd_iat.avg,as_provided,unknown
+farm,traffic,flow_iat.min,31,flow_iat.min,as_provided,unknown
+farm,traffic,flow_iat.max,32,flow_iat.max,as_provided,unknown
+farm,traffic,flow_iat.std,33,flow_iat.std,as_provided,unknown
+farm,traffic,payload_bytes_per_second,34,payload_bytes_per_second,as_provided,unknown

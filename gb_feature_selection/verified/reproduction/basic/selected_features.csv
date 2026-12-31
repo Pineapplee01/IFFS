@@ -1,0 +1,6 @@
+fold,seed,method,k,ids,fields
+0,17101,MI,3,"0,5,6",duration|flag|ratio
+0,17101,GB_local,3,"0,5,6",duration|flag|ratio
+0,17101,CMIM6_split,3,"0,5,4",duration|flag|gap
+0,17101,KM_local,3,"0,5,6",duration|flag|ratio
+0,17101,Blind_local,3,"0,5,6",duration|flag|ratio

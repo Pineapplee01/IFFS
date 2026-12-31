@@ -1,0 +1,29 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "processes": [
+    "xor2",
+    "xor3",
+    "flow"
+  ],
+  "n": 4096,
+  "p": 0.5,
+  "q": 0.05,
+  "methods": [
+    "MI",
+    "GB_local",
+    "KM_local",
+    "Blind_local",
+    "CMIM6_split"
+  ]
+}

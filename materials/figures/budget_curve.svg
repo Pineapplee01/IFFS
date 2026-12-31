@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="562" viewBox="0 0 1200 562" role="img"><title>从两个字段增加到五个字段</title>
+<desc>五个工业与物联网来源等权平均   /   RF80 外折 Macro-F1（%）   /   每个点 75 折</desc>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="562" rx="16" fill="#f6f9fb"/>
+<rect x="36" y="27" width="6" height="19" rx="3" fill="#007568"/>
+<text x="54" y="42" fill="#007568" font-size="16" font-weight="700" text-anchor="start">IFFS     /     GB-FS-CMZ     /     01    FIELD BUDGET</text>
+<text x="36" y="86" fill="#112f43" font-size="30" font-weight="700" text-anchor="start">从两个字段增加到五个字段</text>
+<text x="36" y="119" fill="#476376" font-size="18" font-weight="400" text-anchor="start">五个工业与物联网来源等权平均   /   RF80 外折 Macro-F1（%）   /   每个点 75 折</text>
+<path d="M83 466L610 466" stroke="#d8e4ea" stroke-width="1"/>
+<text x="65" y="472" fill="#476376" font-size="16" font-weight="400" text-anchor="end">56</text>
+<path d="M83 416L610 416" stroke="#d8e4ea" stroke-width="1"/>
+<text x="65" y="422" fill="#476376" font-size="16" font-weight="400" text-anchor="end">58</text>
+<path d="M83 366L610 366" stroke="#d8e4ea" stroke-width="1"/>
+<text x="65" y="372" fill="#476376" font-size="16" font-weight="400" text-anchor="end">60</text>
+<path d="M83 316L610 316" stroke="#d8e4ea" stroke-width="1"/>
+<text x="65" y="322" fill="#476376" font-size="16" font-weight="400" text-anchor="end">62</text>
+<path d="M83 266L610 266" stroke="#d8e4ea" stroke-width="1"/>
+<text x="65" y="272" fill="#476376" font-size="16" font-weight="400" text-anchor="end">64</text>
+<path d="M83 216L610 216" stroke="#d8e4ea" stroke-width="1"/>
+<text x="65" y="222" fill="#476376" font-size="16" font-weight="400" text-anchor="end">66</text>
+<path d="M83 166L610 166" stroke="#d8e4ea" stroke-width="1"/>
+<text x="65" y="172" fill="#476376" font-size="16" font-weight="400" text-anchor="end">68</text>
+<text x="100" y="499" fill="#476376" font-size="18" font-weight="500" text-anchor="middle">2 列</text>
+<text x="838" y="193" fill="#476376" font-size="16" font-weight="600" text-anchor="middle">k = 2</text>
+<text x="263" y="499" fill="#476376" font-size="18" font-weight="500" text-anchor="middle">3 列</text>
+<text x="928" y="193" fill="#476376" font-size="16" font-weight="600" text-anchor="middle">k = 3</text>
+<text x="426" y="499" fill="#476376" font-size="18" font-weight="500" text-anchor="middle">4 列</text>
+<text x="1018" y="193" fill="#476376" font-size="16" font-weight="600" text-anchor="middle">k = 4</text>
+<text x="589" y="499" fill="#476376" font-size="18" font-weight="500" text-anchor="middle">5 列</text>
+<text x="1108" y="193" fill="#476376" font-size="16" font-weight="600" text-anchor="middle">k = 5</text>
+<rect x="634" y="208" width="534" height="43" rx="6" fill="#dcefe9"/>
+<circle cx="654" cy="230" r="6" fill="#007568"/>
+<text x="671" y="236" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">GB_local</text>
+<circle cx="100" cy="406.9502487591" r="7" fill="#007568"/>
+<text x="838" y="236" fill="#007568" font-size="17" font-weight="600" text-anchor="middle">58.362</text>
+<path d="M100 406.9502487591L263 272.23804784280003" stroke="#007568" stroke-width="2.6"/>
+<circle cx="263" cy="272.23804784280003" r="7" fill="#007568"/>
+<text x="928" y="236" fill="#007568" font-size="17" font-weight="600" text-anchor="middle">63.750</text>
+<path d="M263 272.23804784280003L426 224.2451808717334" stroke="#007568" stroke-width="2.6"/>
+<circle cx="426" cy="224.2451808717334" r="7" fill="#007568"/>
+<text x="1018" y="236" fill="#007568" font-size="17" font-weight="600" text-anchor="middle">65.670</text>
+<path d="M426 224.2451808717334L589 208.7761134983001" stroke="#007568" stroke-width="2.6"/>
+<circle cx="589" cy="208.7761134983001" r="7" fill="#007568"/>
+<text x="1108" y="236" fill="#007568" font-size="17" font-weight="600" text-anchor="middle">66.289</text>
+<rect x="634" y="260" width="534" height="43" rx="6" fill="#ffffff"/>
+<circle cx="654" cy="282" r="6" fill="#bc542e"/>
+<text x="671" y="288" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">CMIM6_split</text>
+<circle cx="100" cy="418.3912534171334" r="6" fill="#bc542e"/>
+<text x="838" y="288" fill="#bc542e" font-size="17" font-weight="600" text-anchor="middle">57.904</text>
+<path d="M100 418.3912534171334L263 262.9823004653332" stroke="#bc542e" stroke-width="2.6"/>
+<circle cx="263" cy="262.9823004653332" r="6" fill="#bc542e"/>
+<text x="928" y="288" fill="#bc542e" font-size="17" font-weight="600" text-anchor="middle">64.121</text>
+<path d="M263 262.9823004653332L426 245.4927009837899" stroke="#bc542e" stroke-width="2.6"/>
+<circle cx="426" cy="245.4927009837899" r="6" fill="#bc542e"/>
+<text x="1018" y="288" fill="#bc542e" font-size="17" font-weight="600" text-anchor="middle">64.820</text>
+<path d="M426 245.4927009837899L589 222.73585713051352" stroke="#bc542e" stroke-width="2.6"/>
+<circle cx="589" cy="222.73585713051352" r="6" fill="#bc542e"/>
+<text x="1108" y="288" fill="#bc542e" font-size="17" font-weight="600" text-anchor="middle">65.731</text>
+<rect x="634" y="312" width="534" height="43" rx="6" fill="#ffffff"/>
+<circle cx="654" cy="334" r="6" fill="#3764aa"/>
+<text x="671" y="340" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">KM_local</text>
+<circle cx="100" cy="417.54390479873337" r="5" fill="#3764aa"/>
+<text x="838" y="340" fill="#3764aa" font-size="17" font-weight="600" text-anchor="middle">57.938</text>
+<path d="M100 417.54390479873337L263 277.05141096783325" stroke="#3764aa" stroke-width="2.6"/>
+<circle cx="263" cy="277.05141096783325" r="5" fill="#3764aa"/>
+<text x="928" y="340" fill="#3764aa" font-size="17" font-weight="600" text-anchor="middle">63.558</text>
+<path d="M263 277.05141096783325L426 227.9940126323666" stroke="#3764aa" stroke-width="2.6"/>
+<circle cx="426" cy="227.9940126323666" r="5" fill="#3764aa"/>
+<text x="1018" y="340" fill="#3764aa" font-size="17" font-weight="600" text-anchor="middle">65.520</text>
+<path d="M426 227.9940126323666L589 206.57567060660006" stroke="#3764aa" stroke-width="2.6"/>
+<circle cx="589" cy="206.57567060660006" r="5" fill="#3764aa"/>
+<text x="1108" y="340" fill="#3764aa" font-size="17" font-weight="600" text-anchor="middle">66.377</text>
+<rect x="634" y="364" width="534" height="43" rx="6" fill="#ffffff"/>
+<circle cx="654" cy="386" r="6" fill="#795199"/>
+<text x="671" y="392" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">Blind_local</text>
+<circle cx="100" cy="406.9502487591" r="4" fill="#795199"/>
+<text x="838" y="392" fill="#795199" font-size="17" font-weight="600" text-anchor="middle">58.362</text>
+<path d="M100 406.9502487591L263 273.6350259112999" stroke="#795199" stroke-width="2.6"/>
+<circle cx="263" cy="273.6350259112999" r="4" fill="#795199"/>
+<text x="928" y="392" fill="#795199" font-size="17" font-weight="600" text-anchor="middle">63.695</text>
+<path d="M263 273.6350259112999L426 219.58832848566664" stroke="#795199" stroke-width="2.6"/>
+<circle cx="426" cy="219.58832848566664" r="4" fill="#795199"/>
+<text x="1018" y="392" fill="#795199" font-size="17" font-weight="600" text-anchor="middle">65.856</text>
+<path d="M426 219.58832848566664L589 206.13694914893335" stroke="#795199" stroke-width="2.6"/>
+<circle cx="589" cy="206.13694914893335" r="4" fill="#795199"/>
+<text x="1108" y="392" fill="#795199" font-size="17" font-weight="600" text-anchor="middle">66.395</text>
+<text x="636" y="456" fill="#476376" font-size="16" font-weight="400" text-anchor="start">线条重合时以右表为准。</text>
+<text x="36" y="538" fill="#476376" font-size="17" font-weight="400" text-anchor="start">同一训练路径截取前 k 列，外折只用于评估。不同预算下，排名会发生变化。</text>
+</svg>

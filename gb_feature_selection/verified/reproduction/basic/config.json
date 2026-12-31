@@ -1,0 +1,13 @@
+{
+  "seed": 17101,
+  "test_fold": 0,
+  "k": 3,
+  "methods": [
+    "MI",
+    "GB_local",
+    "CMIM6_split",
+    "KM_local",
+    "Blind_local"
+  ],
+  "normal_label": 0
+}

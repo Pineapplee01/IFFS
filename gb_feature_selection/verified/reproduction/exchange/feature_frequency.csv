@@ -1,0 +1,11 @@
+method,k,field,selected,runs,fraction
+GB_local,5,src_mean_size,1,1,1.0
+GB_local,5,dst_ip_bytes,1,1,1.0
+GB_local,5,packet_rate,1,1,1.0
+GB_local,5,src_ip_byte_share,1,1,1.0
+GB_local,5,src_packet_share,1,1,1.0
+GB_local+swap,5,src_mean_size,1,1,1.0
+GB_local+swap,5,dst_ip_bytes,1,1,1.0
+GB_local+swap,5,packet_rate,1,1,1.0
+GB_local+swap,5,src_ip_byte_share,1,1,1.0
+GB_local+swap,5,dst_bytes,1,1,1.0

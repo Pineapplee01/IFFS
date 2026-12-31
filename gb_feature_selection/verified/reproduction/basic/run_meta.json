@@ -1,0 +1,22 @@
+{
+  "command": "demo",
+  "time_utc": "2026-12-31T05:10:38.141190+00:00",
+  "python": "3.10.22",
+  "numpy": "1.24.4",
+  "scikit-learn": "1.5.2",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3",
+  "threadpoolctl": "3.5.0",
+  "compute_seconds": 0.691,
+  "files": {
+    "candidate_scores.csv": "a49bd7cad64f814fb835da6d945e7586fc766aa0abbda6590202f871022a2c51",
+    "comparison.csv": "1eedaed8b0b3adb7b795c9f17b1b5747d1b3c66552ba8b82fa58dd0336fdf77d",
+    "config.json": "3826a42864dda5f37de4a84aadc3c39ec4923166949f03bfba49659932f1ff7c",
+    "data_card.json": "7ff0d0c418dd866d93ab1431cba0d18ba5377eb0bc30eea16de990a6b4fcb78e",
+    "feature_frequency.csv": "1d91620fbcecec567be10987e9601dd6af3ef37ec2197faaea3bb0ff272c4a6a",
+    "metrics.csv": "c6daf2a0756bc7f4f45564b212271c523e53f768a74639e22727de6b650af0ef",
+    "selected_features.csv": "b11351bcebe02921e99fd2efb0aa23fa3deacb17852e1227118a74699e650ff6",
+    "selection_trajectory.csv": "3460e1ca8fb648be000312fe9cdea89591fe4f63ffcdb323eaf2040bb852fd3e",
+    "validation_scores.csv": "ba39bfe1c2d532aefbf49a8fa2d41b0cba4dd05dfb099f6dc6e0ac528cb01e94"
+  }
+}

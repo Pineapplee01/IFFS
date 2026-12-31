@@ -1,0 +1,94 @@
+{
+  "dataset": "ton",
+  "repeat": 0,
+  "seed": 17101,
+  "source_rows": 211043,
+  "sha256": "e8d15cbfe93c74867bf76c70aacf2312618323e9dee8ef01ae9dc99295c1c2ad",
+  "sources": [
+    "84cc8fc9e328153c031a06da34a474c5c1dcbb3a5164f72e282a3d947b08fa79"
+  ],
+  "verified_against_cache": true,
+  "fields": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "missed_bytes",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "packets",
+    "ip_bytes",
+    "packet_rate",
+    "ip_byte_rate",
+    "src_packet_share",
+    "src_ip_byte_share",
+    "src_mean_size",
+    "dst_mean_size"
+  ],
+  "labels": [
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "normal",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+  ],
+  "fold_class_counts": [
+    [
+      626,
+      626,
+      626,
+      626,
+      45,
+      1544,
+      626,
+      625,
+      227,
+      429
+    ],
+    [
+      483,
+      483,
+      483,
+      483,
+      38,
+      1186,
+      483,
+      483,
+      1094,
+      784
+    ],
+    [
+      626,
+      626,
+      626,
+      626,
+      45,
+      1544,
+      626,
+      625,
+      227,
+      429
+    ]
+  ],
+  "rows": 18000,
+  "missing": 0,
+  "classes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "duplicate_vectors_across_folds": 0
+}

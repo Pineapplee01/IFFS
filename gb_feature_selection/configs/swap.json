@@ -1,0 +1,12 @@
+{
+  "seed": 17101,
+  "offset_seed": true,
+  "test_fold": 0,
+  "k": 5,
+  "models": [
+    "RF"
+  ],
+  "methods": [
+    "GB_local"
+  ]
+}

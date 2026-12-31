@@ -1,0 +1,40 @@
+{
+  "dataset": "synthetic",
+  "generator": "basic",
+  "seed": 17101,
+  "fields": [
+    "duration",
+    "length",
+    "count",
+    "rate",
+    "gap",
+    "flag",
+    "ratio",
+    "size"
+  ],
+  "rows": 900,
+  "missing": 0,
+  "classes": [
+    0,
+    1,
+    2
+  ],
+  "fold_class_counts": [
+    [
+      137,
+      81,
+      82
+    ],
+    [
+      147,
+      85,
+      68
+    ],
+    [
+      143,
+      80,
+      77
+    ]
+  ],
+  "duplicate_vectors_across_folds": 0
+}

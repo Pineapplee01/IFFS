@@ -1,0 +1,6 @@
+{
+  "dataset": "synthetic",
+  "generator": "flow/xor",
+  "train": 4096,
+  "test": 4096
+}

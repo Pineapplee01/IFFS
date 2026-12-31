@@ -1,0 +1,1776 @@
+dataset,repeat,fold,class_id,label,normal,rare,train,outer,hold
+cic,0,0,0,BENIGN,True,False,9343,4671,5019
+cic,0,0,1,Bot,False,False,38,19,18
+cic,0,0,2,DDoS,False,False,554,277,322
+cic,0,0,3,DoS GoldenEye,False,False,72,36,39
+cic,0,0,4,DoS Hulk,False,False,976,488,439
+cic,0,0,5,DoS Slowhttptest,False,False,52,26,27
+cic,0,0,6,DoS slowloris,False,False,54,27,28
+cic,0,0,7,FTP-Patator,False,False,62,31,30
+cic,0,0,8,Heartbleed,False,True,7,4,0
+cic,0,0,9,Infiltration,False,True,24,12,0
+cic,0,0,10,PortScan,False,False,682,341,21
+cic,0,0,11,SSH-Patator,False,False,54,27,23
+cic,0,0,12,Web Attack - Brute Force,False,False,36,18,18
+cic,0,0,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,0,0,14,Web Attack - XSS,False,False,32,16,16
+cic,0,1,0,BENIGN,True,False,9343,4671,5019
+cic,0,1,1,Bot,False,False,38,19,18
+cic,0,1,2,DDoS,False,False,554,277,322
+cic,0,1,3,DoS GoldenEye,False,False,72,36,39
+cic,0,1,4,DoS Hulk,False,False,976,488,439
+cic,0,1,5,DoS Slowhttptest,False,False,52,26,27
+cic,0,1,6,DoS slowloris,False,False,54,27,28
+cic,0,1,7,FTP-Patator,False,False,62,31,30
+cic,0,1,8,Heartbleed,False,True,7,4,0
+cic,0,1,9,Infiltration,False,True,24,12,0
+cic,0,1,10,PortScan,False,False,682,341,21
+cic,0,1,11,SSH-Patator,False,False,54,27,23
+cic,0,1,12,Web Attack - Brute Force,False,False,36,18,18
+cic,0,1,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,0,1,14,Web Attack - XSS,False,False,32,16,16
+cic,0,2,0,BENIGN,True,False,9342,4672,5019
+cic,0,2,1,Bot,False,False,38,19,18
+cic,0,2,2,DDoS,False,False,554,277,322
+cic,0,2,3,DoS GoldenEye,False,False,72,36,39
+cic,0,2,4,DoS Hulk,False,False,976,488,439
+cic,0,2,5,DoS Slowhttptest,False,False,52,26,27
+cic,0,2,6,DoS slowloris,False,False,54,27,28
+cic,0,2,7,FTP-Patator,False,False,62,31,30
+cic,0,2,8,Heartbleed,False,True,8,3,0
+cic,0,2,9,Infiltration,False,True,24,12,0
+cic,0,2,10,PortScan,False,False,682,341,21
+cic,0,2,11,SSH-Patator,False,False,54,27,23
+cic,0,2,12,Web Attack - Brute Force,False,False,36,18,18
+cic,0,2,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,0,2,14,Web Attack - XSS,False,False,32,16,16
+cic,1,0,0,BENIGN,True,False,9343,4671,5019
+cic,1,0,1,Bot,False,False,38,19,18
+cic,1,0,2,DDoS,False,False,554,277,322
+cic,1,0,3,DoS GoldenEye,False,False,72,36,39
+cic,1,0,4,DoS Hulk,False,False,976,488,439
+cic,1,0,5,DoS Slowhttptest,False,False,52,26,27
+cic,1,0,6,DoS slowloris,False,False,54,27,28
+cic,1,0,7,FTP-Patator,False,False,62,31,30
+cic,1,0,8,Heartbleed,False,True,7,4,0
+cic,1,0,9,Infiltration,False,True,24,12,0
+cic,1,0,10,PortScan,False,False,682,341,21
+cic,1,0,11,SSH-Patator,False,False,54,27,23
+cic,1,0,12,Web Attack - Brute Force,False,False,36,18,18
+cic,1,0,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,1,0,14,Web Attack - XSS,False,False,32,16,16
+cic,1,1,0,BENIGN,True,False,9343,4671,5019
+cic,1,1,1,Bot,False,False,38,19,18
+cic,1,1,2,DDoS,False,False,554,277,322
+cic,1,1,3,DoS GoldenEye,False,False,72,36,39
+cic,1,1,4,DoS Hulk,False,False,976,488,439
+cic,1,1,5,DoS Slowhttptest,False,False,52,26,27
+cic,1,1,6,DoS slowloris,False,False,54,27,28
+cic,1,1,7,FTP-Patator,False,False,62,31,30
+cic,1,1,8,Heartbleed,False,True,7,4,0
+cic,1,1,9,Infiltration,False,True,24,12,0
+cic,1,1,10,PortScan,False,False,682,341,21
+cic,1,1,11,SSH-Patator,False,False,54,27,23
+cic,1,1,12,Web Attack - Brute Force,False,False,36,18,18
+cic,1,1,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,1,1,14,Web Attack - XSS,False,False,32,16,16
+cic,1,2,0,BENIGN,True,False,9342,4672,5019
+cic,1,2,1,Bot,False,False,38,19,18
+cic,1,2,2,DDoS,False,False,554,277,322
+cic,1,2,3,DoS GoldenEye,False,False,72,36,39
+cic,1,2,4,DoS Hulk,False,False,976,488,439
+cic,1,2,5,DoS Slowhttptest,False,False,52,26,27
+cic,1,2,6,DoS slowloris,False,False,54,27,28
+cic,1,2,7,FTP-Patator,False,False,62,31,30
+cic,1,2,8,Heartbleed,False,True,8,3,0
+cic,1,2,9,Infiltration,False,True,24,12,0
+cic,1,2,10,PortScan,False,False,682,341,21
+cic,1,2,11,SSH-Patator,False,False,54,27,23
+cic,1,2,12,Web Attack - Brute Force,False,False,36,18,18
+cic,1,2,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,1,2,14,Web Attack - XSS,False,False,32,16,16
+cic,2,0,0,BENIGN,True,False,9343,4671,5019
+cic,2,0,1,Bot,False,False,38,19,18
+cic,2,0,2,DDoS,False,False,554,277,322
+cic,2,0,3,DoS GoldenEye,False,False,72,36,39
+cic,2,0,4,DoS Hulk,False,False,976,488,439
+cic,2,0,5,DoS Slowhttptest,False,False,52,26,27
+cic,2,0,6,DoS slowloris,False,False,54,27,28
+cic,2,0,7,FTP-Patator,False,False,62,31,30
+cic,2,0,8,Heartbleed,False,True,7,4,0
+cic,2,0,9,Infiltration,False,True,24,12,0
+cic,2,0,10,PortScan,False,False,682,341,21
+cic,2,0,11,SSH-Patator,False,False,54,27,23
+cic,2,0,12,Web Attack - Brute Force,False,False,36,18,18
+cic,2,0,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,2,0,14,Web Attack - XSS,False,False,32,16,16
+cic,2,1,0,BENIGN,True,False,9343,4671,5019
+cic,2,1,1,Bot,False,False,38,19,18
+cic,2,1,2,DDoS,False,False,554,277,322
+cic,2,1,3,DoS GoldenEye,False,False,72,36,39
+cic,2,1,4,DoS Hulk,False,False,976,488,439
+cic,2,1,5,DoS Slowhttptest,False,False,52,26,27
+cic,2,1,6,DoS slowloris,False,False,54,27,28
+cic,2,1,7,FTP-Patator,False,False,62,31,30
+cic,2,1,8,Heartbleed,False,True,7,4,0
+cic,2,1,9,Infiltration,False,True,24,12,0
+cic,2,1,10,PortScan,False,False,682,341,21
+cic,2,1,11,SSH-Patator,False,False,54,27,23
+cic,2,1,12,Web Attack - Brute Force,False,False,36,18,18
+cic,2,1,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,2,1,14,Web Attack - XSS,False,False,32,16,16
+cic,2,2,0,BENIGN,True,False,9342,4672,5019
+cic,2,2,1,Bot,False,False,38,19,18
+cic,2,2,2,DDoS,False,False,554,277,322
+cic,2,2,3,DoS GoldenEye,False,False,72,36,39
+cic,2,2,4,DoS Hulk,False,False,976,488,439
+cic,2,2,5,DoS Slowhttptest,False,False,52,26,27
+cic,2,2,6,DoS slowloris,False,False,54,27,28
+cic,2,2,7,FTP-Patator,False,False,62,31,30
+cic,2,2,8,Heartbleed,False,True,8,3,0
+cic,2,2,9,Infiltration,False,True,24,12,0
+cic,2,2,10,PortScan,False,False,682,341,21
+cic,2,2,11,SSH-Patator,False,False,54,27,23
+cic,2,2,12,Web Attack - Brute Force,False,False,36,18,18
+cic,2,2,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,2,2,14,Web Attack - XSS,False,False,32,16,16
+cic,3,0,0,BENIGN,True,False,9343,4671,5019
+cic,3,0,1,Bot,False,False,38,19,18
+cic,3,0,2,DDoS,False,False,554,277,322
+cic,3,0,3,DoS GoldenEye,False,False,72,36,39
+cic,3,0,4,DoS Hulk,False,False,976,488,439
+cic,3,0,5,DoS Slowhttptest,False,False,52,26,27
+cic,3,0,6,DoS slowloris,False,False,54,27,28
+cic,3,0,7,FTP-Patator,False,False,62,31,30
+cic,3,0,8,Heartbleed,False,True,7,4,0
+cic,3,0,9,Infiltration,False,True,24,12,0
+cic,3,0,10,PortScan,False,False,682,341,21
+cic,3,0,11,SSH-Patator,False,False,54,27,23
+cic,3,0,12,Web Attack - Brute Force,False,False,36,18,18
+cic,3,0,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,3,0,14,Web Attack - XSS,False,False,32,16,16
+cic,3,1,0,BENIGN,True,False,9343,4671,5019
+cic,3,1,1,Bot,False,False,38,19,18
+cic,3,1,2,DDoS,False,False,554,277,322
+cic,3,1,3,DoS GoldenEye,False,False,72,36,39
+cic,3,1,4,DoS Hulk,False,False,976,488,439
+cic,3,1,5,DoS Slowhttptest,False,False,52,26,27
+cic,3,1,6,DoS slowloris,False,False,54,27,28
+cic,3,1,7,FTP-Patator,False,False,62,31,30
+cic,3,1,8,Heartbleed,False,True,7,4,0
+cic,3,1,9,Infiltration,False,True,24,12,0
+cic,3,1,10,PortScan,False,False,682,341,21
+cic,3,1,11,SSH-Patator,False,False,54,27,23
+cic,3,1,12,Web Attack - Brute Force,False,False,36,18,18
+cic,3,1,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,3,1,14,Web Attack - XSS,False,False,32,16,16
+cic,3,2,0,BENIGN,True,False,9342,4672,5019
+cic,3,2,1,Bot,False,False,38,19,18
+cic,3,2,2,DDoS,False,False,554,277,322
+cic,3,2,3,DoS GoldenEye,False,False,72,36,39
+cic,3,2,4,DoS Hulk,False,False,976,488,439
+cic,3,2,5,DoS Slowhttptest,False,False,52,26,27
+cic,3,2,6,DoS slowloris,False,False,54,27,28
+cic,3,2,7,FTP-Patator,False,False,62,31,30
+cic,3,2,8,Heartbleed,False,True,8,3,0
+cic,3,2,9,Infiltration,False,True,24,12,0
+cic,3,2,10,PortScan,False,False,682,341,21
+cic,3,2,11,SSH-Patator,False,False,54,27,23
+cic,3,2,12,Web Attack - Brute Force,False,False,36,18,18
+cic,3,2,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,3,2,14,Web Attack - XSS,False,False,32,16,16
+cic,4,0,0,BENIGN,True,False,9343,4671,5019
+cic,4,0,1,Bot,False,False,38,19,18
+cic,4,0,2,DDoS,False,False,554,277,322
+cic,4,0,3,DoS GoldenEye,False,False,72,36,39
+cic,4,0,4,DoS Hulk,False,False,976,488,439
+cic,4,0,5,DoS Slowhttptest,False,False,52,26,27
+cic,4,0,6,DoS slowloris,False,False,54,27,28
+cic,4,0,7,FTP-Patator,False,False,62,31,30
+cic,4,0,8,Heartbleed,False,True,7,4,0
+cic,4,0,9,Infiltration,False,True,24,12,0
+cic,4,0,10,PortScan,False,False,682,341,21
+cic,4,0,11,SSH-Patator,False,False,54,27,23
+cic,4,0,12,Web Attack - Brute Force,False,False,36,18,18
+cic,4,0,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,4,0,14,Web Attack - XSS,False,False,32,16,16
+cic,4,1,0,BENIGN,True,False,9343,4671,5019
+cic,4,1,1,Bot,False,False,38,19,18
+cic,4,1,2,DDoS,False,False,554,277,322
+cic,4,1,3,DoS GoldenEye,False,False,72,36,39
+cic,4,1,4,DoS Hulk,False,False,976,488,439
+cic,4,1,5,DoS Slowhttptest,False,False,52,26,27
+cic,4,1,6,DoS slowloris,False,False,54,27,28
+cic,4,1,7,FTP-Patator,False,False,62,31,30
+cic,4,1,8,Heartbleed,False,True,7,4,0
+cic,4,1,9,Infiltration,False,True,24,12,0
+cic,4,1,10,PortScan,False,False,682,341,21
+cic,4,1,11,SSH-Patator,False,False,54,27,23
+cic,4,1,12,Web Attack - Brute Force,False,False,36,18,18
+cic,4,1,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,4,1,14,Web Attack - XSS,False,False,32,16,16
+cic,4,2,0,BENIGN,True,False,9342,4672,5019
+cic,4,2,1,Bot,False,False,38,19,18
+cic,4,2,2,DDoS,False,False,554,277,322
+cic,4,2,3,DoS GoldenEye,False,False,72,36,39
+cic,4,2,4,DoS Hulk,False,False,976,488,439
+cic,4,2,5,DoS Slowhttptest,False,False,52,26,27
+cic,4,2,6,DoS slowloris,False,False,54,27,28
+cic,4,2,7,FTP-Patator,False,False,62,31,30
+cic,4,2,8,Heartbleed,False,True,8,3,0
+cic,4,2,9,Infiltration,False,True,24,12,0
+cic,4,2,10,PortScan,False,False,682,341,21
+cic,4,2,11,SSH-Patator,False,False,54,27,23
+cic,4,2,12,Web Attack - Brute Force,False,False,36,18,18
+cic,4,2,13,Web Attack - Sql Injection,False,True,14,7,0
+cic,4,2,14,Web Attack - XSS,False,False,32,16,16
+unsw,0,0,0,Analysis,False,False,150,75,31
+unsw,0,0,1,Backdoor,False,True,134,67,27
+unsw,0,0,2,DoS,False,False,772,386,155
+unsw,0,0,3,Exploits,False,False,2054,1027,1036
+unsw,0,0,4,Fuzzers,False,False,1130,565,759
+unsw,0,0,5,Generic,False,False,2706,1353,229
+unsw,0,0,6,Normal,True,False,4258,2129,3351
+unsw,0,0,7,Reconnaissance,False,False,664,332,336
+unsw,0,0,8,Shellcode,False,True,96,48,61
+unsw,0,0,9,Worms,False,True,36,18,15
+unsw,0,1,0,Analysis,False,False,150,75,31
+unsw,0,1,1,Backdoor,False,True,134,67,27
+unsw,0,1,2,DoS,False,False,772,386,155
+unsw,0,1,3,Exploits,False,False,2054,1027,1036
+unsw,0,1,4,Fuzzers,False,False,1130,565,759
+unsw,0,1,5,Generic,False,False,2706,1353,229
+unsw,0,1,6,Normal,True,False,4258,2129,3351
+unsw,0,1,7,Reconnaissance,False,False,664,332,336
+unsw,0,1,8,Shellcode,False,True,96,48,61
+unsw,0,1,9,Worms,False,True,36,18,15
+unsw,0,2,0,Analysis,False,False,150,75,31
+unsw,0,2,1,Backdoor,False,True,134,67,27
+unsw,0,2,2,DoS,False,False,772,386,155
+unsw,0,2,3,Exploits,False,False,2054,1027,1036
+unsw,0,2,4,Fuzzers,False,False,1130,565,759
+unsw,0,2,5,Generic,False,False,2706,1353,229
+unsw,0,2,6,Normal,True,False,4258,2129,3351
+unsw,0,2,7,Reconnaissance,False,False,664,332,336
+unsw,0,2,8,Shellcode,False,True,96,48,61
+unsw,0,2,9,Worms,False,True,36,18,15
+unsw,1,0,0,Analysis,False,False,150,75,31
+unsw,1,0,1,Backdoor,False,True,134,67,27
+unsw,1,0,2,DoS,False,False,772,386,155
+unsw,1,0,3,Exploits,False,False,2054,1027,1036
+unsw,1,0,4,Fuzzers,False,False,1130,565,759
+unsw,1,0,5,Generic,False,False,2706,1353,229
+unsw,1,0,6,Normal,True,False,4258,2129,3351
+unsw,1,0,7,Reconnaissance,False,False,664,332,336
+unsw,1,0,8,Shellcode,False,True,96,48,61
+unsw,1,0,9,Worms,False,True,36,18,15
+unsw,1,1,0,Analysis,False,False,150,75,31
+unsw,1,1,1,Backdoor,False,True,134,67,27
+unsw,1,1,2,DoS,False,False,772,386,155
+unsw,1,1,3,Exploits,False,False,2054,1027,1036
+unsw,1,1,4,Fuzzers,False,False,1130,565,759
+unsw,1,1,5,Generic,False,False,2706,1353,229
+unsw,1,1,6,Normal,True,False,4258,2129,3351
+unsw,1,1,7,Reconnaissance,False,False,664,332,336
+unsw,1,1,8,Shellcode,False,True,96,48,61
+unsw,1,1,9,Worms,False,True,36,18,15
+unsw,1,2,0,Analysis,False,False,150,75,31
+unsw,1,2,1,Backdoor,False,True,134,67,27
+unsw,1,2,2,DoS,False,False,772,386,155
+unsw,1,2,3,Exploits,False,False,2054,1027,1036
+unsw,1,2,4,Fuzzers,False,False,1130,565,759
+unsw,1,2,5,Generic,False,False,2706,1353,229
+unsw,1,2,6,Normal,True,False,4258,2129,3351
+unsw,1,2,7,Reconnaissance,False,False,664,332,336
+unsw,1,2,8,Shellcode,False,True,96,48,61
+unsw,1,2,9,Worms,False,True,36,18,15
+unsw,2,0,0,Analysis,False,False,150,75,31
+unsw,2,0,1,Backdoor,False,True,134,67,27
+unsw,2,0,2,DoS,False,False,772,386,155
+unsw,2,0,3,Exploits,False,False,2054,1027,1036
+unsw,2,0,4,Fuzzers,False,False,1130,565,759
+unsw,2,0,5,Generic,False,False,2706,1353,229
+unsw,2,0,6,Normal,True,False,4258,2129,3351
+unsw,2,0,7,Reconnaissance,False,False,664,332,336
+unsw,2,0,8,Shellcode,False,True,96,48,61
+unsw,2,0,9,Worms,False,True,36,18,15
+unsw,2,1,0,Analysis,False,False,150,75,31
+unsw,2,1,1,Backdoor,False,True,134,67,27
+unsw,2,1,2,DoS,False,False,772,386,155
+unsw,2,1,3,Exploits,False,False,2054,1027,1036
+unsw,2,1,4,Fuzzers,False,False,1130,565,759
+unsw,2,1,5,Generic,False,False,2706,1353,229
+unsw,2,1,6,Normal,True,False,4258,2129,3351
+unsw,2,1,7,Reconnaissance,False,False,664,332,336
+unsw,2,1,8,Shellcode,False,True,96,48,61
+unsw,2,1,9,Worms,False,True,36,18,15
+unsw,2,2,0,Analysis,False,False,150,75,31
+unsw,2,2,1,Backdoor,False,True,134,67,27
+unsw,2,2,2,DoS,False,False,772,386,155
+unsw,2,2,3,Exploits,False,False,2054,1027,1036
+unsw,2,2,4,Fuzzers,False,False,1130,565,759
+unsw,2,2,5,Generic,False,False,2706,1353,229
+unsw,2,2,6,Normal,True,False,4258,2129,3351
+unsw,2,2,7,Reconnaissance,False,False,664,332,336
+unsw,2,2,8,Shellcode,False,True,96,48,61
+unsw,2,2,9,Worms,False,True,36,18,15
+unsw,3,0,0,Analysis,False,False,150,75,31
+unsw,3,0,1,Backdoor,False,True,134,67,27
+unsw,3,0,2,DoS,False,False,772,386,155
+unsw,3,0,3,Exploits,False,False,2054,1027,1036
+unsw,3,0,4,Fuzzers,False,False,1130,565,759
+unsw,3,0,5,Generic,False,False,2706,1353,229
+unsw,3,0,6,Normal,True,False,4258,2129,3351
+unsw,3,0,7,Reconnaissance,False,False,664,332,336
+unsw,3,0,8,Shellcode,False,True,96,48,61
+unsw,3,0,9,Worms,False,True,36,18,15
+unsw,3,1,0,Analysis,False,False,150,75,31
+unsw,3,1,1,Backdoor,False,True,134,67,27
+unsw,3,1,2,DoS,False,False,772,386,155
+unsw,3,1,3,Exploits,False,False,2054,1027,1036
+unsw,3,1,4,Fuzzers,False,False,1130,565,759
+unsw,3,1,5,Generic,False,False,2706,1353,229
+unsw,3,1,6,Normal,True,False,4258,2129,3351
+unsw,3,1,7,Reconnaissance,False,False,664,332,336
+unsw,3,1,8,Shellcode,False,True,96,48,61
+unsw,3,1,9,Worms,False,True,36,18,15
+unsw,3,2,0,Analysis,False,False,150,75,31
+unsw,3,2,1,Backdoor,False,True,134,67,27
+unsw,3,2,2,DoS,False,False,772,386,155
+unsw,3,2,3,Exploits,False,False,2054,1027,1036
+unsw,3,2,4,Fuzzers,False,False,1130,565,759
+unsw,3,2,5,Generic,False,False,2706,1353,229
+unsw,3,2,6,Normal,True,False,4258,2129,3351
+unsw,3,2,7,Reconnaissance,False,False,664,332,336
+unsw,3,2,8,Shellcode,False,True,96,48,61
+unsw,3,2,9,Worms,False,True,36,18,15
+unsw,4,0,0,Analysis,False,False,150,75,31
+unsw,4,0,1,Backdoor,False,True,134,67,27
+unsw,4,0,2,DoS,False,False,772,386,155
+unsw,4,0,3,Exploits,False,False,2054,1027,1036
+unsw,4,0,4,Fuzzers,False,False,1130,565,759
+unsw,4,0,5,Generic,False,False,2706,1353,229
+unsw,4,0,6,Normal,True,False,4258,2129,3351
+unsw,4,0,7,Reconnaissance,False,False,664,332,336
+unsw,4,0,8,Shellcode,False,True,96,48,61
+unsw,4,0,9,Worms,False,True,36,18,15
+unsw,4,1,0,Analysis,False,False,150,75,31
+unsw,4,1,1,Backdoor,False,True,134,67,27
+unsw,4,1,2,DoS,False,False,772,386,155
+unsw,4,1,3,Exploits,False,False,2054,1027,1036
+unsw,4,1,4,Fuzzers,False,False,1130,565,759
+unsw,4,1,5,Generic,False,False,2706,1353,229
+unsw,4,1,6,Normal,True,False,4258,2129,3351
+unsw,4,1,7,Reconnaissance,False,False,664,332,336
+unsw,4,1,8,Shellcode,False,True,96,48,61
+unsw,4,1,9,Worms,False,True,36,18,15
+unsw,4,2,0,Analysis,False,False,150,75,31
+unsw,4,2,1,Backdoor,False,True,134,67,27
+unsw,4,2,2,DoS,False,False,772,386,155
+unsw,4,2,3,Exploits,False,False,2054,1027,1036
+unsw,4,2,4,Fuzzers,False,False,1130,565,759
+unsw,4,2,5,Generic,False,False,2706,1353,229
+unsw,4,2,6,Normal,True,False,4258,2129,3351
+unsw,4,2,7,Reconnaissance,False,False,664,332,336
+unsw,4,2,8,Shellcode,False,True,96,48,61
+unsw,4,2,9,Worms,False,True,36,18,15
+wustl,0,0,0,Backdoor,False,True,32,16,15
+wustl,0,0,1,CommInj,False,True,32,16,15
+wustl,0,0,2,DoS,False,False,806,403,272
+wustl,0,0,3,Reconn,False,True,112,56,31
+wustl,0,0,4,normal,True,False,11018,5509,5667
+wustl,0,1,0,Backdoor,False,True,32,16,15
+wustl,0,1,1,CommInj,False,True,32,16,15
+wustl,0,1,2,DoS,False,False,806,403,272
+wustl,0,1,3,Reconn,False,True,112,56,31
+wustl,0,1,4,normal,True,False,11018,5509,5667
+wustl,0,2,0,Backdoor,False,True,32,16,15
+wustl,0,2,1,CommInj,False,True,32,16,15
+wustl,0,2,2,DoS,False,False,806,403,272
+wustl,0,2,3,Reconn,False,True,112,56,31
+wustl,0,2,4,normal,True,False,11018,5509,5667
+wustl,1,0,0,Backdoor,False,True,32,16,15
+wustl,1,0,1,CommInj,False,True,32,16,15
+wustl,1,0,2,DoS,False,False,806,403,272
+wustl,1,0,3,Reconn,False,True,112,56,31
+wustl,1,0,4,normal,True,False,11018,5509,5667
+wustl,1,1,0,Backdoor,False,True,32,16,15
+wustl,1,1,1,CommInj,False,True,32,16,15
+wustl,1,1,2,DoS,False,False,806,403,272
+wustl,1,1,3,Reconn,False,True,112,56,31
+wustl,1,1,4,normal,True,False,11018,5509,5667
+wustl,1,2,0,Backdoor,False,True,32,16,15
+wustl,1,2,1,CommInj,False,True,32,16,15
+wustl,1,2,2,DoS,False,False,806,403,272
+wustl,1,2,3,Reconn,False,True,112,56,31
+wustl,1,2,4,normal,True,False,11018,5509,5667
+wustl,2,0,0,Backdoor,False,True,32,16,15
+wustl,2,0,1,CommInj,False,True,32,16,15
+wustl,2,0,2,DoS,False,False,806,403,272
+wustl,2,0,3,Reconn,False,True,112,56,31
+wustl,2,0,4,normal,True,False,11018,5509,5667
+wustl,2,1,0,Backdoor,False,True,32,16,15
+wustl,2,1,1,CommInj,False,True,32,16,15
+wustl,2,1,2,DoS,False,False,806,403,272
+wustl,2,1,3,Reconn,False,True,112,56,31
+wustl,2,1,4,normal,True,False,11018,5509,5667
+wustl,2,2,0,Backdoor,False,True,32,16,15
+wustl,2,2,1,CommInj,False,True,32,16,15
+wustl,2,2,2,DoS,False,False,806,403,272
+wustl,2,2,3,Reconn,False,True,112,56,31
+wustl,2,2,4,normal,True,False,11018,5509,5667
+wustl,3,0,0,Backdoor,False,True,32,16,15
+wustl,3,0,1,CommInj,False,True,32,16,15
+wustl,3,0,2,DoS,False,False,806,403,272
+wustl,3,0,3,Reconn,False,True,112,56,31
+wustl,3,0,4,normal,True,False,11018,5509,5667
+wustl,3,1,0,Backdoor,False,True,32,16,15
+wustl,3,1,1,CommInj,False,True,32,16,15
+wustl,3,1,2,DoS,False,False,806,403,272
+wustl,3,1,3,Reconn,False,True,112,56,31
+wustl,3,1,4,normal,True,False,11018,5509,5667
+wustl,3,2,0,Backdoor,False,True,32,16,15
+wustl,3,2,1,CommInj,False,True,32,16,15
+wustl,3,2,2,DoS,False,False,806,403,272
+wustl,3,2,3,Reconn,False,True,112,56,31
+wustl,3,2,4,normal,True,False,11018,5509,5667
+wustl,4,0,0,Backdoor,False,True,32,16,15
+wustl,4,0,1,CommInj,False,True,32,16,15
+wustl,4,0,2,DoS,False,False,806,403,272
+wustl,4,0,3,Reconn,False,True,112,56,31
+wustl,4,0,4,normal,True,False,11018,5509,5667
+wustl,4,1,0,Backdoor,False,True,32,16,15
+wustl,4,1,1,CommInj,False,True,32,16,15
+wustl,4,1,2,DoS,False,False,806,403,272
+wustl,4,1,3,Reconn,False,True,112,56,31
+wustl,4,1,4,normal,True,False,11018,5509,5667
+wustl,4,2,0,Backdoor,False,True,32,16,15
+wustl,4,2,1,CommInj,False,True,32,16,15
+wustl,4,2,2,DoS,False,False,806,403,272
+wustl,4,2,3,Reconn,False,True,112,56,31
+wustl,4,2,4,normal,True,False,11018,5509,5667
+profile,0,0,0,C&C,False,True,70,36,36
+profile,0,0,1,Exfiltration,False,False,341,178,233
+profile,0,0,2,Exploitation,False,True,45,23,16
+profile,0,0,3,Lateral _movement,False,False,474,247,204
+profile,0,0,4,Normal,True,False,5959,3117,2542
+profile,0,0,5,RDOS,False,False,2173,865,1992
+profile,0,0,6,Reconnaissance,False,False,1825,954,457
+profile,0,0,7,Tampering,False,False,101,52,47
+profile,0,0,8,Weaponization,False,False,976,510,454
+profile,0,0,9,crypto-ransomware,False,True,36,18,19
+profile,0,1,0,C&C,False,True,70,36,36
+profile,0,1,1,Exfiltration,False,False,341,178,233
+profile,0,1,2,Exploitation,False,True,45,23,16
+profile,0,1,3,Lateral _movement,False,False,474,247,204
+profile,0,1,4,Normal,True,False,5959,3117,2542
+profile,0,1,5,RDOS,False,False,2173,865,1992
+profile,0,1,6,Reconnaissance,False,False,1825,954,457
+profile,0,1,7,Tampering,False,False,101,52,47
+profile,0,1,8,Weaponization,False,False,976,510,454
+profile,0,1,9,crypto-ransomware,False,True,36,18,19
+profile,0,2,0,C&C,False,True,72,34,36
+profile,0,2,1,Exfiltration,False,False,356,163,233
+profile,0,2,2,Exploitation,False,True,46,22,16
+profile,0,2,3,Lateral _movement,False,False,494,227,204
+profile,0,2,4,Normal,True,False,6234,2842,2542
+profile,0,2,5,RDOS,False,False,1730,1308,1992
+profile,0,2,6,Reconnaissance,False,False,1908,871,457
+profile,0,2,7,Tampering,False,False,104,49,47
+profile,0,2,8,Weaponization,False,False,1020,466,454
+profile,0,2,9,crypto-ransomware,False,True,36,18,19
+profile,1,0,0,C&C,False,True,70,36,36
+profile,1,0,1,Exfiltration,False,False,341,178,233
+profile,1,0,2,Exploitation,False,True,45,23,16
+profile,1,0,3,Lateral _movement,False,False,474,247,204
+profile,1,0,4,Normal,True,False,5959,3117,2542
+profile,1,0,5,RDOS,False,False,2173,865,1992
+profile,1,0,6,Reconnaissance,False,False,1825,954,457
+profile,1,0,7,Tampering,False,False,101,52,47
+profile,1,0,8,Weaponization,False,False,976,510,454
+profile,1,0,9,crypto-ransomware,False,True,36,18,19
+profile,1,1,0,C&C,False,True,72,34,36
+profile,1,1,1,Exfiltration,False,False,356,163,233
+profile,1,1,2,Exploitation,False,True,46,22,16
+profile,1,1,3,Lateral _movement,False,False,494,227,204
+profile,1,1,4,Normal,True,False,6234,2842,2542
+profile,1,1,5,RDOS,False,False,1730,1308,1992
+profile,1,1,6,Reconnaissance,False,False,1908,871,457
+profile,1,1,7,Tampering,False,False,104,49,47
+profile,1,1,8,Weaponization,False,False,1020,466,454
+profile,1,1,9,crypto-ransomware,False,True,36,18,19
+profile,1,2,0,C&C,False,True,70,36,36
+profile,1,2,1,Exfiltration,False,False,341,178,233
+profile,1,2,2,Exploitation,False,True,45,23,16
+profile,1,2,3,Lateral _movement,False,False,474,247,204
+profile,1,2,4,Normal,True,False,5959,3117,2542
+profile,1,2,5,RDOS,False,False,2173,865,1992
+profile,1,2,6,Reconnaissance,False,False,1825,954,457
+profile,1,2,7,Tampering,False,False,101,52,47
+profile,1,2,8,Weaponization,False,False,976,510,454
+profile,1,2,9,crypto-ransomware,False,True,36,18,19
+profile,2,0,0,C&C,False,True,70,36,36
+profile,2,0,1,Exfiltration,False,False,341,178,233
+profile,2,0,2,Exploitation,False,True,45,23,16
+profile,2,0,3,Lateral _movement,False,False,474,247,204
+profile,2,0,4,Normal,True,False,5959,3117,2542
+profile,2,0,5,RDOS,False,False,2173,865,1992
+profile,2,0,6,Reconnaissance,False,False,1825,954,457
+profile,2,0,7,Tampering,False,False,101,52,47
+profile,2,0,8,Weaponization,False,False,976,510,454
+profile,2,0,9,crypto-ransomware,False,True,36,18,19
+profile,2,1,0,C&C,False,True,70,36,36
+profile,2,1,1,Exfiltration,False,False,341,178,233
+profile,2,1,2,Exploitation,False,True,45,23,16
+profile,2,1,3,Lateral _movement,False,False,474,247,204
+profile,2,1,4,Normal,True,False,5959,3117,2542
+profile,2,1,5,RDOS,False,False,2173,865,1992
+profile,2,1,6,Reconnaissance,False,False,1825,954,457
+profile,2,1,7,Tampering,False,False,101,52,47
+profile,2,1,8,Weaponization,False,False,976,510,454
+profile,2,1,9,crypto-ransomware,False,True,36,18,19
+profile,2,2,0,C&C,False,True,72,34,36
+profile,2,2,1,Exfiltration,False,False,356,163,233
+profile,2,2,2,Exploitation,False,True,46,22,16
+profile,2,2,3,Lateral _movement,False,False,494,227,204
+profile,2,2,4,Normal,True,False,6234,2842,2542
+profile,2,2,5,RDOS,False,False,1730,1308,1992
+profile,2,2,6,Reconnaissance,False,False,1908,871,457
+profile,2,2,7,Tampering,False,False,104,49,47
+profile,2,2,8,Weaponization,False,False,1020,466,454
+profile,2,2,9,crypto-ransomware,False,True,36,18,19
+profile,3,0,0,C&C,False,True,70,36,36
+profile,3,0,1,Exfiltration,False,False,341,178,233
+profile,3,0,2,Exploitation,False,True,45,23,16
+profile,3,0,3,Lateral _movement,False,False,474,247,204
+profile,3,0,4,Normal,True,False,5959,3117,2542
+profile,3,0,5,RDOS,False,False,2173,865,1992
+profile,3,0,6,Reconnaissance,False,False,1825,954,457
+profile,3,0,7,Tampering,False,False,101,52,47
+profile,3,0,8,Weaponization,False,False,976,510,454
+profile,3,0,9,crypto-ransomware,False,True,36,18,19
+profile,3,1,0,C&C,False,True,70,36,36
+profile,3,1,1,Exfiltration,False,False,341,178,233
+profile,3,1,2,Exploitation,False,True,45,23,16
+profile,3,1,3,Lateral _movement,False,False,474,247,204
+profile,3,1,4,Normal,True,False,5959,3117,2542
+profile,3,1,5,RDOS,False,False,2173,865,1992
+profile,3,1,6,Reconnaissance,False,False,1825,954,457
+profile,3,1,7,Tampering,False,False,101,52,47
+profile,3,1,8,Weaponization,False,False,976,510,454
+profile,3,1,9,crypto-ransomware,False,True,36,18,19
+profile,3,2,0,C&C,False,True,72,34,36
+profile,3,2,1,Exfiltration,False,False,356,163,233
+profile,3,2,2,Exploitation,False,True,46,22,16
+profile,3,2,3,Lateral _movement,False,False,494,227,204
+profile,3,2,4,Normal,True,False,6234,2842,2542
+profile,3,2,5,RDOS,False,False,1730,1308,1992
+profile,3,2,6,Reconnaissance,False,False,1908,871,457
+profile,3,2,7,Tampering,False,False,104,49,47
+profile,3,2,8,Weaponization,False,False,1020,466,454
+profile,3,2,9,crypto-ransomware,False,True,36,18,19
+profile,4,0,0,C&C,False,True,70,36,36
+profile,4,0,1,Exfiltration,False,False,341,178,233
+profile,4,0,2,Exploitation,False,True,45,23,16
+profile,4,0,3,Lateral _movement,False,False,474,247,204
+profile,4,0,4,Normal,True,False,5959,3117,2542
+profile,4,0,5,RDOS,False,False,2173,865,1992
+profile,4,0,6,Reconnaissance,False,False,1825,954,457
+profile,4,0,7,Tampering,False,False,101,52,47
+profile,4,0,8,Weaponization,False,False,976,510,454
+profile,4,0,9,crypto-ransomware,False,True,36,18,19
+profile,4,1,0,C&C,False,True,72,34,36
+profile,4,1,1,Exfiltration,False,False,356,163,233
+profile,4,1,2,Exploitation,False,True,46,22,16
+profile,4,1,3,Lateral _movement,False,False,494,227,204
+profile,4,1,4,Normal,True,False,6234,2842,2542
+profile,4,1,5,RDOS,False,False,1730,1308,1992
+profile,4,1,6,Reconnaissance,False,False,1908,871,457
+profile,4,1,7,Tampering,False,False,104,49,47
+profile,4,1,8,Weaponization,False,False,1020,466,454
+profile,4,1,9,crypto-ransomware,False,True,36,18,19
+profile,4,2,0,C&C,False,True,70,36,36
+profile,4,2,1,Exfiltration,False,False,341,178,233
+profile,4,2,2,Exploitation,False,True,45,23,16
+profile,4,2,3,Lateral _movement,False,False,474,247,204
+profile,4,2,4,Normal,True,False,5959,3117,2542
+profile,4,2,5,RDOS,False,False,2173,865,1992
+profile,4,2,6,Reconnaissance,False,False,1825,954,457
+profile,4,2,7,Tampering,False,False,101,52,47
+profile,4,2,8,Weaponization,False,False,976,510,454
+profile,4,2,9,crypto-ransomware,False,True,36,18,19
+ton,0,0,0,backdoor,False,True,1109,626,126
+ton,0,0,1,ddos,False,False,1109,626,755
+ton,0,0,2,dos,False,False,1109,626,408
+ton,0,0,3,injection,False,False,1109,626,1283
+ton,0,0,4,mitm,False,True,83,45,64
+ton,0,0,5,normal,True,False,2730,1544,1521
+ton,0,0,6,password,False,False,1109,626,1002
+ton,0,0,7,ransomware,False,True,1108,625,22
+ton,0,0,8,scanning,False,False,1321,227,281
+ton,0,0,9,xss,False,False,1213,429,538
+ton,0,1,0,backdoor,False,False,1252,483,126
+ton,0,1,1,ddos,False,False,1252,483,755
+ton,0,1,2,dos,False,False,1252,483,408
+ton,0,1,3,injection,False,False,1252,483,1283
+ton,0,1,4,mitm,False,True,90,38,64
+ton,0,1,5,normal,True,False,3088,1186,1521
+ton,0,1,6,password,False,False,1252,483,1002
+ton,0,1,7,ransomware,False,False,1250,483,22
+ton,0,1,8,scanning,False,True,454,1094,281
+ton,0,1,9,xss,False,True,858,784,538
+ton,0,2,0,backdoor,False,True,1109,626,126
+ton,0,2,1,ddos,False,False,1109,626,755
+ton,0,2,2,dos,False,False,1109,626,408
+ton,0,2,3,injection,False,False,1109,626,1283
+ton,0,2,4,mitm,False,True,83,45,64
+ton,0,2,5,normal,True,False,2730,1544,1521
+ton,0,2,6,password,False,False,1109,626,1002
+ton,0,2,7,ransomware,False,True,1108,625,22
+ton,0,2,8,scanning,False,False,1321,227,281
+ton,0,2,9,xss,False,False,1213,429,538
+ton,1,0,0,backdoor,False,True,1109,626,126
+ton,1,0,1,ddos,False,False,1109,626,755
+ton,1,0,2,dos,False,False,1109,626,408
+ton,1,0,3,injection,False,False,1109,626,1283
+ton,1,0,4,mitm,False,True,83,45,64
+ton,1,0,5,normal,True,False,2730,1544,1521
+ton,1,0,6,password,False,False,1109,626,1002
+ton,1,0,7,ransomware,False,True,1108,625,22
+ton,1,0,8,scanning,False,False,1321,227,281
+ton,1,0,9,xss,False,False,1213,429,538
+ton,1,1,0,backdoor,False,False,1252,483,126
+ton,1,1,1,ddos,False,False,1252,483,755
+ton,1,1,2,dos,False,False,1252,483,408
+ton,1,1,3,injection,False,False,1252,483,1283
+ton,1,1,4,mitm,False,True,90,38,64
+ton,1,1,5,normal,True,False,3088,1186,1521
+ton,1,1,6,password,False,False,1252,483,1002
+ton,1,1,7,ransomware,False,False,1250,483,22
+ton,1,1,8,scanning,False,True,454,1094,281
+ton,1,1,9,xss,False,True,858,784,538
+ton,1,2,0,backdoor,False,True,1109,626,126
+ton,1,2,1,ddos,False,False,1109,626,755
+ton,1,2,2,dos,False,False,1109,626,408
+ton,1,2,3,injection,False,False,1109,626,1283
+ton,1,2,4,mitm,False,True,83,45,64
+ton,1,2,5,normal,True,False,2730,1544,1521
+ton,1,2,6,password,False,False,1109,626,1002
+ton,1,2,7,ransomware,False,True,1108,625,22
+ton,1,2,8,scanning,False,False,1321,227,281
+ton,1,2,9,xss,False,False,1213,429,538
+ton,2,0,0,backdoor,False,False,1196,522,126
+ton,2,0,1,ddos,False,False,1196,522,755
+ton,2,0,2,dos,False,False,1196,522,408
+ton,2,0,3,injection,False,False,1196,522,1283
+ton,2,0,4,mitm,False,True,87,40,64
+ton,2,0,5,normal,True,False,2948,1285,1521
+ton,2,0,6,password,False,False,1196,522,1002
+ton,2,0,7,ransomware,False,True,1195,522,22
+ton,2,0,8,scanning,False,True,435,1184,281
+ton,2,0,9,xss,False,False,1355,359,538
+ton,2,1,0,backdoor,False,False,1148,570,126
+ton,2,1,1,ddos,False,False,1148,570,755
+ton,2,1,2,dos,False,False,1148,570,408
+ton,2,1,3,injection,False,False,1148,570,1283
+ton,2,1,4,mitm,False,True,85,42,64
+ton,2,1,5,normal,True,False,2829,1404,1521
+ton,2,1,6,password,False,False,1148,570,1002
+ton,2,1,7,ransomware,False,True,1147,570,22
+ton,2,1,8,scanning,False,False,1411,208,281
+ton,2,1,9,xss,False,True,788,926,538
+ton,2,2,0,backdoor,False,True,1092,626,126
+ton,2,2,1,ddos,False,True,1092,626,755
+ton,2,2,2,dos,False,False,1092,626,408
+ton,2,2,3,injection,False,False,1092,626,1283
+ton,2,2,4,mitm,False,True,82,45,64
+ton,2,2,5,normal,True,False,2689,1544,1521
+ton,2,2,6,password,False,False,1092,626,1002
+ton,2,2,7,ransomware,False,False,1092,625,22
+ton,2,2,8,scanning,False,False,1392,227,281
+ton,2,2,9,xss,False,False,1285,429,538
+ton,3,0,0,backdoor,False,True,1109,626,126
+ton,3,0,1,ddos,False,False,1109,626,755
+ton,3,0,2,dos,False,False,1109,626,408
+ton,3,0,3,injection,False,False,1109,626,1283
+ton,3,0,4,mitm,False,True,83,45,64
+ton,3,0,5,normal,True,False,2730,1544,1521
+ton,3,0,6,password,False,False,1109,626,1002
+ton,3,0,7,ransomware,False,True,1108,625,22
+ton,3,0,8,scanning,False,False,1321,227,281
+ton,3,0,9,xss,False,False,1213,429,538
+ton,3,1,0,backdoor,False,False,1252,483,126
+ton,3,1,1,ddos,False,False,1252,483,755
+ton,3,1,2,dos,False,False,1252,483,408
+ton,3,1,3,injection,False,False,1252,483,1283
+ton,3,1,4,mitm,False,True,90,38,64
+ton,3,1,5,normal,True,False,3088,1186,1521
+ton,3,1,6,password,False,False,1252,483,1002
+ton,3,1,7,ransomware,False,False,1250,483,22
+ton,3,1,8,scanning,False,True,454,1094,281
+ton,3,1,9,xss,False,True,858,784,538
+ton,3,2,0,backdoor,False,True,1109,626,126
+ton,3,2,1,ddos,False,False,1109,626,755
+ton,3,2,2,dos,False,False,1109,626,408
+ton,3,2,3,injection,False,False,1109,626,1283
+ton,3,2,4,mitm,False,True,83,45,64
+ton,3,2,5,normal,True,False,2730,1544,1521
+ton,3,2,6,password,False,False,1109,626,1002
+ton,3,2,7,ransomware,False,True,1108,625,22
+ton,3,2,8,scanning,False,False,1321,227,281
+ton,3,2,9,xss,False,False,1213,429,538
+ton,4,0,0,backdoor,False,True,1109,626,126
+ton,4,0,1,ddos,False,True,1109,626,755
+ton,4,0,2,dos,False,False,1109,626,408
+ton,4,0,3,injection,False,False,1109,626,1283
+ton,4,0,4,mitm,False,True,83,45,64
+ton,4,0,5,normal,True,False,2730,1544,1521
+ton,4,0,6,password,False,False,1109,626,1002
+ton,4,0,7,ransomware,False,False,1109,626,22
+ton,4,0,8,scanning,False,False,1320,227,281
+ton,4,0,9,xss,False,False,1213,428,538
+ton,4,1,0,backdoor,False,False,1252,483,126
+ton,4,1,1,ddos,False,False,1252,483,755
+ton,4,1,2,dos,False,False,1252,483,408
+ton,4,1,3,injection,False,False,1252,483,1283
+ton,4,1,4,mitm,False,True,90,38,64
+ton,4,1,5,normal,True,False,3088,1186,1521
+ton,4,1,6,password,False,False,1252,483,1002
+ton,4,1,7,ransomware,False,False,1252,483,22
+ton,4,1,8,scanning,False,True,454,1093,281
+ton,4,1,9,xss,False,True,856,785,538
+ton,4,2,0,backdoor,False,True,1109,626,126
+ton,4,2,1,ddos,False,True,1109,626,755
+ton,4,2,2,dos,False,False,1109,626,408
+ton,4,2,3,injection,False,False,1109,626,1283
+ton,4,2,4,mitm,False,True,83,45,64
+ton,4,2,5,normal,True,False,2730,1544,1521
+ton,4,2,6,password,False,False,1109,626,1002
+ton,4,2,7,ransomware,False,False,1109,626,22
+ton,4,2,8,scanning,False,False,1320,227,281
+ton,4,2,9,xss,False,False,1213,428,538
+edge,0,0,0,Backdoor,False,False,1193,305,4
+edge,0,0,1,DDoS_HTTP,False,False,1012,643,14
+edge,0,0,2,Fingerprinting,False,True,76,129,0
+edge,0,0,3,MITM,False,True,81,159,20
+edge,0,0,4,Normal,True,False,2412,1234,94
+edge,0,0,5,Password,False,False,1000,492,0
+edge,0,0,6,Port_Scanning,False,False,1375,81,0
+edge,0,0,7,Ransomware,False,True,753,903,1
+edge,0,0,8,SQL_injection,False,False,1013,520,19
+edge,0,0,9,Uploading,False,False,1056,464,0
+edge,0,0,10,Vulnerability_scanner,False,False,1025,566,186
+edge,0,0,11,XSS,False,False,1004,504,5
+edge,0,1,0,Backdoor,False,False,922,576,4
+edge,0,1,1,DDoS_HTTP,False,False,1239,416,14
+edge,0,1,2,Fingerprinting,False,True,171,34,0
+edge,0,1,3,MITM,False,True,204,36,20
+edge,0,1,4,Normal,True,False,2491,1155,94
+edge,0,1,5,Password,False,False,949,543,0
+edge,0,1,6,Port_Scanning,False,True,870,586,0
+edge,0,1,7,Ransomware,False,False,1065,591,1
+edge,0,1,8,SQL_injection,False,False,956,577,19
+edge,0,1,9,Uploading,False,False,937,583,0
+edge,0,1,10,Vulnerability_scanner,False,False,1224,367,186
+edge,0,1,11,XSS,False,False,972,536,5
+edge,0,2,0,Backdoor,False,False,881,617,4
+edge,0,2,1,DDoS_HTTP,False,False,1059,596,14
+edge,0,2,2,Fingerprinting,False,True,163,42,0
+edge,0,2,3,MITM,False,True,195,45,20
+edge,0,2,4,Normal,True,False,2389,1257,94
+edge,0,2,5,Password,False,False,1035,457,0
+edge,0,2,6,Port_Scanning,False,True,667,789,0
+edge,0,2,7,Ransomware,False,False,1494,162,1
+edge,0,2,8,SQL_injection,False,False,1097,436,19
+edge,0,2,9,Uploading,False,False,1047,473,0
+edge,0,2,10,Vulnerability_scanner,False,False,933,658,186
+edge,0,2,11,XSS,False,False,1040,468,5
+edge,1,0,0,Backdoor,False,False,1192,306,4
+edge,1,0,1,DDoS_HTTP,False,False,1012,644,14
+edge,1,0,2,Fingerprinting,False,True,75,129,0
+edge,1,0,3,MITM,False,True,81,160,20
+edge,1,0,4,Normal,True,False,2412,1235,94
+edge,1,0,5,Password,False,False,1000,493,0
+edge,1,0,6,Port_Scanning,False,False,1376,81,0
+edge,1,0,7,Ransomware,False,True,752,904,1
+edge,1,0,8,SQL_injection,False,False,1016,512,19
+edge,1,0,9,Uploading,False,False,1055,464,0
+edge,1,0,10,Vulnerability_scanner,False,False,1026,567,186
+edge,1,0,11,XSS,False,False,1003,505,5
+edge,1,1,0,Backdoor,False,False,923,575,4
+edge,1,1,1,DDoS_HTTP,False,False,1241,415,14
+edge,1,1,2,Fingerprinting,False,True,171,33,0
+edge,1,1,3,MITM,False,True,205,36,20
+edge,1,1,4,Normal,True,False,2493,1154,94
+edge,1,1,5,Password,False,False,951,542,0
+edge,1,1,6,Port_Scanning,False,True,871,586,0
+edge,1,1,7,Ransomware,False,False,1066,590,1
+edge,1,1,8,SQL_injection,False,False,943,585,19
+edge,1,1,9,Uploading,False,False,937,582,0
+edge,1,1,10,Vulnerability_scanner,False,False,1226,367,186
+edge,1,1,11,XSS,False,False,973,535,5
+edge,1,2,0,Backdoor,False,False,881,617,4
+edge,1,2,1,DDoS_HTTP,False,False,1059,597,14
+edge,1,2,2,Fingerprinting,False,True,162,42,0
+edge,1,2,3,MITM,False,True,196,45,20
+edge,1,2,4,Normal,True,False,2389,1258,94
+edge,1,2,5,Password,False,False,1035,458,0
+edge,1,2,6,Port_Scanning,False,True,667,790,0
+edge,1,2,7,Ransomware,False,False,1494,162,1
+edge,1,2,8,SQL_injection,False,False,1097,431,19
+edge,1,2,9,Uploading,False,False,1046,473,0
+edge,1,2,10,Vulnerability_scanner,False,False,934,659,186
+edge,1,2,11,XSS,False,False,1040,468,5
+edge,2,0,0,Backdoor,False,False,1192,306,4
+edge,2,0,1,DDoS_HTTP,False,False,1012,643,14
+edge,2,0,2,Fingerprinting,False,True,76,128,0
+edge,2,0,3,MITM,False,True,81,159,20
+edge,2,0,4,Normal,True,False,2413,1233,94
+edge,2,0,5,Password,False,False,1000,492,0
+edge,2,0,6,Port_Scanning,False,False,1376,81,0
+edge,2,0,7,Ransomware,False,True,754,903,1
+edge,2,0,8,SQL_injection,False,False,1012,522,19
+edge,2,0,9,Uploading,False,False,1055,463,0
+edge,2,0,10,Vulnerability_scanner,False,False,1025,566,186
+edge,2,0,11,XSS,False,False,1004,504,5
+edge,2,1,0,Backdoor,False,False,922,576,4
+edge,2,1,1,DDoS_HTTP,False,False,1239,416,14
+edge,2,1,2,Fingerprinting,False,True,170,34,0
+edge,2,1,3,MITM,False,True,204,36,20
+edge,2,1,4,Normal,True,False,2489,1157,94
+edge,2,1,5,Password,False,False,949,543,0
+edge,2,1,6,Port_Scanning,False,True,870,587,0
+edge,2,1,7,Ransomware,False,False,1065,592,1
+edge,2,1,8,SQL_injection,False,False,961,573,19
+edge,2,1,9,Uploading,False,False,935,583,0
+edge,2,1,10,Vulnerability_scanner,False,False,1224,367,186
+edge,2,1,11,XSS,False,False,972,536,5
+edge,2,2,0,Backdoor,False,False,882,616,4
+edge,2,2,1,DDoS_HTTP,False,False,1059,596,14
+edge,2,2,2,Fingerprinting,False,True,162,42,0
+edge,2,2,3,MITM,False,True,195,45,20
+edge,2,2,4,Normal,True,False,2390,1256,94
+edge,2,2,5,Password,False,False,1035,457,0
+edge,2,2,6,Port_Scanning,False,True,668,789,0
+edge,2,2,7,Ransomware,False,False,1495,162,1
+edge,2,2,8,SQL_injection,False,False,1095,439,19
+edge,2,2,9,Uploading,False,False,1046,472,0
+edge,2,2,10,Vulnerability_scanner,False,False,933,658,186
+edge,2,2,11,XSS,False,False,1040,468,5
+edge,3,0,0,Backdoor,False,False,1193,305,4
+edge,3,0,1,DDoS_HTTP,False,False,1012,643,14
+edge,3,0,2,Fingerprinting,False,True,75,128,0
+edge,3,0,3,MITM,False,True,81,159,20
+edge,3,0,4,Normal,True,False,2413,1234,94
+edge,3,0,5,Password,False,False,1000,492,0
+edge,3,0,6,Port_Scanning,False,False,1376,81,0
+edge,3,0,7,Ransomware,False,True,753,903,1
+edge,3,0,8,SQL_injection,False,False,1012,522,19
+edge,3,0,9,Uploading,False,False,1056,463,0
+edge,3,0,10,Vulnerability_scanner,False,False,1025,566,186
+edge,3,0,11,XSS,False,False,1004,504,5
+edge,3,1,0,Backdoor,False,False,922,576,4
+edge,3,1,1,DDoS_HTTP,False,False,1239,416,14
+edge,3,1,2,Fingerprinting,False,True,170,33,0
+edge,3,1,3,MITM,False,True,204,36,20
+edge,3,1,4,Normal,True,False,2491,1156,94
+edge,3,1,5,Password,False,False,949,543,0
+edge,3,1,6,Port_Scanning,False,True,870,587,0
+edge,3,1,7,Ransomware,False,False,1065,591,1
+edge,3,1,8,SQL_injection,False,False,958,576,19
+edge,3,1,9,Uploading,False,False,936,583,0
+edge,3,1,10,Vulnerability_scanner,False,False,1224,367,186
+edge,3,1,11,XSS,False,False,972,536,5
+edge,3,2,0,Backdoor,False,False,881,617,4
+edge,3,2,1,DDoS_HTTP,False,False,1059,596,14
+edge,3,2,2,Fingerprinting,False,True,161,42,0
+edge,3,2,3,MITM,False,True,195,45,20
+edge,3,2,4,Normal,True,False,2390,1257,94
+edge,3,2,5,Password,False,False,1035,457,0
+edge,3,2,6,Port_Scanning,False,True,668,789,0
+edge,3,2,7,Ransomware,False,False,1494,162,1
+edge,3,2,8,SQL_injection,False,False,1098,436,19
+edge,3,2,9,Uploading,False,False,1046,473,0
+edge,3,2,10,Vulnerability_scanner,False,False,933,658,186
+edge,3,2,11,XSS,False,False,1040,468,5
+edge,4,0,0,Backdoor,False,False,1191,306,4
+edge,4,0,1,DDoS_HTTP,False,False,1011,643,14
+edge,4,0,2,Fingerprinting,False,True,75,129,0
+edge,4,0,3,MITM,False,True,81,159,20
+edge,4,0,4,Normal,True,False,2411,1234,94
+edge,4,0,5,Password,False,False,1000,492,0
+edge,4,0,6,Port_Scanning,False,False,1382,81,0
+edge,4,0,7,Ransomware,False,True,756,903,1
+edge,4,0,8,SQL_injection,False,False,1015,520,19
+edge,4,0,9,Uploading,False,False,1054,463,0
+edge,4,0,10,Vulnerability_scanner,False,False,1022,566,186
+edge,4,0,11,XSS,False,False,1002,504,5
+edge,4,1,0,Backdoor,False,False,885,612,4
+edge,4,1,1,DDoS_HTTP,False,False,1062,592,14
+edge,4,1,2,Fingerprinting,False,True,162,42,0
+edge,4,1,3,MITM,False,True,195,45,20
+edge,4,1,4,Normal,True,False,2393,1252,94
+edge,4,1,5,Password,False,False,1038,454,0
+edge,4,1,6,Port_Scanning,False,True,648,815,0
+edge,4,1,7,Ransomware,False,False,1498,161,1
+edge,4,1,8,SQL_injection,False,False,1093,442,19
+edge,4,1,9,Uploading,False,False,1049,468,0
+edge,4,1,10,Vulnerability_scanner,False,False,935,653,186
+edge,4,1,11,XSS,False,False,1042,464,5
+edge,4,2,0,Backdoor,False,False,918,579,4
+edge,4,2,1,DDoS_HTTP,False,False,1235,419,14
+edge,4,2,2,Fingerprinting,False,True,171,33,0
+edge,4,2,3,MITM,False,True,204,36,20
+edge,4,2,4,Normal,True,False,2486,1159,94
+edge,4,2,5,Password,False,False,946,546,0
+edge,4,2,6,Port_Scanning,False,True,896,567,0
+edge,4,2,7,Ransomware,False,False,1064,595,1
+edge,4,2,8,SQL_injection,False,False,962,573,19
+edge,4,2,9,Uploading,False,False,931,586,0
+edge,4,2,10,Vulnerability_scanner,False,False,1219,369,186
+edge,4,2,11,XSS,False,False,968,538,5
+farm,0,0,0,Arp_Spoofing,False,True,71,24,58
+farm,0,0,1,BotNet_DDOS,False,True,30,15,0
+farm,0,0,2,HTTP_Flood,False,False,3705,781,3574
+farm,0,0,3,ICMP_Flood,False,True,162,626,120
+farm,0,0,4,MQTT_Flood,False,False,1867,398,527
+farm,0,0,5,Normal,True,False,410,94,448
+farm,0,0,6,Port_Scanning,False,False,701,834,105
+farm,0,0,7,TCP_Flood,False,False,904,2963,277
+farm,0,0,8,UDP_Flood,False,False,4150,265,891
+farm,0,1,0,Arp_Spoofing,False,True,53,42,58
+farm,0,1,1,BotNet_DDOS,False,True,30,15,0
+farm,0,1,2,HTTP_Flood,False,False,2024,2462,3574
+farm,0,1,3,ICMP_Flood,False,True,685,103,120
+farm,0,1,4,MQTT_Flood,False,False,1027,1238,527
+farm,0,1,5,Normal,True,False,236,268,448
+farm,0,1,6,Port_Scanning,False,False,1073,462,105
+farm,0,1,7,TCP_Flood,False,False,3270,597,277
+farm,0,1,8,UDP_Flood,False,False,3602,813,891
+farm,0,2,0,Arp_Spoofing,False,True,66,29,58
+farm,0,2,1,BotNet_DDOS,False,True,30,15,0
+farm,0,2,2,HTTP_Flood,False,False,3243,1243,3574
+farm,0,2,3,ICMP_Flood,False,True,729,59,120
+farm,0,2,4,MQTT_Flood,False,False,1636,629,527
+farm,0,2,5,Normal,True,False,362,142,448
+farm,0,2,6,Port_Scanning,False,False,1296,239,105
+farm,0,2,7,TCP_Flood,False,False,3560,307,277
+farm,0,2,8,UDP_Flood,False,False,1078,3337,891
+farm,1,0,0,Arp_Spoofing,False,True,71,24,58
+farm,1,0,1,BotNet_DDOS,False,True,30,15,0
+farm,1,0,2,HTTP_Flood,False,False,3705,781,3574
+farm,1,0,3,ICMP_Flood,False,True,162,626,120
+farm,1,0,4,MQTT_Flood,False,False,1867,398,527
+farm,1,0,5,Normal,True,False,410,94,448
+farm,1,0,6,Port_Scanning,False,False,701,834,105
+farm,1,0,7,TCP_Flood,False,False,904,2963,277
+farm,1,0,8,UDP_Flood,False,False,4150,265,891
+farm,1,1,0,Arp_Spoofing,False,True,53,42,58
+farm,1,1,1,BotNet_DDOS,False,True,30,15,0
+farm,1,1,2,HTTP_Flood,False,False,2024,2462,3574
+farm,1,1,3,ICMP_Flood,False,True,685,103,120
+farm,1,1,4,MQTT_Flood,False,False,1027,1238,527
+farm,1,1,5,Normal,True,False,236,268,448
+farm,1,1,6,Port_Scanning,False,False,1073,462,105
+farm,1,1,7,TCP_Flood,False,False,3270,597,277
+farm,1,1,8,UDP_Flood,False,False,3602,813,891
+farm,1,2,0,Arp_Spoofing,False,True,66,29,58
+farm,1,2,1,BotNet_DDOS,False,True,30,15,0
+farm,1,2,2,HTTP_Flood,False,False,3243,1243,3574
+farm,1,2,3,ICMP_Flood,False,True,729,59,120
+farm,1,2,4,MQTT_Flood,False,False,1636,629,527
+farm,1,2,5,Normal,True,False,362,142,448
+farm,1,2,6,Port_Scanning,False,False,1296,239,105
+farm,1,2,7,TCP_Flood,False,False,3560,307,277
+farm,1,2,8,UDP_Flood,False,False,1078,3337,891
+farm,2,0,0,Arp_Spoofing,False,True,71,24,58
+farm,2,0,1,BotNet_DDOS,False,True,30,15,0
+farm,2,0,2,HTTP_Flood,False,False,3705,781,3574
+farm,2,0,3,ICMP_Flood,False,True,162,626,120
+farm,2,0,4,MQTT_Flood,False,False,1867,398,527
+farm,2,0,5,Normal,True,False,410,94,448
+farm,2,0,6,Port_Scanning,False,False,701,834,105
+farm,2,0,7,TCP_Flood,False,False,904,2963,277
+farm,2,0,8,UDP_Flood,False,False,4150,265,891
+farm,2,1,0,Arp_Spoofing,False,True,53,42,58
+farm,2,1,1,BotNet_DDOS,False,True,30,15,0
+farm,2,1,2,HTTP_Flood,False,False,2024,2462,3574
+farm,2,1,3,ICMP_Flood,False,True,685,103,120
+farm,2,1,4,MQTT_Flood,False,False,1027,1238,527
+farm,2,1,5,Normal,True,False,236,268,448
+farm,2,1,6,Port_Scanning,False,False,1073,462,105
+farm,2,1,7,TCP_Flood,False,False,3270,597,277
+farm,2,1,8,UDP_Flood,False,False,3602,813,891
+farm,2,2,0,Arp_Spoofing,False,True,66,29,58
+farm,2,2,1,BotNet_DDOS,False,True,30,15,0
+farm,2,2,2,HTTP_Flood,False,False,3243,1243,3574
+farm,2,2,3,ICMP_Flood,False,True,729,59,120
+farm,2,2,4,MQTT_Flood,False,False,1636,629,527
+farm,2,2,5,Normal,True,False,362,142,448
+farm,2,2,6,Port_Scanning,False,False,1296,239,105
+farm,2,2,7,TCP_Flood,False,False,3560,307,277
+farm,2,2,8,UDP_Flood,False,False,1078,3337,891
+farm,3,0,0,Arp_Spoofing,False,True,71,24,58
+farm,3,0,1,BotNet_DDOS,False,True,30,15,0
+farm,3,0,2,HTTP_Flood,False,False,3705,781,3574
+farm,3,0,3,ICMP_Flood,False,True,162,626,120
+farm,3,0,4,MQTT_Flood,False,False,1867,398,527
+farm,3,0,5,Normal,True,False,410,94,448
+farm,3,0,6,Port_Scanning,False,False,701,834,105
+farm,3,0,7,TCP_Flood,False,False,904,2963,277
+farm,3,0,8,UDP_Flood,False,False,4150,265,891
+farm,3,1,0,Arp_Spoofing,False,True,53,42,58
+farm,3,1,1,BotNet_DDOS,False,True,30,15,0
+farm,3,1,2,HTTP_Flood,False,False,2024,2462,3574
+farm,3,1,3,ICMP_Flood,False,True,685,103,120
+farm,3,1,4,MQTT_Flood,False,False,1027,1238,527
+farm,3,1,5,Normal,True,False,236,268,448
+farm,3,1,6,Port_Scanning,False,False,1073,462,105
+farm,3,1,7,TCP_Flood,False,False,3270,597,277
+farm,3,1,8,UDP_Flood,False,False,3602,813,891
+farm,3,2,0,Arp_Spoofing,False,True,66,29,58
+farm,3,2,1,BotNet_DDOS,False,True,30,15,0
+farm,3,2,2,HTTP_Flood,False,False,3243,1243,3574
+farm,3,2,3,ICMP_Flood,False,True,729,59,120
+farm,3,2,4,MQTT_Flood,False,False,1636,629,527
+farm,3,2,5,Normal,True,False,362,142,448
+farm,3,2,6,Port_Scanning,False,False,1296,239,105
+farm,3,2,7,TCP_Flood,False,False,3560,307,277
+farm,3,2,8,UDP_Flood,False,False,1078,3337,891
+farm,4,0,0,Arp_Spoofing,False,True,71,24,58
+farm,4,0,1,BotNet_DDOS,False,True,30,15,0
+farm,4,0,2,HTTP_Flood,False,False,3705,781,3574
+farm,4,0,3,ICMP_Flood,False,True,162,626,120
+farm,4,0,4,MQTT_Flood,False,False,1867,398,527
+farm,4,0,5,Normal,True,False,410,94,448
+farm,4,0,6,Port_Scanning,False,False,701,834,105
+farm,4,0,7,TCP_Flood,False,False,904,2963,277
+farm,4,0,8,UDP_Flood,False,False,4150,265,891
+farm,4,1,0,Arp_Spoofing,False,True,53,42,58
+farm,4,1,1,BotNet_DDOS,False,True,30,15,0
+farm,4,1,2,HTTP_Flood,False,False,2024,2462,3574
+farm,4,1,3,ICMP_Flood,False,True,685,103,120
+farm,4,1,4,MQTT_Flood,False,False,1027,1238,527
+farm,4,1,5,Normal,True,False,236,268,448
+farm,4,1,6,Port_Scanning,False,False,1073,462,105
+farm,4,1,7,TCP_Flood,False,False,3270,597,277
+farm,4,1,8,UDP_Flood,False,False,3602,813,891
+farm,4,2,0,Arp_Spoofing,False,True,66,29,58
+farm,4,2,1,BotNet_DDOS,False,True,30,15,0
+farm,4,2,2,HTTP_Flood,False,False,3243,1243,3574
+farm,4,2,3,ICMP_Flood,False,True,729,59,120
+farm,4,2,4,MQTT_Flood,False,False,1636,629,527
+farm,4,2,5,Normal,True,False,362,142,448
+farm,4,2,6,Port_Scanning,False,False,1296,239,105
+farm,4,2,7,TCP_Flood,False,False,3560,307,277
+farm,4,2,8,UDP_Flood,False,False,1078,3337,891
+cic,17,0,0,BENIGN,True,False,7474,4671,5019
+cic,17,0,1,Bot,False,False,30,19,18
+cic,17,0,2,DDoS,False,False,443,277,322
+cic,17,0,3,DoS GoldenEye,False,False,58,36,39
+cic,17,0,4,DoS Hulk,False,False,781,488,439
+cic,17,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,17,0,6,DoS slowloris,False,False,43,27,28
+cic,17,0,7,FTP-Patator,False,False,50,31,30
+cic,17,0,8,Heartbleed,False,True,6,4,0
+cic,17,0,9,Infiltration,False,True,19,12,0
+cic,17,0,10,PortScan,False,False,546,341,21
+cic,17,0,11,SSH-Patator,False,False,43,27,23
+cic,17,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,17,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,17,0,14,Web Attack - XSS,False,False,25,16,16
+cic,37,0,0,BENIGN,True,False,7474,4671,5019
+cic,37,0,1,Bot,False,False,30,19,18
+cic,37,0,2,DDoS,False,False,443,277,322
+cic,37,0,3,DoS GoldenEye,False,False,58,36,39
+cic,37,0,4,DoS Hulk,False,False,781,488,439
+cic,37,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,37,0,6,DoS slowloris,False,False,43,27,28
+cic,37,0,7,FTP-Patator,False,False,50,31,30
+cic,37,0,8,Heartbleed,False,True,6,4,0
+cic,37,0,9,Infiltration,False,True,19,12,0
+cic,37,0,10,PortScan,False,False,546,341,21
+cic,37,0,11,SSH-Patator,False,False,43,27,23
+cic,37,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,37,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,37,0,14,Web Attack - XSS,False,False,25,16,16
+cic,47,0,0,BENIGN,True,False,7474,4671,5019
+cic,47,0,1,Bot,False,False,30,19,18
+cic,47,0,2,DDoS,False,False,443,277,322
+cic,47,0,3,DoS GoldenEye,False,False,58,36,39
+cic,47,0,4,DoS Hulk,False,False,781,488,439
+cic,47,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,47,0,6,DoS slowloris,False,False,43,27,28
+cic,47,0,7,FTP-Patator,False,False,50,31,30
+cic,47,0,8,Heartbleed,False,True,6,4,0
+cic,47,0,9,Infiltration,False,True,19,12,0
+cic,47,0,10,PortScan,False,False,546,341,21
+cic,47,0,11,SSH-Patator,False,False,43,27,23
+cic,47,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,47,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,47,0,14,Web Attack - XSS,False,False,25,16,16
+cic,57,0,0,BENIGN,True,False,7474,4671,5019
+cic,57,0,1,Bot,False,False,30,19,18
+cic,57,0,2,DDoS,False,False,443,277,322
+cic,57,0,3,DoS GoldenEye,False,False,58,36,39
+cic,57,0,4,DoS Hulk,False,False,781,488,439
+cic,57,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,57,0,6,DoS slowloris,False,False,43,27,28
+cic,57,0,7,FTP-Patator,False,False,50,31,30
+cic,57,0,8,Heartbleed,False,True,6,4,0
+cic,57,0,9,Infiltration,False,True,19,12,0
+cic,57,0,10,PortScan,False,False,546,341,21
+cic,57,0,11,SSH-Patator,False,False,43,27,23
+cic,57,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,57,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,57,0,14,Web Attack - XSS,False,False,25,16,16
+cic,67,0,0,BENIGN,True,False,7474,4671,5019
+cic,67,0,1,Bot,False,False,30,19,18
+cic,67,0,2,DDoS,False,False,443,277,322
+cic,67,0,3,DoS GoldenEye,False,False,58,36,39
+cic,67,0,4,DoS Hulk,False,False,781,488,439
+cic,67,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,67,0,6,DoS slowloris,False,False,43,27,28
+cic,67,0,7,FTP-Patator,False,False,50,31,30
+cic,67,0,8,Heartbleed,False,True,6,4,0
+cic,67,0,9,Infiltration,False,True,19,12,0
+cic,67,0,10,PortScan,False,False,546,341,21
+cic,67,0,11,SSH-Patator,False,False,43,27,23
+cic,67,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,67,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,67,0,14,Web Attack - XSS,False,False,25,16,16
+cic,77,0,0,BENIGN,True,False,7474,4671,5019
+cic,77,0,1,Bot,False,False,30,19,18
+cic,77,0,2,DDoS,False,False,443,277,322
+cic,77,0,3,DoS GoldenEye,False,False,58,36,39
+cic,77,0,4,DoS Hulk,False,False,781,488,439
+cic,77,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,77,0,6,DoS slowloris,False,False,43,27,28
+cic,77,0,7,FTP-Patator,False,False,50,31,30
+cic,77,0,8,Heartbleed,False,True,6,4,0
+cic,77,0,9,Infiltration,False,True,19,12,0
+cic,77,0,10,PortScan,False,False,546,341,21
+cic,77,0,11,SSH-Patator,False,False,43,27,23
+cic,77,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,77,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,77,0,14,Web Attack - XSS,False,False,25,16,16
+cic,87,0,0,BENIGN,True,False,7474,4671,5019
+cic,87,0,1,Bot,False,False,30,19,18
+cic,87,0,2,DDoS,False,False,443,277,322
+cic,87,0,3,DoS GoldenEye,False,False,58,36,39
+cic,87,0,4,DoS Hulk,False,False,781,488,439
+cic,87,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,87,0,6,DoS slowloris,False,False,43,27,28
+cic,87,0,7,FTP-Patator,False,False,50,31,30
+cic,87,0,8,Heartbleed,False,True,6,4,0
+cic,87,0,9,Infiltration,False,True,19,12,0
+cic,87,0,10,PortScan,False,False,546,341,21
+cic,87,0,11,SSH-Patator,False,False,43,27,23
+cic,87,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,87,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,87,0,14,Web Attack - XSS,False,False,25,16,16
+cic,97,0,0,BENIGN,True,False,7474,4671,5019
+cic,97,0,1,Bot,False,False,30,19,18
+cic,97,0,2,DDoS,False,False,443,277,322
+cic,97,0,3,DoS GoldenEye,False,False,58,36,39
+cic,97,0,4,DoS Hulk,False,False,781,488,439
+cic,97,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,97,0,6,DoS slowloris,False,False,43,27,28
+cic,97,0,7,FTP-Patator,False,False,50,31,30
+cic,97,0,8,Heartbleed,False,True,6,4,0
+cic,97,0,9,Infiltration,False,True,19,12,0
+cic,97,0,10,PortScan,False,False,546,341,21
+cic,97,0,11,SSH-Patator,False,False,43,27,23
+cic,97,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,97,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,97,0,14,Web Attack - XSS,False,False,25,16,16
+cic,107,0,0,BENIGN,True,False,7474,4671,5019
+cic,107,0,1,Bot,False,False,30,19,18
+cic,107,0,2,DDoS,False,False,443,277,322
+cic,107,0,3,DoS GoldenEye,False,False,58,36,39
+cic,107,0,4,DoS Hulk,False,False,781,488,439
+cic,107,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,107,0,6,DoS slowloris,False,False,43,27,28
+cic,107,0,7,FTP-Patator,False,False,50,31,30
+cic,107,0,8,Heartbleed,False,True,6,4,0
+cic,107,0,9,Infiltration,False,True,19,12,0
+cic,107,0,10,PortScan,False,False,546,341,21
+cic,107,0,11,SSH-Patator,False,False,43,27,23
+cic,107,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,107,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,107,0,14,Web Attack - XSS,False,False,25,16,16
+cic,117,0,0,BENIGN,True,False,7474,4671,5019
+cic,117,0,1,Bot,False,False,30,19,18
+cic,117,0,2,DDoS,False,False,443,277,322
+cic,117,0,3,DoS GoldenEye,False,False,58,36,39
+cic,117,0,4,DoS Hulk,False,False,781,488,439
+cic,117,0,5,DoS Slowhttptest,False,False,42,26,27
+cic,117,0,6,DoS slowloris,False,False,43,27,28
+cic,117,0,7,FTP-Patator,False,False,50,31,30
+cic,117,0,8,Heartbleed,False,True,6,4,0
+cic,117,0,9,Infiltration,False,True,19,12,0
+cic,117,0,10,PortScan,False,False,546,341,21
+cic,117,0,11,SSH-Patator,False,False,43,27,23
+cic,117,0,12,Web Attack - Brute Force,False,False,29,18,18
+cic,117,0,13,Web Attack - Sql Injection,False,True,11,7,0
+cic,117,0,14,Web Attack - XSS,False,False,25,16,16
+unsw,17,0,0,Analysis,False,False,120,75,31
+unsw,17,0,1,Backdoor,False,True,107,67,27
+unsw,17,0,2,DoS,False,False,618,386,155
+unsw,17,0,3,Exploits,False,False,1643,1027,1036
+unsw,17,0,4,Fuzzers,False,False,904,565,759
+unsw,17,0,5,Generic,False,False,2165,1353,229
+unsw,17,0,6,Normal,True,False,3406,2129,3351
+unsw,17,0,7,Reconnaissance,False,False,531,332,336
+unsw,17,0,8,Shellcode,False,True,77,48,61
+unsw,17,0,9,Worms,False,True,29,18,15
+unsw,37,0,0,Analysis,False,False,120,75,31
+unsw,37,0,1,Backdoor,False,True,107,67,27
+unsw,37,0,2,DoS,False,False,618,386,155
+unsw,37,0,3,Exploits,False,False,1643,1027,1036
+unsw,37,0,4,Fuzzers,False,False,904,565,759
+unsw,37,0,5,Generic,False,False,2165,1353,229
+unsw,37,0,6,Normal,True,False,3406,2129,3351
+unsw,37,0,7,Reconnaissance,False,False,531,332,336
+unsw,37,0,8,Shellcode,False,True,77,48,61
+unsw,37,0,9,Worms,False,True,29,18,15
+unsw,47,0,0,Analysis,False,False,120,75,31
+unsw,47,0,1,Backdoor,False,True,107,67,27
+unsw,47,0,2,DoS,False,False,618,386,155
+unsw,47,0,3,Exploits,False,False,1643,1027,1036
+unsw,47,0,4,Fuzzers,False,False,904,565,759
+unsw,47,0,5,Generic,False,False,2165,1353,229
+unsw,47,0,6,Normal,True,False,3406,2129,3351
+unsw,47,0,7,Reconnaissance,False,False,531,332,336
+unsw,47,0,8,Shellcode,False,True,77,48,61
+unsw,47,0,9,Worms,False,True,29,18,15
+unsw,57,0,0,Analysis,False,False,120,75,31
+unsw,57,0,1,Backdoor,False,True,107,67,27
+unsw,57,0,2,DoS,False,False,618,386,155
+unsw,57,0,3,Exploits,False,False,1643,1027,1036
+unsw,57,0,4,Fuzzers,False,False,904,565,759
+unsw,57,0,5,Generic,False,False,2165,1353,229
+unsw,57,0,6,Normal,True,False,3406,2129,3351
+unsw,57,0,7,Reconnaissance,False,False,531,332,336
+unsw,57,0,8,Shellcode,False,True,77,48,61
+unsw,57,0,9,Worms,False,True,29,18,15
+unsw,67,0,0,Analysis,False,False,120,75,31
+unsw,67,0,1,Backdoor,False,True,107,67,27
+unsw,67,0,2,DoS,False,False,618,386,155
+unsw,67,0,3,Exploits,False,False,1643,1027,1036
+unsw,67,0,4,Fuzzers,False,False,904,565,759
+unsw,67,0,5,Generic,False,False,2165,1353,229
+unsw,67,0,6,Normal,True,False,3406,2129,3351
+unsw,67,0,7,Reconnaissance,False,False,531,332,336
+unsw,67,0,8,Shellcode,False,True,77,48,61
+unsw,67,0,9,Worms,False,True,29,18,15
+unsw,77,0,0,Analysis,False,False,120,75,31
+unsw,77,0,1,Backdoor,False,True,107,67,27
+unsw,77,0,2,DoS,False,False,618,386,155
+unsw,77,0,3,Exploits,False,False,1643,1027,1036
+unsw,77,0,4,Fuzzers,False,False,904,565,759
+unsw,77,0,5,Generic,False,False,2165,1353,229
+unsw,77,0,6,Normal,True,False,3406,2129,3351
+unsw,77,0,7,Reconnaissance,False,False,531,332,336
+unsw,77,0,8,Shellcode,False,True,77,48,61
+unsw,77,0,9,Worms,False,True,29,18,15
+unsw,87,0,0,Analysis,False,False,120,75,31
+unsw,87,0,1,Backdoor,False,True,107,67,27
+unsw,87,0,2,DoS,False,False,618,386,155
+unsw,87,0,3,Exploits,False,False,1643,1027,1036
+unsw,87,0,4,Fuzzers,False,False,904,565,759
+unsw,87,0,5,Generic,False,False,2165,1353,229
+unsw,87,0,6,Normal,True,False,3406,2129,3351
+unsw,87,0,7,Reconnaissance,False,False,531,332,336
+unsw,87,0,8,Shellcode,False,True,77,48,61
+unsw,87,0,9,Worms,False,True,29,18,15
+unsw,97,0,0,Analysis,False,False,120,75,31
+unsw,97,0,1,Backdoor,False,True,107,67,27
+unsw,97,0,2,DoS,False,False,618,386,155
+unsw,97,0,3,Exploits,False,False,1643,1027,1036
+unsw,97,0,4,Fuzzers,False,False,904,565,759
+unsw,97,0,5,Generic,False,False,2165,1353,229
+unsw,97,0,6,Normal,True,False,3406,2129,3351
+unsw,97,0,7,Reconnaissance,False,False,531,332,336
+unsw,97,0,8,Shellcode,False,True,77,48,61
+unsw,97,0,9,Worms,False,True,29,18,15
+unsw,107,0,0,Analysis,False,False,120,75,31
+unsw,107,0,1,Backdoor,False,True,107,67,27
+unsw,107,0,2,DoS,False,False,618,386,155
+unsw,107,0,3,Exploits,False,False,1643,1027,1036
+unsw,107,0,4,Fuzzers,False,False,904,565,759
+unsw,107,0,5,Generic,False,False,2165,1353,229
+unsw,107,0,6,Normal,True,False,3406,2129,3351
+unsw,107,0,7,Reconnaissance,False,False,531,332,336
+unsw,107,0,8,Shellcode,False,True,77,48,61
+unsw,107,0,9,Worms,False,True,29,18,15
+unsw,117,0,0,Analysis,False,False,120,75,31
+unsw,117,0,1,Backdoor,False,True,107,67,27
+unsw,117,0,2,DoS,False,False,618,386,155
+unsw,117,0,3,Exploits,False,False,1643,1027,1036
+unsw,117,0,4,Fuzzers,False,False,904,565,759
+unsw,117,0,5,Generic,False,False,2165,1353,229
+unsw,117,0,6,Normal,True,False,3406,2129,3351
+unsw,117,0,7,Reconnaissance,False,False,531,332,336
+unsw,117,0,8,Shellcode,False,True,77,48,61
+unsw,117,0,9,Worms,False,True,29,18,15
+wustl,17,0,0,Backdoor,False,True,26,16,15
+wustl,17,0,1,CommInj,False,True,25,16,15
+wustl,17,0,2,DoS,False,False,645,403,272
+wustl,17,0,3,Reconn,False,True,90,56,31
+wustl,17,0,4,normal,True,False,8814,5509,5667
+wustl,37,0,0,Backdoor,False,True,26,16,15
+wustl,37,0,1,CommInj,False,True,25,16,15
+wustl,37,0,2,DoS,False,False,645,403,272
+wustl,37,0,3,Reconn,False,True,90,56,31
+wustl,37,0,4,normal,True,False,8814,5509,5667
+wustl,47,0,0,Backdoor,False,True,26,16,15
+wustl,47,0,1,CommInj,False,True,25,16,15
+wustl,47,0,2,DoS,False,False,645,403,272
+wustl,47,0,3,Reconn,False,True,90,56,31
+wustl,47,0,4,normal,True,False,8814,5509,5667
+wustl,57,0,0,Backdoor,False,True,26,16,15
+wustl,57,0,1,CommInj,False,True,25,16,15
+wustl,57,0,2,DoS,False,False,645,403,272
+wustl,57,0,3,Reconn,False,True,90,56,31
+wustl,57,0,4,normal,True,False,8814,5509,5667
+wustl,67,0,0,Backdoor,False,True,26,16,15
+wustl,67,0,1,CommInj,False,True,25,16,15
+wustl,67,0,2,DoS,False,False,645,403,272
+wustl,67,0,3,Reconn,False,True,90,56,31
+wustl,67,0,4,normal,True,False,8814,5509,5667
+wustl,77,0,0,Backdoor,False,True,26,16,15
+wustl,77,0,1,CommInj,False,True,25,16,15
+wustl,77,0,2,DoS,False,False,645,403,272
+wustl,77,0,3,Reconn,False,True,90,56,31
+wustl,77,0,4,normal,True,False,8814,5509,5667
+wustl,87,0,0,Backdoor,False,True,25,16,15
+wustl,87,0,1,CommInj,False,True,26,16,15
+wustl,87,0,2,DoS,False,False,645,403,272
+wustl,87,0,3,Reconn,False,True,90,56,31
+wustl,87,0,4,normal,True,False,8814,5509,5667
+wustl,97,0,0,Backdoor,False,True,25,16,15
+wustl,97,0,1,CommInj,False,True,26,16,15
+wustl,97,0,2,DoS,False,False,645,403,272
+wustl,97,0,3,Reconn,False,True,90,56,31
+wustl,97,0,4,normal,True,False,8814,5509,5667
+wustl,107,0,0,Backdoor,False,True,25,16,15
+wustl,107,0,1,CommInj,False,True,26,16,15
+wustl,107,0,2,DoS,False,False,645,403,272
+wustl,107,0,3,Reconn,False,True,90,56,31
+wustl,107,0,4,normal,True,False,8814,5509,5667
+wustl,117,0,0,Backdoor,False,True,25,16,15
+wustl,117,0,1,CommInj,False,True,26,16,15
+wustl,117,0,2,DoS,False,False,645,403,272
+wustl,117,0,3,Reconn,False,True,90,56,31
+wustl,117,0,4,normal,True,False,8814,5509,5667
+profile,17,0,0,C&C,False,True,56,36,36
+profile,17,0,1,Exfiltration,False,False,273,178,233
+profile,17,0,2,Exploitation,False,True,36,23,16
+profile,17,0,3,Lateral _movement,False,False,379,247,204
+profile,17,0,4,Normal,True,False,4767,3117,2542
+profile,17,0,5,RDOS,False,False,1738,865,1992
+profile,17,0,6,Reconnaissance,False,False,1460,954,457
+profile,17,0,7,Tampering,False,False,81,52,47
+profile,17,0,8,Weaponization,False,False,781,510,454
+profile,17,0,9,crypto-ransomware,False,True,29,18,19
+profile,37,0,0,C&C,False,True,56,36,36
+profile,37,0,1,Exfiltration,False,False,273,178,233
+profile,37,0,2,Exploitation,False,True,36,23,16
+profile,37,0,3,Lateral _movement,False,False,379,247,204
+profile,37,0,4,Normal,True,False,4767,3117,2542
+profile,37,0,5,RDOS,False,False,1738,865,1992
+profile,37,0,6,Reconnaissance,False,False,1460,954,457
+profile,37,0,7,Tampering,False,False,81,52,47
+profile,37,0,8,Weaponization,False,False,781,510,454
+profile,37,0,9,crypto-ransomware,False,True,29,18,19
+profile,47,0,0,C&C,False,True,56,36,36
+profile,47,0,1,Exfiltration,False,False,273,178,233
+profile,47,0,2,Exploitation,False,True,36,23,16
+profile,47,0,3,Lateral _movement,False,False,379,247,204
+profile,47,0,4,Normal,True,False,4767,3117,2542
+profile,47,0,5,RDOS,False,False,1738,865,1992
+profile,47,0,6,Reconnaissance,False,False,1460,954,457
+profile,47,0,7,Tampering,False,False,81,52,47
+profile,47,0,8,Weaponization,False,False,781,510,454
+profile,47,0,9,crypto-ransomware,False,True,29,18,19
+profile,57,0,0,C&C,False,True,56,36,36
+profile,57,0,1,Exfiltration,False,False,273,178,233
+profile,57,0,2,Exploitation,False,True,36,23,16
+profile,57,0,3,Lateral _movement,False,False,379,247,204
+profile,57,0,4,Normal,True,False,4767,3117,2542
+profile,57,0,5,RDOS,False,False,1738,865,1992
+profile,57,0,6,Reconnaissance,False,False,1460,954,457
+profile,57,0,7,Tampering,False,False,81,52,47
+profile,57,0,8,Weaponization,False,False,781,510,454
+profile,57,0,9,crypto-ransomware,False,True,29,18,19
+profile,67,0,0,C&C,False,True,56,36,36
+profile,67,0,1,Exfiltration,False,False,273,178,233
+profile,67,0,2,Exploitation,False,True,36,23,16
+profile,67,0,3,Lateral _movement,False,False,379,247,204
+profile,67,0,4,Normal,True,False,4767,3117,2542
+profile,67,0,5,RDOS,False,False,1738,865,1992
+profile,67,0,6,Reconnaissance,False,False,1460,954,457
+profile,67,0,7,Tampering,False,False,81,52,47
+profile,67,0,8,Weaponization,False,False,781,510,454
+profile,67,0,9,crypto-ransomware,False,True,29,18,19
+profile,77,0,0,C&C,False,True,56,36,36
+profile,77,0,1,Exfiltration,False,False,273,178,233
+profile,77,0,2,Exploitation,False,True,36,23,16
+profile,77,0,3,Lateral _movement,False,False,379,247,204
+profile,77,0,4,Normal,True,False,4767,3117,2542
+profile,77,0,5,RDOS,False,False,1738,865,1992
+profile,77,0,6,Reconnaissance,False,False,1460,954,457
+profile,77,0,7,Tampering,False,False,81,52,47
+profile,77,0,8,Weaponization,False,False,781,510,454
+profile,77,0,9,crypto-ransomware,False,True,29,18,19
+profile,87,0,0,C&C,False,True,56,36,36
+profile,87,0,1,Exfiltration,False,False,273,178,233
+profile,87,0,2,Exploitation,False,True,36,23,16
+profile,87,0,3,Lateral _movement,False,False,379,247,204
+profile,87,0,4,Normal,True,False,4767,3117,2542
+profile,87,0,5,RDOS,False,False,1738,865,1992
+profile,87,0,6,Reconnaissance,False,False,1460,954,457
+profile,87,0,7,Tampering,False,False,81,52,47
+profile,87,0,8,Weaponization,False,False,781,510,454
+profile,87,0,9,crypto-ransomware,False,True,29,18,19
+profile,97,0,0,C&C,False,True,56,36,36
+profile,97,0,1,Exfiltration,False,False,273,178,233
+profile,97,0,2,Exploitation,False,True,36,23,16
+profile,97,0,3,Lateral _movement,False,False,379,247,204
+profile,97,0,4,Normal,True,False,4767,3117,2542
+profile,97,0,5,RDOS,False,False,1738,865,1992
+profile,97,0,6,Reconnaissance,False,False,1460,954,457
+profile,97,0,7,Tampering,False,False,81,52,47
+profile,97,0,8,Weaponization,False,False,781,510,454
+profile,97,0,9,crypto-ransomware,False,True,29,18,19
+profile,107,0,0,C&C,False,True,56,36,36
+profile,107,0,1,Exfiltration,False,False,273,178,233
+profile,107,0,2,Exploitation,False,True,36,23,16
+profile,107,0,3,Lateral _movement,False,False,379,247,204
+profile,107,0,4,Normal,True,False,4767,3117,2542
+profile,107,0,5,RDOS,False,False,1738,865,1992
+profile,107,0,6,Reconnaissance,False,False,1460,954,457
+profile,107,0,7,Tampering,False,False,81,52,47
+profile,107,0,8,Weaponization,False,False,781,510,454
+profile,107,0,9,crypto-ransomware,False,True,29,18,19
+profile,117,0,0,C&C,False,True,56,36,36
+profile,117,0,1,Exfiltration,False,False,273,178,233
+profile,117,0,2,Exploitation,False,True,36,23,16
+profile,117,0,3,Lateral _movement,False,False,379,247,204
+profile,117,0,4,Normal,True,False,4767,3117,2542
+profile,117,0,5,RDOS,False,False,1738,865,1992
+profile,117,0,6,Reconnaissance,False,False,1460,954,457
+profile,117,0,7,Tampering,False,False,81,52,47
+profile,117,0,8,Weaponization,False,False,781,510,454
+profile,117,0,9,crypto-ransomware,False,True,29,18,19
+ton,17,0,0,backdoor,False,True,887,626,126
+ton,17,0,1,ddos,False,True,887,626,755
+ton,17,0,2,dos,False,False,887,626,408
+ton,17,0,3,injection,False,False,887,626,1283
+ton,17,0,4,mitm,False,True,67,45,64
+ton,17,0,5,normal,True,False,2184,1544,1521
+ton,17,0,6,password,False,False,887,626,1002
+ton,17,0,7,ransomware,False,False,887,625,22
+ton,17,0,8,scanning,False,False,1057,227,281
+ton,17,0,9,xss,False,False,970,429,538
+ton,37,0,0,backdoor,False,True,887,626,126
+ton,37,0,1,ddos,False,True,887,626,755
+ton,37,0,2,dos,False,False,887,626,408
+ton,37,0,3,injection,False,False,887,626,1283
+ton,37,0,4,mitm,False,True,67,45,64
+ton,37,0,5,normal,True,False,2184,1544,1521
+ton,37,0,6,password,False,False,887,626,1002
+ton,37,0,7,ransomware,False,False,887,625,22
+ton,37,0,8,scanning,False,False,1057,227,281
+ton,37,0,9,xss,False,False,970,429,538
+ton,47,0,0,backdoor,False,True,887,626,126
+ton,47,0,1,ddos,False,True,887,626,755
+ton,47,0,2,dos,False,False,887,626,408
+ton,47,0,3,injection,False,False,887,626,1283
+ton,47,0,4,mitm,False,True,67,45,64
+ton,47,0,5,normal,True,False,2184,1544,1521
+ton,47,0,6,password,False,False,887,626,1002
+ton,47,0,7,ransomware,False,False,887,625,22
+ton,47,0,8,scanning,False,False,1057,227,281
+ton,47,0,9,xss,False,False,970,429,538
+ton,57,0,0,backdoor,False,True,887,626,126
+ton,57,0,1,ddos,False,True,887,626,755
+ton,57,0,2,dos,False,False,887,626,408
+ton,57,0,3,injection,False,False,887,626,1283
+ton,57,0,4,mitm,False,True,67,45,64
+ton,57,0,5,normal,True,False,2184,1544,1521
+ton,57,0,6,password,False,False,887,626,1002
+ton,57,0,7,ransomware,False,False,887,625,22
+ton,57,0,8,scanning,False,False,1057,227,281
+ton,57,0,9,xss,False,False,970,429,538
+ton,67,0,0,backdoor,False,True,887,626,126
+ton,67,0,1,ddos,False,True,887,626,755
+ton,67,0,2,dos,False,False,887,626,408
+ton,67,0,3,injection,False,False,887,626,1283
+ton,67,0,4,mitm,False,True,67,45,64
+ton,67,0,5,normal,True,False,2184,1544,1521
+ton,67,0,6,password,False,False,887,626,1002
+ton,67,0,7,ransomware,False,False,887,625,22
+ton,67,0,8,scanning,False,False,1057,227,281
+ton,67,0,9,xss,False,False,970,429,538
+ton,77,0,0,backdoor,False,True,887,626,126
+ton,77,0,1,ddos,False,True,887,626,755
+ton,77,0,2,dos,False,False,887,626,408
+ton,77,0,3,injection,False,False,887,626,1283
+ton,77,0,4,mitm,False,True,67,45,64
+ton,77,0,5,normal,True,False,2184,1544,1521
+ton,77,0,6,password,False,False,887,626,1002
+ton,77,0,7,ransomware,False,False,887,625,22
+ton,77,0,8,scanning,False,False,1057,227,281
+ton,77,0,9,xss,False,False,970,429,538
+ton,87,0,0,backdoor,False,True,887,626,126
+ton,87,0,1,ddos,False,False,887,626,755
+ton,87,0,2,dos,False,False,887,626,408
+ton,87,0,3,injection,False,False,887,626,1283
+ton,87,0,4,mitm,False,True,67,45,64
+ton,87,0,5,normal,True,False,2184,1544,1521
+ton,87,0,6,password,False,False,887,626,1002
+ton,87,0,7,ransomware,False,True,886,625,22
+ton,87,0,8,scanning,False,False,1057,227,281
+ton,87,0,9,xss,False,False,971,429,538
+ton,97,0,0,backdoor,False,True,887,626,126
+ton,97,0,1,ddos,False,False,887,626,755
+ton,97,0,2,dos,False,False,887,626,408
+ton,97,0,3,injection,False,False,887,626,1283
+ton,97,0,4,mitm,False,True,67,45,64
+ton,97,0,5,normal,True,False,2184,1544,1521
+ton,97,0,6,password,False,False,887,626,1002
+ton,97,0,7,ransomware,False,True,886,625,22
+ton,97,0,8,scanning,False,False,1057,227,281
+ton,97,0,9,xss,False,False,971,429,538
+ton,107,0,0,backdoor,False,True,887,626,126
+ton,107,0,1,ddos,False,False,887,626,755
+ton,107,0,2,dos,False,False,887,626,408
+ton,107,0,3,injection,False,False,887,626,1283
+ton,107,0,4,mitm,False,True,67,45,64
+ton,107,0,5,normal,True,False,2184,1544,1521
+ton,107,0,6,password,False,False,887,626,1002
+ton,107,0,7,ransomware,False,True,886,625,22
+ton,107,0,8,scanning,False,False,1057,227,281
+ton,107,0,9,xss,False,False,971,429,538
+ton,117,0,0,backdoor,False,True,887,626,126
+ton,117,0,1,ddos,False,False,887,626,755
+ton,117,0,2,dos,False,False,887,626,408
+ton,117,0,3,injection,False,False,887,626,1283
+ton,117,0,4,mitm,False,True,67,45,64
+ton,117,0,5,normal,True,False,2184,1544,1521
+ton,117,0,6,password,False,False,887,626,1002
+ton,117,0,7,ransomware,False,True,886,625,22
+ton,117,0,8,scanning,False,False,1057,227,281
+ton,117,0,9,xss,False,False,971,429,538
+edge,17,0,0,Backdoor,False,False,954,305,4
+edge,17,0,1,DDoS_HTTP,False,False,810,643,14
+edge,17,0,2,Fingerprinting,False,True,61,129,0
+edge,17,0,3,MITM,False,True,65,159,20
+edge,17,0,4,Normal,True,False,1930,1234,94
+edge,17,0,5,Password,False,False,800,492,0
+edge,17,0,6,Port_Scanning,False,False,1100,81,0
+edge,17,0,7,Ransomware,False,True,602,903,1
+edge,17,0,8,SQL_injection,False,False,810,520,19
+edge,17,0,9,Uploading,False,False,845,464,0
+edge,17,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,17,0,11,XSS,False,False,803,504,5
+edge,37,0,0,Backdoor,False,False,954,305,4
+edge,37,0,1,DDoS_HTTP,False,False,810,643,14
+edge,37,0,2,Fingerprinting,False,True,61,129,0
+edge,37,0,3,MITM,False,True,65,159,20
+edge,37,0,4,Normal,True,False,1930,1234,94
+edge,37,0,5,Password,False,False,800,492,0
+edge,37,0,6,Port_Scanning,False,False,1100,81,0
+edge,37,0,7,Ransomware,False,True,602,903,1
+edge,37,0,8,SQL_injection,False,False,810,520,19
+edge,37,0,9,Uploading,False,False,845,464,0
+edge,37,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,37,0,11,XSS,False,False,803,504,5
+edge,47,0,0,Backdoor,False,False,954,305,4
+edge,47,0,1,DDoS_HTTP,False,False,810,643,14
+edge,47,0,2,Fingerprinting,False,True,61,129,0
+edge,47,0,3,MITM,False,True,65,159,20
+edge,47,0,4,Normal,True,False,1930,1234,94
+edge,47,0,5,Password,False,False,800,492,0
+edge,47,0,6,Port_Scanning,False,False,1100,81,0
+edge,47,0,7,Ransomware,False,True,602,903,1
+edge,47,0,8,SQL_injection,False,False,810,520,19
+edge,47,0,9,Uploading,False,False,845,464,0
+edge,47,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,47,0,11,XSS,False,False,803,504,5
+edge,57,0,0,Backdoor,False,False,954,305,4
+edge,57,0,1,DDoS_HTTP,False,False,810,643,14
+edge,57,0,2,Fingerprinting,False,True,61,129,0
+edge,57,0,3,MITM,False,True,65,159,20
+edge,57,0,4,Normal,True,False,1930,1234,94
+edge,57,0,5,Password,False,False,800,492,0
+edge,57,0,6,Port_Scanning,False,False,1100,81,0
+edge,57,0,7,Ransomware,False,True,602,903,1
+edge,57,0,8,SQL_injection,False,False,810,520,19
+edge,57,0,9,Uploading,False,False,845,464,0
+edge,57,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,57,0,11,XSS,False,False,803,504,5
+edge,67,0,0,Backdoor,False,False,954,305,4
+edge,67,0,1,DDoS_HTTP,False,False,810,643,14
+edge,67,0,2,Fingerprinting,False,True,61,129,0
+edge,67,0,3,MITM,False,True,65,159,20
+edge,67,0,4,Normal,True,False,1930,1234,94
+edge,67,0,5,Password,False,False,800,492,0
+edge,67,0,6,Port_Scanning,False,False,1100,81,0
+edge,67,0,7,Ransomware,False,True,602,903,1
+edge,67,0,8,SQL_injection,False,False,810,520,19
+edge,67,0,9,Uploading,False,False,845,464,0
+edge,67,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,67,0,11,XSS,False,False,803,504,5
+edge,77,0,0,Backdoor,False,False,954,305,4
+edge,77,0,1,DDoS_HTTP,False,False,810,643,14
+edge,77,0,2,Fingerprinting,False,True,61,129,0
+edge,77,0,3,MITM,False,True,65,159,20
+edge,77,0,4,Normal,True,False,1930,1234,94
+edge,77,0,5,Password,False,False,800,492,0
+edge,77,0,6,Port_Scanning,False,False,1100,81,0
+edge,77,0,7,Ransomware,False,True,602,903,1
+edge,77,0,8,SQL_injection,False,False,810,520,19
+edge,77,0,9,Uploading,False,False,845,464,0
+edge,77,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,77,0,11,XSS,False,False,803,504,5
+edge,87,0,0,Backdoor,False,False,954,305,4
+edge,87,0,1,DDoS_HTTP,False,False,810,643,14
+edge,87,0,2,Fingerprinting,False,True,61,129,0
+edge,87,0,3,MITM,False,True,65,159,20
+edge,87,0,4,Normal,True,False,1930,1234,94
+edge,87,0,5,Password,False,False,800,492,0
+edge,87,0,6,Port_Scanning,False,False,1100,81,0
+edge,87,0,7,Ransomware,False,True,602,903,1
+edge,87,0,8,SQL_injection,False,False,810,520,19
+edge,87,0,9,Uploading,False,False,845,464,0
+edge,87,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,87,0,11,XSS,False,False,803,504,5
+edge,97,0,0,Backdoor,False,False,954,305,4
+edge,97,0,1,DDoS_HTTP,False,False,810,643,14
+edge,97,0,2,Fingerprinting,False,True,61,129,0
+edge,97,0,3,MITM,False,True,65,159,20
+edge,97,0,4,Normal,True,False,1930,1234,94
+edge,97,0,5,Password,False,False,800,492,0
+edge,97,0,6,Port_Scanning,False,False,1100,81,0
+edge,97,0,7,Ransomware,False,True,602,903,1
+edge,97,0,8,SQL_injection,False,False,810,520,19
+edge,97,0,9,Uploading,False,False,845,464,0
+edge,97,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,97,0,11,XSS,False,False,803,504,5
+edge,107,0,0,Backdoor,False,False,954,305,4
+edge,107,0,1,DDoS_HTTP,False,False,810,643,14
+edge,107,0,2,Fingerprinting,False,True,61,129,0
+edge,107,0,3,MITM,False,True,65,159,20
+edge,107,0,4,Normal,True,False,1930,1234,94
+edge,107,0,5,Password,False,False,800,492,0
+edge,107,0,6,Port_Scanning,False,False,1100,81,0
+edge,107,0,7,Ransomware,False,True,602,903,1
+edge,107,0,8,SQL_injection,False,False,810,520,19
+edge,107,0,9,Uploading,False,False,845,464,0
+edge,107,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,107,0,11,XSS,False,False,803,504,5
+edge,117,0,0,Backdoor,False,False,954,305,4
+edge,117,0,1,DDoS_HTTP,False,False,810,643,14
+edge,117,0,2,Fingerprinting,False,True,61,129,0
+edge,117,0,3,MITM,False,True,65,159,20
+edge,117,0,4,Normal,True,False,1930,1234,94
+edge,117,0,5,Password,False,False,800,492,0
+edge,117,0,6,Port_Scanning,False,False,1100,81,0
+edge,117,0,7,Ransomware,False,True,602,903,1
+edge,117,0,8,SQL_injection,False,False,810,520,19
+edge,117,0,9,Uploading,False,False,845,464,0
+edge,117,0,10,Vulnerability_scanner,False,False,820,566,186
+edge,117,0,11,XSS,False,False,803,504,5
+farm,17,0,0,Arp_Spoofing,False,True,57,24,58
+farm,17,0,1,BotNet_DDOS,False,True,24,15,0
+farm,17,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,17,0,3,ICMP_Flood,False,True,130,626,120
+farm,17,0,4,MQTT_Flood,False,False,1493,398,527
+farm,17,0,5,Normal,True,False,328,94,448
+farm,17,0,6,Port_Scanning,False,False,561,834,105
+farm,17,0,7,TCP_Flood,False,False,723,2963,277
+farm,17,0,8,UDP_Flood,False,False,3320,265,891
+farm,37,0,0,Arp_Spoofing,False,True,57,24,58
+farm,37,0,1,BotNet_DDOS,False,True,24,15,0
+farm,37,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,37,0,3,ICMP_Flood,False,True,130,626,120
+farm,37,0,4,MQTT_Flood,False,False,1493,398,527
+farm,37,0,5,Normal,True,False,328,94,448
+farm,37,0,6,Port_Scanning,False,False,561,834,105
+farm,37,0,7,TCP_Flood,False,False,723,2963,277
+farm,37,0,8,UDP_Flood,False,False,3320,265,891
+farm,47,0,0,Arp_Spoofing,False,True,57,24,58
+farm,47,0,1,BotNet_DDOS,False,True,24,15,0
+farm,47,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,47,0,3,ICMP_Flood,False,True,130,626,120
+farm,47,0,4,MQTT_Flood,False,False,1493,398,527
+farm,47,0,5,Normal,True,False,328,94,448
+farm,47,0,6,Port_Scanning,False,False,561,834,105
+farm,47,0,7,TCP_Flood,False,False,723,2963,277
+farm,47,0,8,UDP_Flood,False,False,3320,265,891
+farm,57,0,0,Arp_Spoofing,False,True,57,24,58
+farm,57,0,1,BotNet_DDOS,False,True,24,15,0
+farm,57,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,57,0,3,ICMP_Flood,False,True,130,626,120
+farm,57,0,4,MQTT_Flood,False,False,1493,398,527
+farm,57,0,5,Normal,True,False,328,94,448
+farm,57,0,6,Port_Scanning,False,False,561,834,105
+farm,57,0,7,TCP_Flood,False,False,723,2963,277
+farm,57,0,8,UDP_Flood,False,False,3320,265,891
+farm,67,0,0,Arp_Spoofing,False,True,57,24,58
+farm,67,0,1,BotNet_DDOS,False,True,24,15,0
+farm,67,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,67,0,3,ICMP_Flood,False,True,130,626,120
+farm,67,0,4,MQTT_Flood,False,False,1493,398,527
+farm,67,0,5,Normal,True,False,328,94,448
+farm,67,0,6,Port_Scanning,False,False,561,834,105
+farm,67,0,7,TCP_Flood,False,False,723,2963,277
+farm,67,0,8,UDP_Flood,False,False,3320,265,891
+farm,77,0,0,Arp_Spoofing,False,True,57,24,58
+farm,77,0,1,BotNet_DDOS,False,True,24,15,0
+farm,77,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,77,0,3,ICMP_Flood,False,True,130,626,120
+farm,77,0,4,MQTT_Flood,False,False,1493,398,527
+farm,77,0,5,Normal,True,False,328,94,448
+farm,77,0,6,Port_Scanning,False,False,561,834,105
+farm,77,0,7,TCP_Flood,False,False,723,2963,277
+farm,77,0,8,UDP_Flood,False,False,3320,265,891
+farm,87,0,0,Arp_Spoofing,False,True,57,24,58
+farm,87,0,1,BotNet_DDOS,False,True,24,15,0
+farm,87,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,87,0,3,ICMP_Flood,False,True,130,626,120
+farm,87,0,4,MQTT_Flood,False,False,1493,398,527
+farm,87,0,5,Normal,True,False,328,94,448
+farm,87,0,6,Port_Scanning,False,False,561,834,105
+farm,87,0,7,TCP_Flood,False,False,723,2963,277
+farm,87,0,8,UDP_Flood,False,False,3320,265,891
+farm,97,0,0,Arp_Spoofing,False,True,57,24,58
+farm,97,0,1,BotNet_DDOS,False,True,24,15,0
+farm,97,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,97,0,3,ICMP_Flood,False,True,130,626,120
+farm,97,0,4,MQTT_Flood,False,False,1493,398,527
+farm,97,0,5,Normal,True,False,328,94,448
+farm,97,0,6,Port_Scanning,False,False,561,834,105
+farm,97,0,7,TCP_Flood,False,False,723,2963,277
+farm,97,0,8,UDP_Flood,False,False,3320,265,891
+farm,107,0,0,Arp_Spoofing,False,True,57,24,58
+farm,107,0,1,BotNet_DDOS,False,True,24,15,0
+farm,107,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,107,0,3,ICMP_Flood,False,True,130,626,120
+farm,107,0,4,MQTT_Flood,False,False,1493,398,527
+farm,107,0,5,Normal,True,False,328,94,448
+farm,107,0,6,Port_Scanning,False,False,561,834,105
+farm,107,0,7,TCP_Flood,False,False,723,2963,277
+farm,107,0,8,UDP_Flood,False,False,3320,265,891
+farm,117,0,0,Arp_Spoofing,False,True,57,24,58
+farm,117,0,1,BotNet_DDOS,False,True,24,15,0
+farm,117,0,2,HTTP_Flood,False,False,2964,781,3574
+farm,117,0,3,ICMP_Flood,False,True,130,626,120
+farm,117,0,4,MQTT_Flood,False,False,1493,398,527
+farm,117,0,5,Normal,True,False,328,94,448
+farm,117,0,6,Port_Scanning,False,False,561,834,105
+farm,117,0,7,TCP_Flood,False,False,723,2963,277
+farm,117,0,8,UDP_Flood,False,False,3320,265,891

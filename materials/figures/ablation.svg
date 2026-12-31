@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="626" viewBox="0 0 1200 626" role="img"><title>保持六个候选和相同复核器，替换提名规则</title>
+<desc>主组五来源   /   五列 RF80   /   中间为各方法相对 GB_local 的 Macro-F1 差值（百分点）</desc>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="626" rx="16" fill="#f6f9fb"/>
+<rect x="36" y="27" width="6" height="19" rx="3" fill="#007568"/>
+<text x="54" y="42" fill="#007568" font-size="16" font-weight="700" text-anchor="start">IFFS     /     GB-FS-CMZ     /     04    CONTROLS</text>
+<text x="36" y="86" fill="#112f43" font-size="30" font-weight="700" text-anchor="start">保持六个候选和相同复核器，替换提名规则</text>
+<text x="36" y="119" fill="#476376" font-size="18" font-weight="400" text-anchor="start">主组五来源   /   五列 RF80   /   中间为各方法相对 GB_local 的 Macro-F1 差值（百分点）</text>
+<text x="36" y="170" fill="#476376" font-size="17" font-weight="600" text-anchor="start">提名规则</text>
+<text x="282" y="170" fill="#476376" font-size="17" font-weight="600" text-anchor="middle">Macro-F1（%）</text>
+<text x="765" y="170" fill="#476376" font-size="17" font-weight="600" text-anchor="middle">相对差值</text>
+<text x="1030" y="170" fill="#476376" font-size="17" font-weight="600" text-anchor="middle">同一字段集合</text>
+<rect x="32" y="186" width="1136" height="43" rx="4" fill="#fff"/>
+<text x="46" y="213" fill="#112f43" font-size="18" font-weight="600" text-anchor="start">MI6_split</text>
+<text x="282" y="213" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">64.384</text>
+<path d="M800 186L800 229" stroke="#8da3b0" stroke-width="1"/>
+<rect x="426.6946012586667" y="199" width="373.3053987413333" height="16" rx="2" fill="#b14f2e"/>
+<text x="417.6946012586667" y="213" fill="#b14f2e" font-size="17" font-weight="600" text-anchor="end">-1.905</text>
+<text x="1030" y="213" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">3 / 75</text>
+<rect x="32" y="237" width="1136" height="43" rx="4" fill="#fff"/>
+<text x="46" y="264" fill="#112f43" font-size="18" font-weight="600" text-anchor="start">mRMR6_split</text>
+<text x="282" y="264" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">64.636</text>
+<path d="M800 237L800 280" stroke="#8da3b0" stroke-width="1"/>
+<rect x="475.9411872410132" y="250" width="324.0588127589868" height="16" rx="2" fill="#b14f2e"/>
+<text x="466.9411872410132" y="264" fill="#b14f2e" font-size="17" font-weight="600" text-anchor="end">-1.653</text>
+<text x="1030" y="264" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">12 / 75</text>
+<rect x="32" y="288" width="1136" height="43" rx="4" fill="#fff"/>
+<text x="46" y="315" fill="#112f43" font-size="18" font-weight="600" text-anchor="start">JMI6_split</text>
+<text x="282" y="315" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">65.147</text>
+<path d="M800 288L800 331" stroke="#8da3b0" stroke-width="1"/>
+<rect x="576.2624486368" y="301" width="223.73755136320005" height="16" rx="2" fill="#b14f2e"/>
+<text x="567.2624486368" y="315" fill="#b14f2e" font-size="17" font-weight="600" text-anchor="end">-1.142</text>
+<text x="1030" y="315" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">13 / 75</text>
+<rect x="32" y="339" width="1136" height="43" rx="4" fill="#fff"/>
+<text x="46" y="366" fill="#112f43" font-size="18" font-weight="600" text-anchor="start">CMIM6_split</text>
+<text x="282" y="366" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">65.731</text>
+<path d="M800 339L800 382" stroke="#8da3b0" stroke-width="1"/>
+<rect x="690.5556099303467" y="352" width="109.44439006965331" height="16" rx="2" fill="#b14f2e"/>
+<text x="681.5556099303467" y="366" fill="#b14f2e" font-size="17" font-weight="600" text-anchor="end">-0.558</text>
+<text x="1030" y="366" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">14 / 75</text>
+<rect x="32" y="390" width="1136" height="43" rx="4" fill="#dcefe9"/>
+<text x="46" y="417" fill="#112f43" font-size="18" font-weight="600" text-anchor="start">GB_local</text>
+<text x="282" y="417" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">66.289</text>
+<path d="M800 390L800 433" stroke="#8da3b0" stroke-width="1"/>
+<rect x="800" y="403" width="0" height="16" rx="2" fill="#007568"/>
+<text x="809" y="417" fill="#007568" font-size="17" font-weight="600" text-anchor="start">+0.000</text>
+<text x="1030" y="417" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">75 / 75</text>
+<rect x="32" y="441" width="1136" height="43" rx="4" fill="#fff"/>
+<text x="46" y="468" fill="#112f43" font-size="18" font-weight="600" text-anchor="start">KM_local</text>
+<text x="282" y="468" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">66.377</text>
+<path d="M800 441L800 484" stroke="#8da3b0" stroke-width="1"/>
+<rect x="800" y="454" width="17.25147236213263" height="16" rx="2" fill="#007568"/>
+<text x="826.2514723621326" y="468" fill="#007568" font-size="17" font-weight="600" text-anchor="start">+0.088</text>
+<text x="1030" y="468" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">33 / 75</text>
+<rect x="32" y="492" width="1136" height="43" rx="4" fill="#fff"/>
+<text x="46" y="519" fill="#112f43" font-size="18" font-weight="600" text-anchor="start">Blind_local</text>
+<text x="282" y="519" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">66.395</text>
+<path d="M800 492L800 535" stroke="#8da3b0" stroke-width="1"/>
+<rect x="800" y="505" width="20.691048477866616" height="16" rx="2" fill="#007568"/>
+<text x="829.6910484778666" y="519" fill="#007568" font-size="17" font-weight="600" text-anchor="start">+0.106</text>
+<text x="1030" y="519" fill="#112f43" font-size="18" font-weight="600" text-anchor="middle">52 / 75</text>
+<text x="36" y="596" fill="#476376" font-size="17" font-weight="400" text-anchor="start">最右列统计与 GB_local 最终五字段集合相同的外折数，忽略进入顺序。各方法自第二列开始允许路径分歧。</text>
+</svg>

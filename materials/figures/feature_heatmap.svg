@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="738" viewBox="0 0 1200 738" role="img"><title>哪些字段在不同划分中反复出现？</title>
+<desc>GB_local   /   五列路径中入选次数最多的五项   /   深色表示更频繁   /   同次数按原列号排序</desc>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="738" rx="16" fill="#f6f9fb"/>
+<rect x="36" y="27" width="6" height="19" rx="3" fill="#007568"/>
+<text x="54" y="42" fill="#007568" font-size="16" font-weight="700" text-anchor="start">IFFS     /     GB-FS-CMZ     /     03    SELECTION STABILITY</text>
+<text x="36" y="86" fill="#112f43" font-size="30" font-weight="700" text-anchor="start">哪些字段在不同划分中反复出现？</text>
+<text x="36" y="119" fill="#476376" font-size="18" font-weight="400" text-anchor="start">GB_local   /   五列路径中入选次数最多的五项   /   深色表示更频繁   /   同次数按原列号排序</text>
+<text x="247" y="164" fill="#476376" font-size="15" font-weight="650" text-anchor="middle">TOP 1</text>
+<text x="451" y="164" fill="#476376" font-size="15" font-weight="650" text-anchor="middle">TOP 2</text>
+<text x="655" y="164" fill="#476376" font-size="15" font-weight="650" text-anchor="middle">TOP 3</text>
+<text x="859" y="164" fill="#476376" font-size="15" font-weight="650" text-anchor="middle">TOP 4</text>
+<text x="1063" y="164" fill="#476376" font-size="15" font-weight="650" text-anchor="middle">TOP 5</text>
+<text x="32" y="219" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">X-IIoTID</text>
+<rect x="148" y="180" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="247" y="204" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">Duration</text>
+<text x="247" y="231" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="352" y="180" width="198" height="65" rx="7" fill="#248077"/>
+<text x="451" y="204" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">Scr_bytes</text>
+<text x="451" y="231" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">10 / 15</text>
+<rect x="556" y="180" width="198" height="65" rx="7" fill="#b4e0d6"/>
+<text x="655" y="204" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">Des_bytes_ratio</text>
+<text x="655" y="231" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">8 / 15</text>
+<rect x="760" y="180" width="198" height="65" rx="7" fill="#b4e0d6"/>
+<text x="859" y="204" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">is_syn_only</text>
+<text x="859" y="231" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">7 / 15</text>
+<rect x="964" y="180" width="198" height="65" rx="7" fill="#e0efed"/>
+<text x="1063" y="204" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">FIN or RST</text>
+<text x="1063" y="231" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">6 / 15</text>
+<text x="32" y="291" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">TON_IoT</text>
+<rect x="148" y="252" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="247" y="276" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">src_mean_size</text>
+<text x="247" y="303" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="352" y="252" width="198" height="65" rx="7" fill="#248077"/>
+<text x="451" y="276" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">src_ip_byte_share</text>
+<text x="451" y="303" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">12 / 15</text>
+<rect x="556" y="252" width="198" height="65" rx="7" fill="#248077"/>
+<text x="655" y="276" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">dst_ip_bytes</text>
+<text x="655" y="303" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">10 / 15</text>
+<rect x="760" y="252" width="198" height="65" rx="7" fill="#b4e0d6"/>
+<text x="859" y="276" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">packet_rate</text>
+<text x="859" y="303" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">8 / 15</text>
+<rect x="964" y="252" width="198" height="65" rx="7" fill="#b4e0d6"/>
+<text x="1063" y="276" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">ip_byte_rate</text>
+<text x="1063" y="303" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">7 / 15</text>
+<text x="32" y="363" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">WUSTL</text>
+<rect x="148" y="324" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="247" y="348" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">sTtl</text>
+<text x="247" y="375" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="352" y="324" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="451" y="348" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">dTtl</text>
+<text x="451" y="375" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="556" y="324" width="198" height="65" rx="7" fill="#b4e0d6"/>
+<text x="655" y="348" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">DstBytes</text>
+<text x="655" y="375" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">7 / 15</text>
+<rect x="760" y="324" width="198" height="65" rx="7" fill="#e0efed"/>
+<text x="859" y="348" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">TotBytes</text>
+<text x="859" y="375" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">6 / 15</text>
+<rect x="964" y="324" width="198" height="65" rx="7" fill="#e0efed"/>
+<text x="1063" y="348" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">pLoss</text>
+<text x="1063" y="375" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">6 / 15</text>
+<text x="32" y="435" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">Edge</text>
+<rect x="148" y="396" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="247" y="420" fill="#fff" font-size="14.947368421052632" font-weight="500" text-anchor="middle">http.content_length</text>
+<text x="247" y="447" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="352" y="396" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="451" y="420" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">tcp.len</text>
+<text x="451" y="447" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="556" y="396" width="198" height="65" rx="7" fill="#b4e0d6"/>
+<text x="655" y="420" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">tcp.flags.ack</text>
+<text x="655" y="447" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">9 / 15</text>
+<rect x="760" y="396" width="198" height="65" rx="7" fill="#b4e0d6"/>
+<text x="859" y="420" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">tcp.flags</text>
+<text x="859" y="447" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">7 / 15</text>
+<rect x="964" y="396" width="198" height="65" rx="7" fill="#e0efed"/>
+<text x="1063" y="420" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">mqtt.msgtype</text>
+<text x="1063" y="447" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">6 / 15</text>
+<text x="32" y="507" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">Farm</text>
+<rect x="148" y="468" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="247" y="492" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">orig_ip_bytes</text>
+<text x="247" y="519" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="352" y="468" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="451" y="492" fill="#fff" font-size="14.947368421052632" font-weight="500" text-anchor="middle">flow_SYN_flag_count</text>
+<text x="451" y="519" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">14 / 15</text>
+<rect x="556" y="468" width="198" height="65" rx="7" fill="#b4e0d6"/>
+<text x="655" y="492" fill="#112f43" font-size="14.947368421052632" font-weight="500" text-anchor="middle">fwd_header_size_tot</text>
+<text x="655" y="519" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">9 / 15</text>
+<rect x="760" y="468" width="198" height="65" rx="7" fill="#e0efed"/>
+<text x="859" y="492" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">orig_pkts</text>
+<text x="859" y="519" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">6 / 15</text>
+<rect x="964" y="468" width="198" height="65" rx="7" fill="#e0efed"/>
+<text x="1063" y="492" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">fwd_pkts_tot</text>
+<text x="1063" y="519" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">6 / 15</text>
+<text x="32" y="579" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">CIC</text>
+<rect x="148" y="540" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="247" y="564" fill="#fff" font-size="12.909090909090908" font-weight="500" text-anchor="middle">Init_Win_bytes_forward</text>
+<text x="247" y="591" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="352" y="540" width="198" height="65" rx="7" fill="#248077"/>
+<text x="451" y="564" fill="#fff" font-size="10.518518518518519" font-weight="500" text-anchor="middle">Total Length of Fwd Packets</text>
+<text x="451" y="591" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">12 / 15</text>
+<rect x="556" y="540" width="198" height="65" rx="7" fill="#248077"/>
+<text x="655" y="564" fill="#fff" font-size="12.909090909090908" font-weight="500" text-anchor="middle">Bwd Packet Length Mean</text>
+<text x="655" y="591" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">11 / 15</text>
+<rect x="760" y="540" width="198" height="65" rx="7" fill="#b4e0d6"/>
+<text x="859" y="564" fill="#112f43" font-size="13.523809523809524" font-weight="500" text-anchor="middle">Bwd Packet Length Max</text>
+<text x="859" y="591" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">9 / 15</text>
+<rect x="964" y="540" width="198" height="65" rx="7" fill="#e0efed"/>
+<text x="1063" y="564" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">Bwd Header Length</text>
+<text x="1063" y="591" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">6 / 15</text>
+<text x="32" y="651" fill="#112f43" font-size="17" font-weight="600" text-anchor="start">UNSW</text>
+<rect x="148" y="612" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="247" y="636" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">sbytes</text>
+<text x="247" y="663" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="352" y="612" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="451" y="636" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">ct_state_ttl</text>
+<text x="451" y="663" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="556" y="612" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="655" y="636" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">ct_srv_dst</text>
+<text x="655" y="663" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">15 / 15</text>
+<rect x="760" y="612" width="198" height="65" rx="7" fill="#00685f"/>
+<text x="859" y="636" fill="#fff" font-size="16" font-weight="500" text-anchor="middle">smean</text>
+<text x="859" y="663" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">14 / 15</text>
+<rect x="964" y="612" width="198" height="65" rx="7" fill="#e0efed"/>
+<text x="1063" y="636" fill="#112f43" font-size="16" font-weight="500" text-anchor="middle">dloss</text>
+<text x="1063" y="663" fill="#112f43" font-size="19" font-weight="700" text-anchor="middle">6 / 15</text>
+<text x="36" y="714" fill="#476376" font-size="17" font-weight="400" text-anchor="start">入选频次衡量稳定性。每折使用自己的五列组合，图中每行的五个高频字段未作为固定组合重新评估。</text>
+</svg>

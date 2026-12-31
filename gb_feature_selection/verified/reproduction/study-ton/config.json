@@ -1,0 +1,31 @@
+{
+  "seed": 17101,
+  "offset_seed": true,
+  "test_folds": [
+    0,
+    1,
+    2
+  ],
+  "budgets": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "models": [
+    "RF",
+    "LR",
+    "KNN",
+    "XGB"
+  ],
+  "methods": [
+    "GB_local",
+    "Blind_local",
+    "KM_local",
+    "CMIM6_split",
+    "MI6_split",
+    "mRMR6_split",
+    "JMI6_split"
+  ],
+  "normal_label": 5
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img"><title>从局部互补信息到五字段组合</title>
+<desc>首列和候选提名只访问外层训练数据。两个半组交换拟合和验证角色，每个候选获得四个复核分数。</desc>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="540" rx="16" fill="#f6f9fb"/>
+<rect x="36" y="27" width="6" height="19" rx="3" fill="#007568"/>
+<text x="54" y="42" fill="#007568" font-size="16" font-weight="700" text-anchor="start">IFFS     /     GB-FS-CMZ     /     05    GB-LOCAL</text>
+<text x="36" y="86" fill="#112f43" font-size="30" font-weight="700" text-anchor="start">从局部互补信息到五字段组合</text>
+<text x="36" y="119" fill="#476376" font-size="18" font-weight="400" text-anchor="start">首列和候选提名只访问外层训练数据。两个半组交换拟合和验证角色，每个候选获得四个复核分数。</text>
+<rect x="36" y="165" width="258" height="155" rx="12" fill="#deefed"/>
+<text x="56" y="202" fill="#007568" font-size="21" font-weight="700" text-anchor="start">01   首列</text>
+<text x="56" y="249" fill="#112f43" font-size="17" font-weight="400" text-anchor="start">全训练折 MI 最大</text>
+<text x="56" y="281" fill="#112f43" font-size="17" font-weight="400" text-anchor="start">固定当前已选字段 S</text>
+<text x="309" y="251" fill="#007568" font-size="23" font-weight="700" text-anchor="middle">→</text>
+<rect x="325" y="165" width="258" height="155" rx="12" fill="#deefed"/>
+<text x="345" y="202" fill="#007568" font-size="21" font-weight="700" text-anchor="start">02   两个训练半组</text>
+<text x="345" y="249" fill="#112f43" font-size="17" font-weight="400" text-anchor="start">分别在 S 上建球</text>
+<text x="345" y="281" fill="#112f43" font-size="17" font-weight="400" text-anchor="start">按球容量加权条件信息</text>
+<text x="598" y="251" fill="#007568" font-size="23" font-weight="700" text-anchor="middle">→</text>
+<rect x="614" y="165" width="258" height="155" rx="12" fill="#deefed"/>
+<text x="634" y="202" fill="#007568" font-size="21" font-weight="700" text-anchor="start">03   六个候选</text>
+<text x="634" y="249" fill="#112f43" font-size="17" font-weight="400" text-anchor="start">保留全局 MI 首位</text>
+<text x="634" y="281" fill="#112f43" font-size="17" font-weight="400" text-anchor="start">补入局部排序前五项</text>
+<text x="887" y="251" fill="#007568" font-size="23" font-weight="700" text-anchor="middle">→</text>
+<rect x="903" y="165" width="258" height="155" rx="12" fill="#112f43"/>
+<text x="923" y="202" fill="white" font-size="21" font-weight="700" text-anchor="start">04   训练内复核</text>
+<text x="923" y="249" fill="#ebffff" font-size="17" font-weight="400" text-anchor="start">ExtraTrees 及 LR</text>
+<text x="923" y="281" fill="#ebffff" font-size="17" font-weight="400" text-anchor="start">四次 Macro-F1 取均值</text>
+<path d="M1032 320V369H454V325M445 336L454 325L463 336" fill="none" stroke="#007568" stroke-width="2.5"/>
+<text x="737" y="400" fill="#007568" font-size="18" font-weight="650" text-anchor="middle">加入胜出字段，未达预算时返回第二步</text>
+<rect x="36" y="434" width="1125" height="72" rx="10" fill="#fff"/>
+<text x="61" y="479" fill="#007568" font-size="21" font-weight="700" text-anchor="start">达到预算</text>
+<text x="205" y="478" fill="#112f43" font-size="19" font-weight="550" text-anchor="start">冻结列集     →     重新训练检测器     →     在外折计算 Macro-F1、正常误报和攻击宏召回</text>
+</svg>

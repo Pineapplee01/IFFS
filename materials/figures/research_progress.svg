@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="597" viewBox="0 0 1200 597" role="img"><title>八个阶段，四个逐步收窄的问题</title>
+<desc>由早期单源验证走向七源比较，再追踪同一候选的提名、复核和组合收益。</desc>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="597" rx="16" fill="#f6f9fb"/>
+<rect x="36" y="27" width="6" height="19" rx="3" fill="#007568"/>
+<text x="54" y="42" fill="#007568" font-size="16" font-weight="700" text-anchor="start">IFFS     /     GB-FS-CMZ     /     06    RESEARCH HISTORY</text>
+<text x="36" y="86" fill="#112f43" font-size="30" font-weight="700" text-anchor="start">八个阶段，四个逐步收窄的问题</text>
+<text x="36" y="119" fill="#476376" font-size="18" font-weight="400" text-anchor="start">由早期单源验证走向七源比较，再追踪同一候选的提名、复核和组合收益。</text>
+<path d="M59 185L59 291" stroke="#8bbfb9" stroke-width="3"/>
+<circle cx="59" cy="185" r="9" fill="#007568"/>
+<text x="91" y="193" fill="#112f43" font-size="22" font-weight="700" text-anchor="start">初版与七源基准</text>
+<rect x="337" y="154" width="819" height="87" rx="8" fill="#fff"/>
+<text x="363" y="187" fill="#007568" font-size="19" font-weight="600" text-anchor="start">01   V1 至 V3 检验局部增益和冗余</text>
+<text x="363" y="220" fill="#476376" font-size="18" font-weight="400" text-anchor="start">02   统一来源、检测器和字段预算</text>
+<path d="M59 291L59 397" stroke="#8bbfb9" stroke-width="3"/>
+<circle cx="59" cy="291" r="9" fill="#007568"/>
+<text x="91" y="299" fill="#112f43" font-size="22" font-weight="700" text-anchor="start">候选与分区</text>
+<rect x="337" y="260" width="819" height="87" rx="8" fill="#fff"/>
+<text x="363" y="293" fill="#007568" font-size="19" font-weight="600" text-anchor="start">03   V4 至 GB_local 引入提名与复核</text>
+<text x="363" y="326" fill="#476376" font-size="18" font-weight="400" text-anchor="start">04   匹配分区数，检验纯度停止的贡献</text>
+<path d="M59 397L59 503" stroke="#8bbfb9" stroke-width="3"/>
+<circle cx="59" cy="397" r="9" fill="#007568"/>
+<text x="91" y="405" fill="#112f43" font-size="22" font-weight="700" text-anchor="start">互补与替换</text>
+<rect x="337" y="366" width="819" height="87" rx="8" fill="#fff"/>
+<text x="363" y="399" fill="#007568" font-size="19" font-weight="600" text-anchor="start">05   锁定易混攻击对和局部区域</text>
+<text x="363" y="432" fill="#476376" font-size="18" font-weight="400" text-anchor="start">06   追踪换列后对五列终点的影响</text>
+<circle cx="59" cy="503" r="9" fill="#007568"/>
+<text x="91" y="511" fill="#112f43" font-size="22" font-weight="700" text-anchor="start">复验与交换</text>
+<rect x="337" y="472" width="819" height="87" rx="8" fill="#fff"/>
+<text x="363" y="505" fill="#007568" font-size="19" font-weight="600" text-anchor="start">07   复验 TrustLab 和已知背景互补性</text>
+<text x="363" y="538" fill="#476376" font-size="18" font-weight="400" text-anchor="start">08   比较实际交换与事后最优上限</text>
+</svg>

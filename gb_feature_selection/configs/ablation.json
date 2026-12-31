@@ -1,0 +1,25 @@
+{
+  "seed": 17101,
+  "offset_seed": true,
+  "test_fold": 0,
+  "budgets": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "models": [
+    "RF"
+  ],
+  "methods": [
+    "MI",
+    "V1",
+    "GB_full",
+    "GB_split_greedy",
+    "SplitMean",
+    "GB_local",
+    "Blind_local",
+    "KM_local",
+    "CMIM6_split"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "command": "mechanism",
+  "time_utc": "2026-12-31T05:07:23.684593+00:00",
+  "python": "3.10.22",
+  "numpy": "1.24.4",
+  "scikit-learn": "1.5.2",
+  "scipy": "1.13.1",
+  "pandas": "2.2.3",
+  "threadpoolctl": "3.5.0",
+  "compute_seconds": 118.46,
+  "files": {
+    "comparison.csv": "4e1ed3dcbe4c6d60e83ca932475f806201872689407e3f77b46e049c8a0981af",
+    "config.json": "6511afdc69ec866fb9dca88a12bc31b9c42f8ae276a2362f4c3a92a5952a7141",
+    "data_card.json": "953985dc6b03fac255f089d11a942548f23b125a5f4816ed3e498f30d822e761",
+    "mechanism.csv": "617a2755fcbbeb194529af59ac0df0fd8cfb5ffecfc68df69c474f6c0525b00b"
+  }
+}
