@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 export PATH="$HOME/miniconda3/envs/gb-demo/bin:$PATH"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 protocol=full3
+if [[ "${1:-}" == --boundary ]]; then protocol=boundary; fi
 if [[ "${1:-}" == --hierarchy ]]; then protocol=hierarchy; fi
 if [[ "${1:-}" == --forward ]]; then protocol=forward; fi
 if [[ "${1:-}" == --compare ]]; then protocol=compare; fi
@@ -13,6 +14,15 @@ export IFFS_OUT="runs/${protocol}_$(date +%Y%m%d_%H%M%S)_$$"
 mkdir -p runs
 mkdir "$IFFS_OUT"
 echo "Full cohort results: $IFFS_OUT"
+if [[ "$protocol" == boundary ]]; then
+    export CUDA_VISIBLE_DEVICES="" NUMEXPR_NUM_THREADS=1 IFFS_FIT_THREADS=1
+    export IFFS_REGISTRIES="${IFFS_REGISTRIES:-$HOME/panyunze/projects/IFFS/gb_feature_selection/runs}"
+    shift
+    module=scripts.boundary_run
+    if [[ "${1:-}" == evaluate ]]; then module=scripts.boundary_fit; shift; fi
+    ionice -c 2 -n 7 nice -n 18 python -u -m "$module" "$@" | tee "$IFFS_OUT/study.log"
+    exit 0
+fi
 if [[ "$protocol" == hierarchy ]]; then
     export CUDA_VISIBLE_DEVICES="" NUMEXPR_NUM_THREADS=1 IFFS_FIT_THREADS=1
     export IFFS_REGISTRIES="${IFFS_REGISTRIES:-$HOME/panyunze/projects/IFFS/gb_feature_selection/runs}"
