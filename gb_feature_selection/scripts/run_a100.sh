@@ -20,6 +20,8 @@ if [[ "$protocol" == boundary ]]; then
     shift
     module=scripts.boundary_run
     if [[ "${1:-}" == evaluate ]]; then module=scripts.boundary_fit; shift; fi
+    if [[ "${1:-}" == null ]]; then module=scripts.boundary_null; shift; fi
+    if [[ "${1:-}" == timing ]]; then module=scripts.boundary_bench; shift; fi
     ionice -c 2 -n 7 nice -n 18 python -u -m "$module" "$@" | tee "$IFFS_OUT/study.log"
     exit 0
 fi
