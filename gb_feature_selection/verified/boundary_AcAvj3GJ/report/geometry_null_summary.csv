@@ -1,0 +1,17 @@
+﻿dataset,task,mode,trials,changed,mean_rewired,rewired_runs
+Edge,B,Full,5,0,0,0
+Edge,B,NoRadius,5,0,0.1752380952,5
+Edge,B,RandomTarget,100,53,0.8317142857,100
+Edge,B,Shuffle,100,51,0.69,100
+Edge,M,Full,5,0,0,0
+Edge,M,NoRadius,5,0,0.3296880131,5
+Edge,M,RandomTarget,100,0,0.4996042693,100
+Edge,M,Shuffle,100,0,0.405773399,100
+X,B,Full,5,0,0,0
+X,B,NoRadius,5,0,0.3762995169,5
+X,B,RandomTarget,100,3,0.9572397343,100
+X,B,Shuffle,100,0,0.8414442029,100
+X,M,Full,5,0,0,0
+X,M,NoRadius,5,0,0.1806903817,5
+X,M,RandomTarget,100,9,0.6648590066,100
+X,M,Shuffle,100,2,0.5691033952,100
