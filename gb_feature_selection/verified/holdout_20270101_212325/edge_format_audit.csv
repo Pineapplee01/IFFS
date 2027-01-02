@@ -1,0 +1,8 @@
+field,normal_zero,normal_point_zero,attack_zero,attack_point_zero,shared_before,shared_after,rows_shared_after
+http.request.method,0,24301,54062,72241,1,1,150604
+http.referer,0,24301,30399,102810,1,1,157510
+http.request.version,0,24301,55276,71027,1,1,150604
+dns.qry.name.len,24272,0,0,133272,0,1,157544
+mqtt.conack.flags,23012,0,0,133499,0,1,156511
+mqtt.protoname,23051,0,0,133499,0,1,156550
+mqtt.topic,23055,0,0,133499,0,1,156554

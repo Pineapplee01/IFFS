@@ -1,0 +1,11 @@
+﻿数据集,种子,P1-BIC Macro-F1 (%),CMIM Macro-F1 (%),MI Macro-F1 (%),P1-BIC 减 CMIM (百分点),共同前四字段,P1-BIC 第五字段,CMIM 第五字段,粒球数量
+Edge,42,43.398704416824,43.398704416824,49.32241438262312,0.0,"tcp.flags, tcp.ack, tcp.seq, tcp.ack_raw",udp.stream,udp.stream,101
+Edge,123,50.44496948584243,50.44496948584243,51.76443510871797,0.0,"tcp.flags, tcp.ack, tcp.seq, tcp.ack_raw",udp.stream,udp.stream,119
+Edge,2024,48.59353422504234,48.59353422504234,39.574707385997165,0.0,"tcp.flags, tcp.ack, tcp.seq, tcp.ack_raw",icmp.checksum,icmp.checksum,118
+Edge,3407,39.59987388586949,48.43899448901777,39.59987388586949,-8.839120603148281,"tcp.flags, tcp.ack, tcp.seq, tcp.ack_raw",tcp.checksum,icmp.checksum,110
+Edge,7777,48.46921825507762,47.71328729830614,39.72345763803987,0.7559309567714791,"tcp.flags, tcp.ack, tcp.seq, tcp.ack_raw",udp.stream,icmp.checksum,97
+X,42,85.44543271558773,86.08140727896595,83.8911426339238,-0.6359745633782268,"Service, Duration, Scr_bytes_ratio, Avg_num_cswch/s",Std_num_proc/s,Scr_bytes,331
+X,123,85.07949555804805,84.5289650708723,84.28328586297026,0.5505304871757488,"Service, Duration, Scr_bytes_ratio, Avg_num_cswch/s",Std_num_proc/s,Scr_bytes,301
+X,2024,85.56309450900201,84.5014001954872,82.78506137239624,1.0616943135148205,"Service, Duration, Scr_bytes_ratio, Avg_num_cswch/s",Std_num_proc/s,Scr_bytes,317
+X,3407,85.10021904269323,83.67414769213197,83.61639198755203,1.4260713505612586,"Service, Duration, Scr_bytes_ratio, Avg_num_cswch/s",Std_num_proc/s,Scr_bytes,292
+X,7777,86.29248368332561,84.7497828685158,82.8204155572268,1.5427008148098196,"Service, Duration, Scr_bytes_ratio, Avg_num_cswch/s",Std_num_proc/s,Scr_bytes,299

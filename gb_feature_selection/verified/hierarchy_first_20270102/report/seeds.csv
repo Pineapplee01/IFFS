@@ -1,0 +1,151 @@
+﻿dataset,seed,method,k,fields,B,B_source,M,M_source,T,T_source,T_rare,J_vs_H
+Edge,42,Fisher,5,icmp.checksum | icmp.seq_le | tcp.flags | udp.stream | dns.qry.qu,47.578977175790264,fit,33.002033801224755,forward_Z8MWiwBX/seeds,34.600087018660425,fit,33.333333333333336,0.25
+Edge,42,MI,5,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq,77.265737533772,fit,49.32241438262312,forward_Z8MWiwBX/seeds,49.754080055924355,fit,21.06706185540065,0.42857142857142855
+Edge,42,mRMR,5,icmp.checksum | tcp.ack | tcp.flags | tcp.seq | udp.stream,74.80194518397876,fit,55.76048340339173,forward_Z8MWiwBX/seeds,56.97750129179567,fit,53.24759603371285,0.6666666666666666
+Edge,42,RF,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.len | tcp.seq,70.0499294658561,fit,52.940864225898544,forward_Z8MWiwBX/seeds,54.04818882049336,fit,55.76555541739774,0.42857142857142855
+Edge,42,CMIM,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | udp.stream,77.33541194175497,fit,43.398704416824,paired_tasks_20270102,43.79421961612338,fit,23.372072635955803,0.6666666666666666
+Edge,42,JMI,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | udp.stream,77.33541194175497,fit,43.398704416824,paired_tasks_20270102,43.79421961612338,fit,23.372072635955803,0.6666666666666666
+Edge,42,Stop,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | udp.stream,77.33541194175497,fit,43.398704416824,paired_tasks_20270102,43.79421961612338,fit,23.372072635955803,0.6666666666666666
+Edge,42,Full,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | udp.stream,77.33541194175497,fit,43.398704416824,paired_tasks_20270102,43.79421961612338,fit,23.372072635955803,0.6666666666666666
+Edge,42,CMIM-B,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | mqtt.hdrflags,83.13552206412814,forward_Z8MWiwBX/seeds,42.060721181032605,fit,36.415443776462496,fit,22.535058803379524,0.42857142857142855
+Edge,42,B,5,tcp.ack | tcp.checksum | tcp.flags | tcp.seq | mqtt.hdrflags,81.63425616064552,paired_tasks_20270102,41.90836359063327,paired_tasks_20270102,36.06233954930398,fit,22.58850105374861,0.42857142857142855
+Edge,42,Rebuild,5,tcp.ack | tcp.flags | tcp.len | tcp.seq | udp.stream,82.73218518237456,paired_tasks_20270102,65.73502181421159,paired_tasks_20270102,66.56688318974845,fit,61.33933851963059,1.0
+Edge,42,H,5,tcp.ack | tcp.flags | tcp.len | tcp.seq | udp.stream,82.73218518237456,paired_tasks_20270102,65.73502181421159,paired_tasks_20270102,66.56688318974845,fit,61.33933851963059,1.0
+Edge,42,M,5,tcp.ack | tcp.flags | tcp.len | tcp.seq | udp.stream,82.73218518237456,paired_tasks_20270102,65.73502181421159,paired_tasks_20270102,66.56688318974845,fit,61.33933851963059,1.0
+Edge,42,ReliefF,5,tcp.ack_raw | tcp.checksum | tcp.connection.rst | tcp.flags | tcp.flags.ack,59.835976895022625,fit,21.866506924243648,forward_Z8MWiwBX/seeds,18.017186625696375,fit,1.678010110630605,0.1111111111111111
+Edge,42,mRMR,8,icmp.checksum | icmp.seq_le | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq | udp.stream,76.50668888382194,fit,56.56688860690745,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,42,CMIM,8,icmp.checksum | http.content_length | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream,83.15532473937319,fit,64.47150022081117,forward_Z8MWiwBX/seeds,,,,0.7777777777777778
+Edge,42,H,8,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.flags | tcp.len | tcp.seq | udp.stream,83.26120842448373,fit,64.29292511952927,fit,,,,1.0
+Edge,42,M,8,icmp.seq_le | tcp.ack | tcp.ack_raw | tcp.connection.syn | tcp.flags | tcp.len | tcp.seq | udp.stream,83.34152034935653,fit,64.78304680639059,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,42,CMIM,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | http.response | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream | mqtt.hdrflags,83.46395333904483,fit,64.96498320000475,forward_Z8MWiwBX/seeds,,,,0.7142857142857143
+Edge,42,mRMR,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq | udp.stream,82.34317170542795,fit,64.95520550961444,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,42,H,12,icmp.checksum | icmp.seq_le | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.len | tcp.seq | udp.stream | mqtt.hdrflags,83.34280921260643,fit,64.89583475093299,fit,,,,1.0
+Edge,42,M,12,icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.len | tcp.seq | udp.stream | mqtt.hdrflags,83.20269081880804,fit,65.05546531039414,forward_Z8MWiwBX/seeds,,,,0.8461538461538461
+Edge,42,CMIM,2,tcp.ack | tcp.flags,62.44003870652517,fit,23.635125420003686,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,42,mRMR,2,tcp.ack | tcp.flags,62.44003870652517,fit,23.635125420003686,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,42,H,2,tcp.ack | tcp.flags,62.44003870652517,fit,23.635125420003686,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,42,M,2,tcp.ack | tcp.flags,62.44003870652517,fit,23.635125420003686,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,42,CMIM,3,tcp.ack | tcp.flags | tcp.seq,74.83751747769476,comparison_q3tI8D3T/runs,40.38674384087617,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,42,H,3,tcp.ack | tcp.flags | tcp.seq,74.83751747769476,comparison_q3tI8D3T/runs,40.38674384087617,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,42,M,3,tcp.ack | tcp.flags | tcp.seq,74.83751747769476,comparison_q3tI8D3T/runs,40.38674384087617,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,42,mRMR,3,tcp.ack | tcp.flags | udp.stream,62.42345352391514,fit,26.187270492900687,forward_Z8MWiwBX/seeds,,,,0.5
+Edge,123,Fisher,5,icmp.checksum | icmp.seq_le | tcp.flags | udp.stream | dns.qry.qu,64.20474026144659,fit,31.70784658254769,forward_Z8MWiwBX/seeds,35.158147072362055,fit,42.85375962107756,0.25
+Edge,123,MI,5,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq,83.01351712366505,fit,51.76443510871797,forward_Z8MWiwBX/seeds,53.276818192917005,fit,42.5143388191887,0.42857142857142855
+Edge,123,mRMR,5,icmp.checksum | tcp.ack | tcp.flags | tcp.seq | udp.stream,84.78179589137106,fit,64.04273131115609,forward_Z8MWiwBX/seeds,63.41979533215508,fit,55.23935002195872,0.6666666666666666
+Edge,123,RF,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.len | tcp.seq,90.68453290631648,fit,49.987629854499815,forward_Z8MWiwBX/seeds,52.48110786411073,fit,58.34963621755281,0.42857142857142855
+Edge,123,CMIM,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | udp.stream,81.29675070830027,fit,50.44496948584242,forward_Z8MWiwBX/seeds,53.42165760146366,fit,42.62986757956577,0.6666666666666666
+Edge,123,JMI,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | udp.stream,81.29675070830027,fit,50.44496948584242,forward_Z8MWiwBX/seeds,53.42165760146366,fit,42.62986757956577,0.6666666666666666
+Edge,123,Stop,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | udp.stream,81.29675070830027,fit,50.44496948584242,forward_Z8MWiwBX/seeds,53.42165760146366,fit,42.62986757956577,0.6666666666666666
+Edge,123,B,5,tcp.ack | tcp.connection.syn | tcp.flags | tcp.seq | mqtt.hdrflags,88.97662036543232,paired_tasks_20270102,53.430671383106656,paired_tasks_20270102,51.26187734339538,fit,42.320666293269035,0.42857142857142855
+Edge,123,Full,5,tcp.ack | tcp.flags | tcp.len | tcp.seq | udp.stream,89.25750372653093,paired_tasks_20270102,70.90624531695795,paired_tasks_20270102,69.97403230508745,fit,58.0989968755139,1.0
+Edge,123,Rebuild,5,tcp.ack | tcp.flags | tcp.len | tcp.seq | udp.stream,89.25750372653093,paired_tasks_20270102,70.90624531695795,paired_tasks_20270102,69.97403230508745,fit,58.0989968755139,1.0
+Edge,123,H,5,tcp.ack | tcp.flags | tcp.len | tcp.seq | udp.stream,89.25750372653093,paired_tasks_20270102,70.90624531695795,paired_tasks_20270102,69.97403230508745,fit,58.0989968755139,1.0
+Edge,123,M,5,tcp.ack | tcp.flags | tcp.len | tcp.seq | udp.stream,89.25750372653093,paired_tasks_20270102,70.90624531695795,paired_tasks_20270102,69.97403230508745,fit,58.0989968755139,1.0
+Edge,123,CMIM-B,5,tcp.ack | tcp.flags | tcp.len | tcp.seq | mqtt.hdrflags,89.28161024732557,forward_Z8MWiwBX/seeds,62.06154558159581,fit,60.50405815961297,fit,58.10510732790525,0.6666666666666666
+Edge,123,ReliefF,5,tcp.ack_raw | tcp.checksum | tcp.connection.rst | tcp.flags | tcp.flags.ack,61.32281203685113,fit,21.751920381565455,forward_Z8MWiwBX/seeds,23.17334695089445,fit,9.986821067560426,0.1111111111111111
+Edge,123,mRMR,8,icmp.checksum | icmp.seq_le | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq | udp.stream,65.83032854118518,fit,52.582575263724266,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,123,CMIM,8,icmp.checksum | http.content_length | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream,79.71204045164349,fit,59.79045241614849,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,123,M,8,icmp.seq_le | tcp.ack | tcp.ack_raw | tcp.connection.syn | tcp.flags | tcp.len | tcp.seq | udp.stream,86.37028483686463,fit,64.10772525647415,forward_Z8MWiwBX/seeds,,,,0.7777777777777778
+Edge,123,H,8,icmp.seq_le | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream | mqtt.hdrflags,77.23055761025307,fit,60.108871124960764,fit,,,,1.0
+Edge,123,CMIM,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | http.response | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream | mqtt.hdrflags,77.44935601877191,fit,64.55085237196651,forward_Z8MWiwBX/seeds,,,,0.7142857142857143
+Edge,123,mRMR,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq | udp.stream,87.16819060191526,fit,61.08642461733386,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,123,M,12,icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.fin | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.len | tcp.seq | udp.stream,84.85113989583866,fit,63.78854829636521,forward_Z8MWiwBX/seeds,,,,0.8461538461538461
+Edge,123,H,12,icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.len | tcp.seq | udp.stream | mqtt.hdrflags,82.12969518327706,fit,64.6926768914634,fit,,,,1.0
+Edge,123,CMIM,2,tcp.ack | tcp.flags,52.544297102116865,comparison_q3tI8D3T/runs,25.1866220245417,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,123,mRMR,2,tcp.ack | tcp.flags,52.544297102116865,comparison_q3tI8D3T/runs,25.1866220245417,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,123,H,2,tcp.ack | tcp.flags,52.544297102116865,comparison_q3tI8D3T/runs,25.1866220245417,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,123,M,2,tcp.ack | tcp.flags,52.544297102116865,comparison_q3tI8D3T/runs,25.1866220245417,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,123,CMIM,3,tcp.ack | tcp.flags | tcp.seq,80.97624105243891,comparison_q3tI8D3T/runs,51.101154223803114,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,123,H,3,tcp.ack | tcp.flags | tcp.seq,80.97624105243891,comparison_q3tI8D3T/runs,51.101154223803114,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,123,M,3,tcp.ack | tcp.flags | tcp.seq,80.97624105243891,comparison_q3tI8D3T/runs,51.101154223803114,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,123,mRMR,3,tcp.ack | tcp.flags | udp.stream,52.50195966482107,fit,34.053872659541135,forward_Z8MWiwBX/seeds,,,,0.5
+Edge,2024,Fisher,5,icmp.checksum | icmp.seq_le | tcp.len | udp.stream | dns.qry.qu,50.46589967628164,fit,51.67222489078178,forward_Z8MWiwBX/seeds,52.880404218054124,fit,52.90715779171671,0.25
+Edge,2024,CMIM,5,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq,77.75202059953199,fit,48.593534225042355,paired_tasks_20270102,49.31527867190011,fit,18.57368788848431,0.6666666666666666
+Edge,2024,Stop,5,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq,77.75202059953199,fit,48.593534225042355,paired_tasks_20270102,49.31527867190011,fit,18.57368788848431,0.6666666666666666
+Edge,2024,mRMR,5,icmp.checksum | tcp.ack | tcp.checksum | tcp.flags | tcp.seq,75.44037134199327,fit,47.35690688942325,forward_Z8MWiwBX/seeds,54.57054793905024,fit,21.319488202758524,0.6666666666666666
+Edge,2024,Rebuild,5,icmp.checksum | tcp.ack | tcp.flags | tcp.len | tcp.seq,82.1237024686074,paired_tasks_20270102,70.59546176308395,paired_tasks_20270102,71.31307593073767,fit,60.19024263367146,1.0
+Edge,2024,H,5,icmp.checksum | tcp.ack | tcp.flags | tcp.len | tcp.seq,82.1237024686074,paired_tasks_20270102,70.59546176308395,paired_tasks_20270102,71.31307593073767,fit,60.19024263367146,1.0
+Edge,2024,M,5,icmp.checksum | tcp.ack | tcp.flags | tcp.len | tcp.seq,82.1237024686074,paired_tasks_20270102,70.59546176308395,paired_tasks_20270102,71.31307593073767,fit,60.19024263367146,1.0
+Edge,2024,B,5,http.content_length | tcp.ack | tcp.flags | tcp.seq | mqtt.hdrflags,81.76097335641727,paired_tasks_20270102,47.19335312604497,paired_tasks_20270102,46.46215309749035,fit,20.985284708893154,0.42857142857142855
+Edge,2024,JMI,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq,76.99949123335828,fit,39.574707385997165,forward_Z8MWiwBX/seeds,39.9656299210148,fit,19.458735447776544,0.42857142857142855
+Edge,2024,MI,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq,76.99949123335828,fit,39.574707385997165,forward_Z8MWiwBX/seeds,39.9656299210148,fit,19.458735447776544,0.42857142857142855
+Edge,2024,RF,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.len | tcp.seq,71.073677504372,fit,52.26246073221567,forward_Z8MWiwBX/seeds,53.25339188547766,fit,53.017040017053624,0.42857142857142855
+Edge,2024,Full,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq,83.27070035048999,fit,54.5859205867208,paired_tasks_20270102,54.463977235239845,fit,51.750599520383695,0.6666666666666666
+Edge,2024,CMIM-B,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | mqtt.hdrflags,82.9012440390892,forward_Z8MWiwBX/seeds,43.731150607619035,fit,39.21927343833128,fit,18.409887474635678,0.42857142857142855
+Edge,2024,ReliefF,5,tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.flags.ack,55.796063656757745,fit,20.582705170128484,forward_Z8MWiwBX/seeds,21.031339545312512,fit,0.02535818435400025,0.1111111111111111
+Edge,2024,M,8,icmp.checksum | icmp.seq_le | http.request.version | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq,83.19384260684382,fit,63.63650136851679,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,2024,mRMR,8,icmp.checksum | icmp.seq_le | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq | udp.stream,77.28291854981353,fit,54.75832835950502,forward_Z8MWiwBX/seeds,,,,0.45454545454545453
+Edge,2024,CMIM,8,icmp.checksum | http.content_length | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream,83.22049652053255,fit,63.42922915404332,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,2024,H,8,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.len | tcp.seq,83.27412989358382,fit,63.1301802783474,fit,,,,1.0
+Edge,2024,CMIM,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | http.response | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream | mqtt.hdrflags,83.22834822473475,fit,63.66280038196827,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,2024,mRMR,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq | udp.stream,82.53588173525507,fit,63.76651434903461,forward_Z8MWiwBX/seeds,,,,0.7142857142857143
+Edge,2024,H,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq,83.28634221405338,fit,63.63618296183203,fit,,,,1.0
+Edge,2024,M,12,icmp.checksum | icmp.seq_le | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq | mqtt.hdrflags,83.32720213687013,fit,63.64253105619642,forward_Z8MWiwBX/seeds,,,,0.8461538461538461
+Edge,2024,CMIM,2,tcp.ack | tcp.flags,60.20235343906707,fit,25.82561763270916,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,2024,mRMR,2,tcp.ack | tcp.flags,60.20235343906707,fit,25.82561763270916,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,2024,H,2,tcp.ack | tcp.flags,60.20235343906707,fit,25.82561763270916,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,2024,M,2,tcp.ack | tcp.flags,60.20235343906707,fit,25.82561763270916,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,2024,mRMR,3,icmp.checksum | tcp.ack | tcp.flags,61.274850567553955,fit,34.572694223569094,forward_Z8MWiwBX/seeds,,,,0.5
+Edge,2024,CMIM,3,tcp.ack | tcp.flags | tcp.seq,75.67757735085141,comparison_q3tI8D3T/runs,44.86466285526508,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,2024,H,3,tcp.ack | tcp.flags | tcp.seq,75.67757735085141,comparison_q3tI8D3T/runs,44.86466285526508,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,2024,M,3,tcp.ack | tcp.flags | tcp.seq,75.67757735085141,comparison_q3tI8D3T/runs,44.86466285526508,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,3407,Fisher,5,icmp.checksum | icmp.seq_le | tcp.flags | tcp.flags.ack | udp.stream,42.54151548021325,fit,32.28286016115989,forward_Z8MWiwBX/seeds,33.83288781521956,fit,33.333333333333336,0.25
+Edge,3407,CMIM,5,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq,76.98945007550219,fit,48.43899448901777,paired_tasks_20270102,42.22016254534075,fit,20.114098284279844,0.6666666666666666
+Edge,3407,Stop,5,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq,76.98945007550219,fit,48.43899448901777,paired_tasks_20270102,42.22016254534075,fit,20.114098284279844,0.6666666666666666
+Edge,3407,mRMR,5,icmp.checksum | tcp.ack | tcp.checksum | tcp.flags | tcp.seq,74.85137405715022,fit,53.28658254040606,forward_Z8MWiwBX/seeds,47.96438979804943,fit,22.805003177396287,0.6666666666666666
+Edge,3407,Rebuild,5,icmp.checksum | tcp.ack | tcp.flags | tcp.len | tcp.seq,82.05344639920597,paired_tasks_20270102,70.8779492029284,paired_tasks_20270102,71.61352534362106,fit,60.33113323637991,1.0
+Edge,3407,H,5,icmp.checksum | tcp.ack | tcp.flags | tcp.len | tcp.seq,82.05344639920597,paired_tasks_20270102,70.8779492029284,paired_tasks_20270102,71.61352534362106,fit,60.33113323637991,1.0
+Edge,3407,M,5,icmp.checksum | tcp.ack | tcp.flags | tcp.len | tcp.seq,82.05344639920597,paired_tasks_20270102,70.8779492029284,paired_tasks_20270102,71.61352534362106,fit,60.33113323637991,1.0
+Edge,3407,B,5,http.content_length | tcp.ack | tcp.flags | tcp.seq | mqtt.hdrflags,81.7060850833039,paired_tasks_20270102,47.36131187504029,paired_tasks_20270102,41.9863392936237,fit,21.948628135776733,0.42857142857142855
+Edge,3407,JMI,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq,76.47024316476637,fit,39.599873885869485,forward_Z8MWiwBX/seeds,35.32267810735882,fit,19.32350264263751,0.42857142857142855
+Edge,3407,MI,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq,76.47024316476637,fit,39.599873885869485,forward_Z8MWiwBX/seeds,35.32267810735882,fit,19.32350264263751,0.42857142857142855
+Edge,3407,RF,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.len | tcp.seq,70.6674345928186,fit,51.951684144074754,forward_Z8MWiwBX/seeds,52.676367526866734,fit,51.79635179635179,0.42857142857142855
+Edge,3407,CMIM-B,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | mqtt.hdrflags,82.13097638685846,forward_Z8MWiwBX/seeds,41.31506012569468,fit,35.438589379590915,fit,19.316114117017797,0.42857142857142855
+Edge,3407,Full,5,tcp.ack | tcp.connection.rst | tcp.flags | tcp.len | tcp.seq,82.05344639920597,fit,62.25675497178221,forward_Z8MWiwBX/seeds,62.42115757983437,fit,61.08214930662033,0.6666666666666666
+Edge,3407,ReliefF,5,tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.flags.ack,54.34225290565149,fit,20.587730886898402,forward_Z8MWiwBX/seeds,16.388173844801557,fit,1.756367580616086,0.1111111111111111
+Edge,3407,M,8,icmp.checksum | icmp.seq_le | http.request.version | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq,82.39687959100355,fit,63.60139157373822,forward_Z8MWiwBX/seeds,,,,0.7777777777777778
+Edge,3407,mRMR,8,icmp.checksum | icmp.seq_le | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq | udp.stream,76.4301413872256,fit,55.30113769497662,forward_Z8MWiwBX/seeds,,,,0.45454545454545453
+Edge,3407,CMIM,8,icmp.checksum | http.content_length | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream,82.49928947056462,fit,63.101237586776534,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,3407,H,8,icmp.checksum | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.flags | tcp.len | tcp.seq,82.48629357423744,fit,63.44974715440789,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,3407,CMIM,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | http.response | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream | mqtt.hdrflags,82.0299648178484,fit,63.374144741673156,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,3407,mRMR,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq | udp.stream,81.64156059332647,fit,63.65943348529782,forward_Z8MWiwBX/seeds,,,,0.7142857142857143
+Edge,3407,H,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq,82.48657535812767,fit,63.855865568211115,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,3407,M,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq,82.48657535812767,fit,63.855865568211115,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,3407,CMIM,2,tcp.ack | tcp.flags,60.693699508180146,fit,21.37963775743599,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,3407,mRMR,2,tcp.ack | tcp.flags,60.693699508180146,fit,21.37963775743599,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,3407,H,2,tcp.ack | tcp.flags,60.693699508180146,fit,21.37963775743599,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,3407,M,2,tcp.ack | tcp.flags,60.693699508180146,fit,21.37963775743599,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,3407,mRMR,3,icmp.checksum | tcp.ack | tcp.flags,60.68889983898207,fit,27.95524905008517,forward_Z8MWiwBX/seeds,,,,0.5
+Edge,3407,M,3,tcp.ack | tcp.flags | tcp.len,68.94491340669815,fit,51.04110609105455,forward_Z8MWiwBX/seeds,,,,0.5
+Edge,3407,CMIM,3,tcp.ack | tcp.flags | tcp.seq,72.207475601287,comparison_q3tI8D3T/runs,45.43783003795963,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,3407,H,3,tcp.ack | tcp.flags | tcp.seq,72.207475601287,comparison_q3tI8D3T/runs,45.43783003795963,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,Fisher,5,icmp.checksum | icmp.seq_le | tcp.len | udp.stream | dns.qry.qu,50.5700975367474,fit,51.68500780962911,forward_Z8MWiwBX/seeds,52.92413024845469,fit,52.98113882184679,0.25
+Edge,7777,CMIM,5,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq,77.58490747785805,fit,47.713287298306135,forward_Z8MWiwBX/seeds,49.06452091110183,fit,18.488079372130905,0.6666666666666666
+Edge,7777,Stop,5,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq,77.58490747785805,fit,47.713287298306135,forward_Z8MWiwBX/seeds,49.06452091110183,fit,18.488079372130905,0.6666666666666666
+Edge,7777,Rebuild,5,icmp.checksum | tcp.ack | tcp.flags | tcp.len | tcp.seq,81.56739890397404,paired_tasks_20270102,70.56995295254075,paired_tasks_20270102,71.47110219921998,fit,60.276997941231514,1.0
+Edge,7777,H,5,icmp.checksum | tcp.ack | tcp.flags | tcp.len | tcp.seq,81.56739890397404,paired_tasks_20270102,70.56995295254075,paired_tasks_20270102,71.47110219921998,fit,60.276997941231514,1.0
+Edge,7777,M,5,icmp.checksum | tcp.ack | tcp.flags | tcp.len | tcp.seq,81.56739890397404,paired_tasks_20270102,70.56995295254075,paired_tasks_20270102,71.47110219921998,fit,60.276997941231514,1.0
+Edge,7777,B,5,http.content_length | tcp.ack | tcp.flags | tcp.seq | mqtt.hdrflags,81.2447685798138,paired_tasks_20270102,46.96419357237002,paired_tasks_20270102,45.77615175601595,fit,21.055783709787814,0.42857142857142855
+Edge,7777,JMI,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq,76.93926644865219,fit,39.72345763803987,forward_Z8MWiwBX/seeds,40.50583998415417,fit,19.093243166023317,0.42857142857142855
+Edge,7777,MI,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq,76.93926644865219,fit,39.72345763803987,forward_Z8MWiwBX/seeds,40.50583998415417,fit,19.093243166023317,0.42857142857142855
+Edge,7777,RF,5,tcp.ack | tcp.ack_raw | tcp.checksum | tcp.len | tcp.seq,71.09975127138509,fit,52.10757324527478,forward_Z8MWiwBX/seeds,52.93380511543932,fit,52.610347293667736,0.42857142857142855
+Edge,7777,Full,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq,83.14280165030968,fit,54.713146487534715,paired_tasks_20270102,54.582155753080606,fit,51.83087119108445,0.6666666666666666
+Edge,7777,CMIM-B,5,tcp.ack | tcp.ack_raw | tcp.flags | tcp.seq | mqtt.hdrflags,82.67957073609479,forward_Z8MWiwBX/seeds,40.772088625686365,fit,39.825456356787335,fit,18.48932311905555,0.42857142857142855
+Edge,7777,mRMR,5,tcp.ack | tcp.checksum | tcp.flags | tcp.seq | udp.stream,75.4313748441734,fit,53.20351459440061,forward_Z8MWiwBX/seeds,54.49445425115097,fit,21.17667005764666,0.42857142857142855
+Edge,7777,ReliefF,5,tcp.ack_raw | tcp.connection.rst | tcp.connection.syn | tcp.flags | tcp.flags.ack,52.06038913299483,fit,20.45086706050432,forward_Z8MWiwBX/seeds,20.353277536887312,fit,0.07624857033930614,0.1111111111111111
+Edge,7777,mRMR,8,icmp.checksum | icmp.seq_le | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.seq | udp.stream,77.0828049278975,fit,54.51616551888221,forward_Z8MWiwBX/seeds,,,,0.45454545454545453
+Edge,7777,CMIM,8,icmp.checksum | http.content_length | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream,82.85938192093585,fit,62.42212162502539,forward_Z8MWiwBX/seeds,,,,0.6
+Edge,7777,H,8,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq,82.94122249859092,fit,62.91939972026137,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,M,8,icmp.checksum | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq,82.94122249859092,fit,62.91939972026137,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,CMIM,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | http.response | tcp.ack | tcp.ack_raw | tcp.flags | tcp.len | tcp.seq | udp.stream | mqtt.hdrflags,83.0014943330463,fit,63.33302596325687,forward_Z8MWiwBX/seeds,,,,0.7142857142857143
+Edge,7777,mRMR,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.checksum | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq | udp.stream,82.23405370870026,fit,63.71371206850002,forward_Z8MWiwBX/seeds,,,,0.7142857142857143
+Edge,7777,H,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq | mqtt.hdrflags,83.0304696362187,fit,62.91649143515765,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,M,12,icmp.checksum | icmp.seq_le | http.content_length | http.request.version | tcp.ack | tcp.ack_raw | tcp.connection.rst | tcp.flags | tcp.flags.ack | tcp.len | tcp.seq | mqtt.hdrflags,83.0304696362187,fit,62.91649143515765,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,CMIM,2,tcp.ack | tcp.flags,61.672593343912446,fit,25.688677952212167,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,mRMR,2,tcp.ack | tcp.flags,61.672593343912446,fit,25.688677952212167,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,H,2,tcp.ack | tcp.flags,61.672593343912446,fit,25.688677952212167,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,M,2,tcp.ack | tcp.flags,61.672593343912446,fit,25.688677952212167,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,CMIM,3,tcp.ack | tcp.flags | tcp.seq,74.65955085555595,comparison_q3tI8D3T/runs,44.63687914151099,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,H,3,tcp.ack | tcp.flags | tcp.seq,74.65955085555595,comparison_q3tI8D3T/runs,44.63687914151099,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,M,3,tcp.ack | tcp.flags | tcp.seq,74.65955085555595,comparison_q3tI8D3T/runs,44.63687914151099,forward_Z8MWiwBX/seeds,,,,1.0
+Edge,7777,mRMR,3,tcp.ack | tcp.flags | udp.stream,61.69751287761589,fit,34.43739208966262,forward_Z8MWiwBX/seeds,,,,0.5
