@@ -1,0 +1,19 @@
+{
+  "sha256": "39c9d51fc78409c283297f9b3aea1140ca82b63c6e6d72f1a84099f792acee81",
+  "audit_sha256": "37f13b33058838ebc84f78f4103f27e59be413479261d0f20ec32fd234f27a1e",
+  "audit_code": "6061d55783978a8640861beed9d2cf5c3f681105b77407c31593ee59d125e7db",
+  "counts": {
+    "fits": 150,
+    "inner_splits": 600,
+    "winner_checks": 1212,
+    "leaves": 17521
+  },
+  "rows": {
+    "ranking": 300,
+    "rank_summary": 20,
+    "guard_fields": 67,
+    "agreement": 260,
+    "leaf_groups": 1070,
+    "leaf_summary": 124
+  }
+}

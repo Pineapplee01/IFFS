@@ -1,0 +1,13 @@
+dataset,fold,geometry,macro_f1,fields,groups
+Edge,1,dual,0.44673123581422136,tcp.flags|tcp.len|icmp.seq_le|http.content_length|http.request.version,1|4|28|33|18
+Edge,1,ordinal,0.44673123581422136,tcp.flags|tcp.len|icmp.seq_le|http.content_length|http.request.version,1|1|12|1|19
+Edge,2,dual,0.5437225875053665,tcp.flags|tcp.len|icmp.seq_le|http.content_length|http.request.version,1|4|22|28|19
+Edge,2,ordinal,0.5437225875053665,tcp.flags|tcp.len|icmp.seq_le|http.content_length|http.request.version,1|1|15|1|24
+Edge,3,dual,0.44370363871164137,tcp.flags|tcp.len|icmp.seq_le|http.content_length|http.request.version,1|4|2|3|4
+Edge,3,ordinal,0.44370363871164137,tcp.flags|tcp.len|icmp.seq_le|http.content_length|http.request.version,1|1|1|1|1
+X,1,dual,0.6684975422639443,Service|Duration|Scr_bytes|Scr_bytes_ratio|total_bytes,1|11|8|1|1
+X,1,ordinal,0.6684975422639443,Service|Duration|Scr_bytes|Scr_bytes_ratio|total_bytes,1|1|1|1|1
+X,2,dual,0.7679889338489446,Service|Duration|Des_bytes_ratio|Scr_bytes|total_bytes,1|1|4|28|5
+X,2,ordinal,0.7651246420742431,Service|Duration|Des_bytes_ratio|Scr_ip_bytes|Scr_bytes,1|1|21|1|1
+X,3,dual,0.7322885310364327,Service|Duration|Des_bytes_ratio|Scr_bytes|Des_ip_bytes,1|1|6|19|12
+X,3,ordinal,0.7375175501845145,Service|Duration|Des_bytes_ratio|Scr_ip_bytes|Scr_bytes,1|1|21|1|1

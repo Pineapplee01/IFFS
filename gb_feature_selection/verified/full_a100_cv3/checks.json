@@ -1,0 +1,25 @@
+{
+  "datasets": [
+    {
+      "dataset": "Edge",
+      "rows": 157800,
+      "classes": 15,
+      "fold_sha256": "bf874e62f83a904c5636fd0beb46f99f6586de197e54fe396bb03d9c0ff1714f"
+    },
+    {
+      "dataset": "X",
+      "rows": 820834,
+      "classes": 19,
+      "fold_sha256": "c201420587fa2d55cbcba295e304841a990b4c0608c4cfa0bac3dd5e7f47ca9d"
+    }
+  ],
+  "scores": 954,
+  "trace": 1500,
+  "hashes": {
+    "trace.csv": "d7001a965961f20aad51f86f2a3e6e16469641758cec4ae526a9a3fa121b55a1",
+    "scores.csv": "9504d4c1258ee7f447451f80b93a86d55945d85557750f9380e253a6ee8d31a6",
+    "audit.csv": "a63007df0d4321d1570293b553a35cd88c3ac0b7d440822317cc0d08bb742dad",
+    "summary.csv": "f01e290d72df349db930001624c7796310880fe24f5719ecfa4f142504e5a7a5",
+    "classes.csv": "39bcfaadf76c1378841dedc94cbcb6e92f944bebbebee373de64d4e726b0428a"
+  }
+}

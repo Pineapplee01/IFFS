@@ -1,0 +1,191 @@
+{
+  "run": "full3_20270101_165113_1990691",
+  "source_sha256": "7738d0044ee9d263aa7dc8271c4ae6d9f10a2a0ea9aac1a3b19ed5b9f0d7ac3d",
+  "analysis_sha256": "fbef852aa325cee9dee5fc4a85791b901988d2773ef7bc77ae2044d1cca748c6",
+  "config": {
+    "source": "runs/full3_20261231_001413_1277185",
+    "p1": "runs/full3_20270101_002949_1523601",
+    "p2": "runs/full3_20270101_015029_1580841",
+    "sha256": {
+      "scripts/p1_curve.py": "eaeeb8bc6af237ae50f6a2560914fee8d5ded6caa571c5d69fe73b890fa47361",
+      "scripts/safe_rank.py": "2900fe2a2e8b8622d722bb18213cd685e0e9f3aefab6db951505890c45e25ef1",
+      "scripts/safe_registry.py": "bb3788c058c02f9f3b3e6b8d73defaec70dbc17b489d40e948d4b971827b9dda",
+      "scripts/safe_counts.cpp": "8b85cc0dab27ccfb75233eb6c07fd15f776b3a20fde289919821c8a2c4b78daf",
+      "scripts/run_a100.sh": "c1b763a278d0fd979c8e1fadfc17f183f6fcd30489bb257bfb926af41eae8ae2",
+      "scripts/industrial_cv3.py": "348dab6c6f527e507b2f3f30c8812cced672eb7ef14c1c23640308def568579b",
+      "scripts/granularity_study.py": "dfb4e803e74d8b61eebf1dc7ef08125d971697f1993176a0b6ee6e9ffcdc0cc9",
+      "scripts/full_data.py": "84c35f777e656c614cac634975b3f1aabf8940c70aee17ccc7f1dc7a0bffaa6b",
+      "gbfs/balls.py": "4296ea0f4f005737fa77e439a49f9a91d033d4879a34c418a6ee51ca03d8a794",
+      "gbfs/information.py": "970793d60f6fdd70734bfe41d0d403fce227c026f1031f91b20560a5d2b23a4f",
+      "gbfs/reporting.py": "51a3d1670464a9a69e70f7e2da15f04e40120220b83ba6995d33186d77f0545b",
+      "scripts/p1_support.py": "c13f230eda052b63c97ea283811f83e12d6b805aa110fa8375055023a5cacb8c",
+      "scripts/p2_crossfit.py": "292530be9ef4d9a134a2090b95f8c66d6417e1dfcd65291f21969408d8322580",
+      "scripts/p2_audit.py": "c3a79e346679f95bbb6d31c625b9987a0fbcd16f07c5df0642eca09baf17d8fa",
+      "scripts/c1_ablation.py": "c8c596aa1611cbeab1cbf35c1c1a4f3396e3ffc1d18c8ce236ef078712985a81",
+      "docs/c1_candidate_ablation.md": "e3c98214bf384dd18f49e0a8fa642d771fdbd2fdc1542891aea5960b8cac1fd9"
+    },
+    "p1_config": "46a71d15efb5f8c1ac22f0df634a02dffa41275dcf4995f4faca0162e63b1679",
+    "p2_config": "2a93dadbfe9640a00d35dd9c296b5a0da84bfc152e000b05f7b53396be5ac40e",
+    "jobs": 28,
+    "smoke": false,
+    "data": {
+      "Edge": {
+        "n": 157800,
+        "source_sha256": "53101fad091af20bee815860962a5016b802ee45d456a141042f6183094c3c1a",
+        "labels": [
+          "Normal",
+          "Backdoor",
+          "DDoS_HTTP",
+          "DDoS_ICMP",
+          "DDoS_TCP",
+          "DDoS_UDP",
+          "Fingerprinting",
+          "MITM",
+          "Password",
+          "Port_Scanning",
+          "Ransomware",
+          "SQL_injection",
+          "Uploading",
+          "Vulnerability_scanner",
+          "XSS"
+        ],
+        "cache": {
+          "y": "cb82b7fe4c77ce792f3bacab54a7cf12d3ad549d1d0add9f9f4e9442959b4b91",
+          "groups": "087f99e13526f39d64e3d0d07da14ccd72785305ad40619e183b5a1c01d0a7a4",
+          "data": "6c3aeeda91aabea5d0cf252ffcbc8a5b96320d8d9e696dea90ceba672e5de5cb"
+        }
+      },
+      "X": {
+        "n": 820834,
+        "source_sha256": "7b9290057ee42e784da3c0d84b781815502c9205c74175c96374e71a5ffd98a0",
+        "labels": [
+          "Normal",
+          "BruteForce",
+          "C&C",
+          "Dictionary",
+          "Discovering_resources",
+          "Exfiltration",
+          "Fake_notification",
+          "False_data_injection",
+          "Generic_scanning",
+          "MQTT_cloud_broker_subscription",
+          "MitM",
+          "Modbus_register_reading",
+          "RDOS",
+          "Reverse_shell",
+          "Scanning_vulnerability",
+          "TCP Relay",
+          "crypto-ransomware",
+          "fuzzing",
+          "insider_malcious"
+        ],
+        "cache": {
+          "y": "23cee721ac9c0cb3a310afe0c05b2f7a9d6b89ed04d30a00010f38fcfeb2cefe",
+          "groups": "7638477b19fd76cd7d9ce6e2af2cfd624c14f8d15d12d610987cff9965030029",
+          "data": "6f3d00ec68c9703eb40f58050d28a46625953dfb61ad2269a960182b856ea95d"
+        }
+      }
+    },
+    "options": {
+      "min_leaf": 32,
+      "purity_limit": 0.93,
+      "max_depth": 10,
+      "max_iter": 15,
+      "purity_mode": "bic"
+    },
+    "params": {
+      "support_count": 8,
+      "support_fraction": 0.9,
+      "min_n": 64,
+      "baseline_min": 0.05,
+      "main": [
+        0.03,
+        0.1,
+        0.1
+      ],
+      "strict": [
+        0.01,
+        0.05,
+        0.05
+      ],
+      "loose": [
+        0.05,
+        0.2,
+        0.2
+      ],
+      "penalty": 0.1,
+      "weak": 0.3
+    },
+    "methods": [
+      "prefix",
+      "CMIM",
+      "joint",
+      "GB",
+      "GB_min",
+      "KM",
+      "Tree",
+      "GB_copy",
+      "GB_res",
+      "GB_guard",
+      "GB_in",
+      "GB_strict",
+      "GB_loose",
+      "GB_zero",
+      "GB_weak",
+      "GB_review",
+      "KM_guard",
+      "KM_review",
+      "Tree_guard",
+      "Tree_review"
+    ],
+    "scales": [
+      1,
+      3,
+      10,
+      30,
+      100
+    ],
+    "budgets": [
+      5,
+      8
+    ],
+    "seeds": [
+      42,
+      123,
+      2024,
+      3407,
+      7777
+    ],
+    "folds": [
+      1,
+      2,
+      3
+    ],
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0"
+  },
+  "done": {
+    "fits": 150,
+    "prefixes": 300,
+    "records": 6000,
+    "models": 1164,
+    "matched_p1": 1128
+  },
+  "p1_matched_rows": 2100,
+  "rows": {
+    "folds": 6000,
+    "candidates": 37038,
+    "classes": 102000,
+    "samples": 150,
+    "partitions": 900,
+    "seeds": 2000,
+    "summary": 400,
+    "class_summary": 6800,
+    "class_seeds": 34000,
+    "strata": 740,
+    "transitions": 1548,
+    "signals": 102
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "rows": 1080,
+  "anchors": 2792,
+  "historical": 120,
+  "paired_baselines": 60,
+  "repeated_swaps": 1580,
+  "sources": [
+    [
+      "runs/pbic_20270101_180839_2077754",
+      "runs/pbic_20270101_180932_2081160"
+    ],
+    [
+      "runs/pbic_20270101_181058_2085615",
+      "runs/pbic_20270101_181138_2087667"
+    ]
+  ]
+}

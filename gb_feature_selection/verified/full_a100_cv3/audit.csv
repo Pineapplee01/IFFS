@@ -1,0 +1,7 @@
+scale,dataset,fold,train,heldout,overlap,vector_match,min_support,rare
+minmax,Edge,1,105163,52637,0,0.9963143796188992,506,Fingerprinting|MITM|Ransomware
+minmax,Edge,2,104563,53237,0,0.9916787196874355,210,Fingerprinting|MITM|Backdoor
+minmax,Edge,3,105874,51926,0,0.9904672033278127,210,Fingerprinting|MITM|Backdoor
+minmax,X,1,547223,273611,0,0.0,9,Fake_notification|MitM|crypto-ransomware
+minmax,X,2,547222,273612,0,0.004327295586450887,10,Fake_notification|MitM|crypto-ransomware
+minmax,X,3,547223,273611,0,0.0,9,Fake_notification|MitM|crypto-ransomware

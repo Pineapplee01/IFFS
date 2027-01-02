@@ -1,0 +1,7 @@
+dataset,fold,train,heldout,overlap,vector_match,min_support,rare
+X-IIoTID,1,13061,6558,0,0.0,9,Fake_notification|MitM|crypto-ransomware
+X-IIoTID,2,12996,6623,0,0.014192963913634305,9,Fake_notification|MitM|crypto-ransomware
+X-IIoTID,3,13181,6438,0,0.023920472196334266,10,Fake_notification|MitM|crypto-ransomware
+Edge-IIoTset,1,8935,4535,0,0.9755237045203969,82,Fingerprinting|Ransomware|DDoS_HTTP
+Edge-IIoTset,2,9008,4462,0,0.9778126400717168,90,Fingerprinting|Backdoor|DDoS_HTTP
+Edge-IIoTset,3,8997,4473,0,0.9738430583501007,90,Fingerprinting|Backdoor|DDoS_HTTP

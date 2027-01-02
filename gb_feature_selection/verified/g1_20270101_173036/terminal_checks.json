@@ -1,0 +1,20 @@
+{
+  "script": "9925d588d5ec9b7154d24c1aa7894450ea02a8916900309b7e8a68df712ccdd5",
+  "terminal": "5b8137dc2f20de9a13fb3c723bb89419d3ea6e18bbb51a5207ffe4f56c3b2448",
+  "terminal_code": "4fe6c92daeb4652149fef2e8357d395a5773c8465ef0acd2c1ba47c04f50ecfc",
+  "rows": {
+    "terminal": 5982,
+    "terminal_fields": 19410,
+    "edge_leaves": 1176,
+    "edge_leaf_fields": 4930,
+    "terminal_summary": 270,
+    "edge_fields": 449,
+    "edge_field_summary": 90,
+    "edge_by_stop": 696,
+    "scale_pairs": 15,
+    "changes": 300,
+    "protection": 20,
+    "class_changes": 298,
+    "changed_classes": 1190
+  }
+}
