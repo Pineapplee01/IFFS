@@ -1,12 +1,108 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$HOME/panyunze/projects/IFFS/gb_feature_selection"
+cd "$(dirname "$0")/.."
 export PATH="$HOME/miniconda3/envs/gb-demo/bin:$PATH"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-export IFFS_OUT="runs/full3_$(date +%Y%m%d_%H%M%S)_$$"
+protocol=full3
+if [[ "${1:-}" == --hierarchy ]]; then protocol=hierarchy; fi
+if [[ "${1:-}" == --forward ]]; then protocol=forward; fi
+if [[ "${1:-}" == --compare ]]; then protocol=compare; fi
+if [[ "${1:-}" == --reliable-* ]]; then protocol=reliable; fi
+if [[ $# == 0 || "$1" == --holdout* ]]; then protocol=holdout; fi
+export IFFS_OUT="runs/${protocol}_$(date +%Y%m%d_%H%M%S)_$$"
 mkdir -p runs
 mkdir "$IFFS_OUT"
 echo "Full cohort results: $IFFS_OUT"
+if [[ "$protocol" == hierarchy ]]; then
+    export CUDA_VISIBLE_DEVICES="" NUMEXPR_NUM_THREADS=1 IFFS_FIT_THREADS=1
+    export IFFS_REGISTRIES="${IFFS_REGISTRIES:-$HOME/panyunze/projects/IFFS/gb_feature_selection/runs}"
+    shift
+    module=scripts.hierarchy_server
+    if [[ "${1:-}" == attack ]]; then module=scripts.hierarchy_attack; shift; fi
+    ionice -c 2 -n 7 nice -n 18 python -u -m "$module" "$@" | tee "$IFFS_OUT/study.log"
+    exit 0
+fi
+if [[ "$protocol" == forward ]]; then
+    export CUDA_VISIBLE_DEVICES="" NUMEXPR_NUM_THREADS=1
+    export IFFS_REGISTRIES="${IFFS_REGISTRIES:-$HOME/panyunze/projects/IFFS/gb_feature_selection/runs}"
+    shift
+    module=scripts.forward_run
+    if [[ "$1" == factorial ]]; then module=scripts.forward_factorial; shift; fi
+    if [[ "$1" == geometry ]]; then module=scripts.forward_geometry; shift; fi
+    if [[ "${1:-}" == more ]]; then module=scripts.forward_more; shift; fi
+    ionice -c 2 -n 7 nice -n 18 python -u -m "$module" "$@" | tee "$IFFS_OUT/study.log"
+    exit 0
+fi
+if [[ "$protocol" == compare ]]; then
+    export CUDA_VISIBLE_DEVICES="" NUMEXPR_NUM_THREADS=1
+    export IFFS_REGISTRIES="${IFFS_REGISTRIES:-$HOME/panyunze/projects/IFFS/gb_feature_selection/runs}"
+    shift
+    module=scripts.compare
+    if [[ "$1" == prefix ]]; then module=scripts.compare_prefix; fi
+    if [[ "$1" == extra || "$1" == match ]]; then module=scripts.compare_extra; fi
+    ionice -c 2 -n 7 nice -n 18 python -u -m "$module" "$@" | tee "$IFFS_OUT/study.log"
+    exit 0
+fi
+if [[ "$protocol" == reliable ]]; then
+    export CUDA_VISIBLE_DEVICES="" NUMEXPR_NUM_THREADS=1
+    export IFFS_REGISTRIES="${IFFS_REGISTRIES:-$HOME/panyunze/projects/IFFS/gb_feature_selection/runs}"
+    case "$1" in
+        --reliable-select) module=gbfs.holdout.reliable_run;;
+        --reliable-eval) module=gbfs.holdout.reliable_eval;;
+        *) exit 2;;
+    esac
+    shift
+    ionice -c 2 -n 7 nice -n 18 python -u -m "$module" "$@" | tee "$IFFS_OUT/study.log"
+    exit 0
+fi
+if [[ "$protocol" == holdout ]]; then
+    export CUDA_VISIBLE_DEVICES="" NUMEXPR_NUM_THREADS=1
+    export PYTHONPATH="$PWD/runs/safe_deps_v1:${PYTHONPATH:-}"
+    case "${1:---holdout}" in
+        --holdout|--holdout-register)
+            ionice -c 2 -n 7 nice -n 18 python -u -m scripts.holdout_registry | tee "$IFFS_OUT/registry.log"
+            if [[ "${1:-}" == --holdout-register ]]; then exit 0; fi
+            registry="$IFFS_OUT";;
+        --holdout-eval) registry="${2:?registry path required}";;
+        *) exit 2;;
+    esac
+    ionice -c 2 -n 7 nice -n 18 python -u -m scripts.holdout_eval "$registry" | tee "$IFFS_OUT/eval.log"
+    exit 0
+fi
+if [[ "${1:-}" =~ ^--e123-(cost|regions|shift|matched)$ ]]; then
+    export CUDA_VISIBLE_DEVICES="" NUMEXPR_NUM_THREADS=1
+    module="e123_${BASH_REMATCH[1]}"
+    shift
+    ionice -c 3 nice -n 18 python -u -m "scripts.$module" "$@" | tee "$IFFS_OUT/study.log"
+    exit 0
+fi
+if [[ "${1:-}" == "--c1" ]]; then
+    shift
+    nice -n 10 python -u -m scripts.c1_ablation "$@" | tee "$IFFS_OUT/c1.log"
+    nice -n 10 python -u -m scripts.c1_ablation --export "$IFFS_OUT" | tee "$IFFS_OUT/export.log"
+    exit 0
+fi
+if [[ "${1:-}" == "--p2" ]]; then
+    shift
+    nice -n 10 python -u -m scripts.p2_crossfit "$@" | tee "$IFFS_OUT/p2.log"
+    exit 0
+fi
+if [[ "${1:-}" == "--p1" ]]; then
+    shift
+    nice -n 10 python -u -m scripts.p1_curve "$@" | tee "$IFFS_OUT/p1.log"
+    exit 0
+fi
+if [[ "${1:-}" == "--complement-audit" ]]; then
+    export SWAP_OUT="$IFFS_OUT"
+    export COMPLEMENT_SRC="${2:?pass the complement run directory relative to gb_feature_selection}"
+    nice -n 10 python -u -m scripts.complement_audit | tee "$IFFS_OUT/audit.log"
+    exit 0
+fi
+if [[ "${1:-}" == "--complement" ]]; then
+    export SWAP_OUT="$IFFS_OUT"
+    nice -n 10 python -u -m scripts.complement | tee "$IFFS_OUT/complement.log"
+    exit 0
+fi
 if [[ "${1:-}" == "--natural" ]]; then
     if [[ ! -f runs/fullref_src/GBDH.txt ]]; then
         python -m scripts.natural_source

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C1 · 固定粒球后的候选评价</title>
+<style>
+:root{--ink:#172f40;--blue:#305c82;--gb:#006f66;--bad:#a6461f;--soft:#516979;--border:#d6e0e4}
+*{box-sizing:border-box}
+body{background:#f2f6f7;color:var(--ink);margin:0;font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1300px;padding:32px 34px 60px;margin:auto}h1,h2,h3,p{margin:0 0 8px}h1{font-size:clamp(23px,3vw,32px);line-height:1.4}
+h2{font-size:18px}h3{font-size:15px;margin:10px 0 5px}b,small{color:var(--gb)}
+small{font-weight:700;letter-spacing:1.5px}a{color:var(--blue);text-underline-offset:3px}
+p.hint,footer{font-size:13px;color:var(--soft);margin-top:9px}.controls,.head{display:flex;flex-wrap:wrap;gap:11px 20px;align-items:center}.head{justify-content:space-between}
+.controls{margin:17px 0}.controls label,.head label{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:7px}
+select{font:600 14px "Microsoft YaHei",sans-serif;background:white;border:1px solid #b7cad1;color:var(--ink);padding:9px 12px;border-radius:6px;min-width:70px}
+select:focus-visible,button:focus-visible{outline:3px solid #88cdc3}
+section{background:white;border:1px solid var(--border);padding:19px 22px;border-radius:9px;margin:15px 0}
+#headline{background:#e2f1ee;border-left:4px solid var(--gb);padding:12px 16px;font-size:16px}
+.grid{display:grid;gap:25px;grid-template-columns:1fr 1fr}.grid>div{min-width:0}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{padding:7px 10px;text-align:right;border-bottom:1px solid #e0e8eb}
+td:first-child,th:first-child{text-align:left}th{background:#f1f5f7;font-weight:600;color:var(--soft)}
+tr.active{background:#e1f3ee;color:var(--gb);font-weight:650}
+tr.ref{background:#f3f7fa}button{font:inherit;cursor:pointer;border:0;padding:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+tr.active button{color:var(--gb)}.intro{font-size:14px;color:var(--soft)}#prefix{overflow-wrap:anywhere;padding:6px 0}
+#signal{border-left:3px solid var(--blue);background:#f1f6f9;padding:11px 14px;font-size:14px}
+#bars{display:grid;gap:4px;margin:8px 0}.bar{display:grid;align-items:center;grid-template-columns:minmax(128px,1.45fr) 2fr 60px;gap:9px;font-size:12px}
+.track{position:relative;height:10px;background:linear-gradient(90deg,#edf2f4 49.7%,#8398a2 49.7%,#8398a2 50.3%,#edf2f4 50.3%)}
+.fill{height:100%;position:absolute}.bar span{overflow-wrap:anywhere}.bar em{text-align:right;font-style:normal}
+@media(max-width:900px){main{padding:19px 11px 40px}section{padding:15px 13px}.grid{grid-template-columns:1fr}select{max-width:68vw}.bar{font-size:11.5px}}
+</style></head><body><main>
+<header><small>IFFS　/　C1　/　固定粒球的候选消融</small>
+<h1>少选重复字段，能否换来更好的攻击识别？</h1>
+<p class="intro">每折固定 CMIM 前缀，只让方法决定下一列。先用开发区内部的完整组检验冗余，再在原外层测试折测量预测收益。五个种子各三折。</p></header>
+<div class="controls">
+<label>数据集<select id="ds"><option value="Edge">Edge-IIoTset</option><option value="X">X-IIoTID</option></select></label>
+<label>训练比例<select id="p"><option value="1">1%</option><option value="3">3%</option><option value="10">10%</option><option value="30">30%</option><option value="100">100%</option></select></label>
+<label>字段预算<select id="k"><option>5</option><option selected>8</option></select></label>
+<label>重点方法<select id="method"></select></label></div>
+<div id="headline" aria-live="polite"></div>
+<section>
+<h2>方法与对照</h2>
+<p class="hint">点击方法名查看种子和类别。U 表示相对原前缀的 Macro-F1 变化，ΔGB 相对原粒球，Δjoint 相对完整联合条件，均以百分点计。± 表示五个种子均值的样本标准差。</p>
+<div class="wrap"><table id="scores"></table></div>
+<p id="meaning" class="hint"></p></section>
+<section><div class="grid">
+<div><h2 id="seedtitle">种子配对</h2><div class="wrap"><table id="seedrows"></table></div>
+<h3>判读口径</h3>
+<p class="hint">少数召回为原开发区最少三种攻击的平均召回率。外层近复制另从前缀中选训练误差最小的单列预测器，在测试折核验新增列分箱能否被恢复。该探针不参与选列。</p>
+<p class="hint">GB_guard 同时检查可预测性和恢复前缀后的剩余增益，命中时分数乘 0.10。GB_review 在原首选命中时用完整联合条件复核。KM 与 Tree 各自使用相同规则。</p></div>
+<div><h2>各类对 ΔGB 的贡献</h2><div id="bars"></div><p class="hint">向右为改善，向左为损失。各类 F1 差除以总类别数，合计等于 ΔGB。灰色中线表示零。</p></div>
+</div></section>
+<section>
+<div class="head"><h2>复核同一折的选择</h2><label>外层折<select id="fold"></select></label></div>
+<p class="intro" id="prefix"></p><div class="wrap"><table id="detail"></table></div>
+<h3>原 GB 首选怎样触发降权</h3><div id="signal"></div>
+<div class="wrap"><table id="gain"></table></div>
+<p class="hint">此表始终比较原 GB、联合降权与 joint 选的列。B 为球内得分，J 为完整前缀得分，单位 bit。joint 入选列的名次按得分差大于 1e−10 的候选个数加 1 计算。并列首选按原始列序处理。</p>
+</section>
+<footer><a href="README.md">研究解读</a>　<a href="tables.md">全部表格</a>　<a href="folds.csv">逐折成绩</a>　<a href="ranking.csv">逐折排名</a>　<a href="signals.csv">信号统计</a>　<a href="leaf_summary.csv">叶节点归因</a></footer>
+</main><script>
+const data=/*C1DATA*/;
+const el=id=>document.getElementById(id);
+function num(v,k=2){return v==null?'—':(Math.abs(v)<.5*10**(-k)?0:v).toFixed(k)}
+function pp(x,k=2){return x==null?'—':(x>=.5*10**(-k)?'+':'')+num(x,k)}
+function pct(x){return x==null?'—':num(x*100)+'%'}
+const add=(e,x,txt)=>{const op=document.createElement('option');op.value=x;op.textContent=txt;e.append(op)};
+for(const m of data.order)add(el('method'),m,m+' · '+data.label[m]);
+el('method').value='GB_guard';
+for(const s of [...new Set(data.folds.map(t=>t.seed))])for(const f of [...new Set(data.folds.map(t=>t.fold))])add(el('fold'),s+'-'+f,'种子 '+s+' · 第 '+f+' 折');
+function table(id,heads,rows,active){
+ const t=el(id);t.replaceChildren();
+ for(const [i,row] of [heads,...rows].entries()){
+  const tr=t.insertRow();
+  if(i)tr.className=row[0]===active?'active':(['GB','joint'].includes(row[0])?'ref':'');
+  for(const [j,c] of row.entries()){
+   const e=document.createElement(i?'td':'th');
+   if(i>0&&!j&&id==='scores'){
+    const b=document.createElement('button');b.textContent=c;b.onclick=()=>{el('method').value=c;render()};e.append(b)
+   }else e.textContent=c;
+   tr.append(e)
+  }
+ }
+}
+function render(){
+ const ds=el('ds').value,p=+el('p').value,k=+el('k').value,m=el('method').value,fold=el('fold').value;
+ const same=t=>t.ds===ds&&t.p===p&&t.k===k,byFold=t=>same(t)&&t.seed+'-'+t.fold===fold;
+ const row=(a,name)=>a.find(t=>t.method===name);
+ const s=data.summary.filter(same),z=row(s,m),gb=row(s,'GB'),edge=ds==='Edge';
+ const headline=m+' 的 Macro-F1 为 '+num(z.f1,4)+'，相对原 GB '+pp(z.vs_gb)+' 个百分点，相对 joint '+pp(z.d)+' 个百分点。';
+ el('headline').textContent=headline+(m==='prefix'?'这是加列前的基准。':'与原 GB 在 '+z.match_gb_n+'/'+z.n+' 折选择相同。');
+ const extra=edge?['HTTP','ICMP/UDP','互误 %']:['端口','进程统计'];
+ table('scores',['方法','Macro-F1 ± SD','U','ΔGB','Δjoint','少数召回 %','误报 %',...extra,'近复制'],data.order.map(key=>{
+   const t=row(s,key),count=k=>key==='prefix'?'—':t[k]+'/'+t.n;
+   return [key,num(t.f1,4)+' ± '+num(t.f1_sd,4),pp(t.u),pp(t.vs_gb),pp(t.d),num(t.rare),num(t.far),
+     ...(edge?[count('http_n'),count('icmp_udp_n'),num(t.pair)]:[count('port_n'),count('process_n')]),count('near_n')]
+ }),m);
+ el('meaning').textContent=edge?'HTTP 统计新选一列补齐请求方法和版本的折数。ICMP/UDP 统计选中 icmp.checksum 或 udp.stream 的折数。互误率只统计 DDoS_ICMP 和 DDoS_UDP 之间的互相误判。':'端口与进程统计分别统计新增 Des_port、Avg_num_Proc/s 的折数。';
+ el('seedtitle').textContent=m+' 相对原 GB 的种子胜/平/负　'+z.vs_gb_wins+'/'+(z.seeds-z.vs_gb_wins-z.vs_gb_losses)+'/'+z.vs_gb_losses;
+ const seeds=data.seeds.filter(t=>same(t)&&t.method===m);
+ table('seedrows',['种子','F1','U','ΔGB','Δjoint',...(edge?['互误 %']:[])],seeds.map(t=>[t.seed,num(t.f1,4),pp(t.u),pp(t.vs_gb),pp(t.d),...(edge?[num(t.pair)]:[])]));
+ const classes=data.classes.filter(t=>same(t)&&t.method===m).sort((a,b)=>Math.abs(b.contribution_vs_gb)-Math.abs(a.contribution_vs_gb));
+ const max=Math.max(.001,...classes.map(t=>Math.abs(t.contribution_vs_gb)));
+ const bars=el('bars');bars.replaceChildren();
+ for(const t of classes){
+  const v=t.contribution_vs_gb,w=50*Math.abs(v)/max;
+  const div=document.createElement('div');div.className='bar';
+  div.innerHTML='<span></span><div class="track"><div class="fill"></div></div><em></em>';
+  div.querySelector('span').textContent=t.label;
+  div.querySelector('.fill').style.cssText='left:'+(v<0?50-w:50)+'%;width:'+w+'%;background:'+(v<0?'var(--bad)':'var(--gb)');
+  div.querySelector('em').textContent=pp(v,3);
+  div.title='类别 F1 差 '+pp(t.f1_vs_gb)+' 个百分点，召回率 '+num(t.recall)+'%';bars.append(div)
+ }
+ const d=data.folds.filter(byFold),r=data.ranking.find(byFold);
+ el('prefix').textContent='共同前缀　'+d[0].prefix.split('|').join(' · ');
+ table('detail',['方法','新增字段','F1','U','ΔGB','Δjoint','外层复制错误率','外层联合增益',...(edge?['互误 %']:[])],
+ [...new Set(['prefix','GB','GB_guard','GB_review','joint',m])].map(key=>{
+  const t=row(d,key);
+  return [key,t.field||'—',num(t.f1,4),pp(t.u),pp(t.vs_gb),pp(t.d),pct(t.outer_err),num(t.outer_joint,5),...(edge?[num(t.pair)]:[])]
+ }),m);
+ el('signal').textContent='原首选 '+r.orig+' 的两次控制列为 '+r.orig_ctl_a+'、'+r.orig_ctl_b+'。全局众数错误率 '+pct(r.orig_e0)+'，条件众数错误率 '+pct(r.orig_e)+'，最低支持覆盖 '+pct(r.orig_support)+'，剩余增益占比 '+pct(r.orig_r)+'。'+(r.orig_main?'触发降权。':'保留原分。')+'本折 '+r.n_candidates+' 个候选中有 '+r.n_down+' 个降权。joint 首选在球内的排名从第 '+r.joint_rank_B+' 变为第 '+r.joint_rank_guard+'。';
+ table('gain',['字段来源','字段名','开发侧 B','开发侧 J'],[['GB',r.orig,num(r.orig_B,5),num(r.orig_J,5)],['GB_guard',r.guard,num(r.guard_B,5),num(r.guard_J,5)],['joint',r.joint,num(r.joint_B,5),num(r.joint_J,5)]],m)
+}
+for(const s of document.querySelectorAll('select'))s.onchange=render;
+render();
+</script></body></html>

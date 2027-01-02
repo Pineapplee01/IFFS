@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 
-from data_io import demo, load_bundle, prepare, transform_unlabeled_csv
+from gbfs.data_io import demo, load_bundle, prepare, transform_unlabeled_csv
 
 
 def _source(tmp):

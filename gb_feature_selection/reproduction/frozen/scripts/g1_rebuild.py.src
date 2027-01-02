@@ -1,0 +1,70 @@
+"""Check the G1 archive and optionally rebuild all derived outputs in an empty directory."""
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT/'verified/g1_20270101_173036'
+
+
+def digest(file):
+    return sha256(file.read_bytes()).hexdigest()
+
+
+def check(manifest, sections):
+    for section in sections:
+        for file, expected in manifest[section].items():
+            path = ROOT/file
+            if not path.is_file() or digest(path) != expected:
+                raise ValueError('Missing or changed '+str(file))
+        print('Checked', section, len(manifest[section]), flush=True)
+
+
+def build(src, folder, chrome=None):
+    env = dict(os.environ)
+    for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
+        env[k] = '1'
+    for task in ['report','detail','posthoc','verify','tables','figures','view','check_view']:
+        args = [sys.executable,'-B','-m','scripts.g1_'+task]
+        if task in ('report','detail','posthoc','verify'):
+            args.append(str(src))
+        args.append(str(folder))
+        if task == 'check_view' and chrome:
+            args.extend(['--chrome',str(chrome)])
+        subprocess.run(args,check=True,cwd=ROOT,env=env)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--all', action='store_true', help='also check code, earlier inputs and frozen exports')
+    parser.add_argument('--replay', action='store_true', help='full temporary rebuild and byte comparison, including plots and HTML')
+    parser.add_argument('--chrome', type=Path, help='optional Chrome executable for interaction checks')
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error('assertions required')
+    manifest = json.loads((ARCHIVE/'manifest.json').read_text(encoding='utf-8'))
+    sections = ['results']
+    if args.all or args.replay:
+        sections.extend(['source','prior','derived'])
+    check(manifest, sections)
+    if not args.replay:
+        return
+    target = {Path(k).name:v for k,v in manifest['results'].items() if Path(k).name != 'README.md'}
+    src = ROOT/'runs'/manifest['run']/'derived.json.gz'
+    with TemporaryDirectory() as tmp:
+        build(src, Path(tmp), args.chrome.resolve() if args.chrome else None)
+        actual = {file.name:digest(file) for file in Path(tmp).iterdir()}
+        changed = sorted(k for k in set(actual)|set(target) if actual.get(k)!=target.get(k))
+        if changed:
+            raise ValueError('Differences from frozen archive: '+', '.join(changed))
+        print('All',len(actual),'outputs byte-identical.')
+
+
+if __name__ == '__main__':
+    main()

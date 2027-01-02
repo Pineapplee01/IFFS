@@ -40,10 +40,10 @@ def main(argv=None):
         from .simulation import run
         with threadpool_limits(limits=1): run(a.out,a.seeds,a.samples,a.purity_mode)
         return
-    from data_io import load_bundle
+    from .data_io import load_bundle
     d=Path(a.data)
     if a.cmd=='demo' and (not d.exists() or not any(d.iterdir())):
-        subprocess.run([sys.executable,str(ROOT/'data_io.py'),'demo','--out',str(d)], check=True)
+        subprocess.run([sys.executable,'-m','gbfs.data_io','demo','--out',str(d)], check=True)
     b=load_bundle(d)
     with threadpool_limits(limits=1):
         if a.cmd=='grid':
@@ -76,7 +76,7 @@ def main(argv=None):
             if len(found)!=1: raise ValueError(f'No model for method={a.method}, seed={which}')
             m=found[0];model=joblib.load(run/m['file'])
             if a.raw_csv:
-                from data_io import transform_unlabeled_csv
+                from .data_io import transform_unlabeled_csv
                 x,ids=transform_unlabeled_csv(a.data,a.raw_csv,id_column=a.id_column)
             else:
                 x,ids=(b.X_test,b.test_ids) if a.split=='test' else (b.X_val,b.val_ids)

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IFFS · P1 训练规模曲线</title>
+<style>
+:root{--ink:#142e3b;--muted:#465f71;--line:#d8e2e7;--teal:#006e65;--orange:#ad480e}
+*{box-sizing:border-box} body{margin:0;background:#f3f6f7;color:var(--ink);font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:36px 32px}h1{font-size:clamp(23px,3vw,34px);line-height:1.35;margin:7px 0 10px}h2{font-size:18px;line-height:1.4;margin:0 0 8px}
+p{margin:5px 0;color:var(--muted)} a{color:var(--teal)}.title{color:var(--teal);font-size:13px;letter-spacing:1.2px;font-weight:bold}
+.filters,.scales{display:flex;gap:15px;flex-wrap:wrap;align-items:center}.filters{margin:22px 0;gap:14px 22px}
+label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+select,button{background:white;border:1px solid #b1c4cd;border-radius:6px;padding:8px 14px;font:inherit;color:var(--ink);cursor:pointer;font-weight:600}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{background:white;border:1px solid var(--line);border-radius:10px;padding:21px 23px;min-width:0}
+.chart{width:100%;height:auto;display:block;margin-top:6px;max-height:294px}
+.note{font-size:13px;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}
+.detail{margin-top:16px}.scales{gap:8px;margin:15px 0}.scales span{margin-right:4px;font-weight:bold}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;text-align:right;white-space:nowrap;margin:9px 0}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#f4f7f8}
+td,th{border-bottom:1px solid var(--line);padding:8px 11px}td:first-child,th:first-child{text-align:left}
+tr.gb{background:#eef9f7;color:var(--teal);font-weight:600}tr.joint{background:#fff6ef;color:var(--orange);font-weight:600}
+#reading{border-left:3px solid var(--teal);padding:6px 12px;margin:12px 0 18px;background:#f3faf9;color:var(--ink)}
+#support td:last-child{white-space:normal;min-width:215px;text-align:left;overflow-wrap:anywhere}
+#support th:last-child{text-align:left}footer{font-size:13px;color:var(--muted);margin-top:20px}
+@media(max-width:870px){.grid{grid-template-columns:1fr}main{padding:20px 12px}section{padding:15px 12px}.filters{gap:10px}.scales button{padding:6px 10px}.scales{gap:5px}}
+</style></head>
+<body><main>
+<div class="title">IFFS &nbsp; / &nbsp; P1 &nbsp; / &nbsp; 训练规模曲线</div>
+<h1>训练样本减少时，新增一个字段还有多少收益？</h1>
+<p>比较同折、同前缀下的粒球与完整联合条件。每个点先平均三折，再等权平均五个种子。所有增量均以 Macro-F1 百分点表示。</p>
+<div class="filters">
+<label>数据集<select id="ds"><option value="X">X-IIoTID</option><option value="Edge">Edge-IIoTset</option></select></label>
+<label>字段预算<select id="k"><option>5</option><option>8</option><option>12</option></select></label>
+<label>前缀<select id="branch"><option value="refit">各规模重新选择</option><option value="locked">锁定 1% 前缀</option></select></label>
+<label>RF 训练量<select id="rf"><option value="scaled">随选择器规模变化</option><option value="full">固定全开发区</option></select></label>
+</div>
+<div class="grid">
+<section><h2>加一列的收益 U</h2><p class="note"><b class="teal">● GB 粒球</b>　<b class="orange">■ joint 完整联合条件</b>　零线以下表示加列后成绩下降。</p><div id="gain"></div></section>
+<section><h2>GB 领先 joint 多少？</h2><p class="note"><b class="teal">● D 两者差值</b>　<b>◆ ΔD 相对全量的差距变化</b>　正值分别表示领先和差距改善。</p><div id="gap"></div></section>
+</div>
+<section class="detail"><div class="scales" id="scales"><span>查看训练规模</span></div><p id="counts" class="note"></p>
+<div id="reading" aria-live="polite"></div>
+<h2>分类结果</h2>
+<div class="scroll"><table id="scores"></table></div>
+<p class="note">前缀为少一列的参照。胜/平/负按种子与前缀比较。低频召回固定为各折完整开发区最少见的三类攻击的平均召回。交叉熵越低越好。</p></section>
+<section class="detail"><h2>五个种子的配对结果</h2>
+<div class="scroll"><table id="seeds"></table></div>
+<p class="note">三项同向要求该种子中 joint 的增量较全量下降、GB 领先且差距相对全量改善。种子共享原始记录，计数仅作描述。100% 是各自前缀策略的参照。</p></section>
+<section class="detail"><h2>样本支持与选中字段</h2>
+<p id="supportNote"></p>
+<p id="chosenNote" class="note"></p>
+<div class="scroll"><table id="support"></table></div>
+<p class="note">组数为 15 折中位数。小组覆盖表示不足五条的组占全部训练记录的比例，未见率按外层测试记录计算。子组按新增字段再划分。GB_min 采用限制增益的控制字段与球号的组合。字段后的数字为选中折数。</p></section>
+<footer>锁定前缀同时固定 RF 训练量时，分类器均使用完整开发区，变化来自选择器训练数据及可用候选。各曲线横轴为等距排列的训练比例。<br>
+<a href="README.md">实验解读</a>　<a href="decision.csv">判据明细</a>　<a href="summary.csv">成绩表</a>　<a href="choices.csv">逐折选择</a></footer>
+</main>
+<script>
+const data=/*P1_TABLES*/;
+const el=id=>document.getElementById(id), sizes=[1,3,10,30,100], methods=['prefix','CMIM','joint','GB','KM','Tree','GB_min'];
+const tags={prefix:'原前缀',GB:'GB',joint:'joint',CMIM:'CMIM',KM:'K-means',Tree:'决策树',GB_min:'GB_min'};
+const fmt=(v,d=2)=>Math.abs(v)<.5*10**(-d)?Number(0).toFixed(d):Number(v).toFixed(d);
+const pp=v=>(v>=.005?'+':'')+fmt(v), pct=v=>fmt(100*v)+'%';
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let active=1;
+function setTable(id,head,rows){
+  const html=(name,items)=>items.map(t=>'<'+name+'>'+escapeText(t)+'</'+name+'>').join('');
+  el(id).innerHTML='<thead><tr>'+html('th',head)+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]=='GB'?'gb':r[0]=='joint'?'joint':'')+'">'+html('td',r)+'</tr>').join('')+'</tbody>';
+}
+function chart(id,series,rows){
+ const x=i=>56+105*i;
+ const all=series.flatMap(([key])=>rows.map(d=>d[key]));
+ const lo=Math.min(0,...all),hi=Math.max(0,...all),delta=Math.max(.06,hi-lo);
+ const step=[.01,.02,.05,.1,.2,.25,.5,1,2,2.5,5,10,20,25,50,100].find(v=>v>=delta/5)||100;
+ const a=Math.floor(lo/step)*step,b=Math.ceil(hi/step)*step;
+ const y=v=>215-180*(v-a)/(b-a||step);
+ let s='<svg viewBox="0 0 515 258" class="chart" role="img" aria-label="'+(id==='gain'?'加列收益':'方法差距')+'"><g font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#486176">';
+ s+='<rect x="'+(x(sizes.indexOf(active))-21)+'" y="19" width="42" height="206" fill="#edf4f7" rx="4"/>';
+ for(let n=a;n<=b+1e-8;n+=step){
+    s+='<path d="M41 '+y(n)+' H497" stroke="'+(Math.abs(n)<1e-8?'#718b9a':'#dee7eb')+'"/><text x="34" y="'+(y(n)+4)+'" text-anchor="end">'+(+n.toFixed(3))+'</text>';
+ }
+ rows.forEach((r,i)=>{s+='<text x="'+x(i)+'" y="244" text-anchor="middle">'+r.p+'%</text>'});
+ series.forEach(([key,color,symbol],index)=>{
+   const points=rows.map((d,i)=>x(i)+','+y(d[key])).join(' ');
+   s+='<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+(index?'6 4':'none')+'" points="'+points+'"/>';
+   rows.forEach((r,i)=>{
+     const attr=' stroke="'+color+'" stroke-width="2" fill="'+(index?'#fff':color)+'"';
+     const pt=symbol==='circle'?'<circle r="4.7" '+attr+'/>':'<rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate('+(symbol==='square'?0:45)+')" '+attr+'/>';
+     s+='<g transform="translate('+x(i)+' '+y(r[key])+')"><title>'+r.p+'% · '+key+' '+pp(r[key])+'</title>'+pt+'</g>';
+   });
+ });
+ el(id).innerHTML=s+'</g></svg>';
+}
+function render(){
+ const ds=el('ds').value,k=+el('k').value,branch=el('branch').value,rf=el('rf').value;
+ const keep=r=>r.ds===ds&&r.k===k&&r.branch===branch,show=r=>keep(r)&&r.rf===rf;
+ const rows=data.decision.filter(show).sort((a,b)=>a.p-b.p);
+ const r=rows.find(z=>z.p===active);
+ chart('gain',[['u_gb','#00766b','circle'],['u_joint','#b14c15','square']],rows);
+ chart('gap',[['d','#00766b','circle'],['dd','#284b67','diamond']],rows);
+ document.querySelectorAll('#scales button').forEach(b=>b.setAttribute('aria-pressed',+b.value===active));
+ const n=data.sample.find(z=>z.ds===ds&&z.p===active);
+ el('counts').textContent='每折选择器训练 '+n.n_min.toLocaleString()+' 至 '+n.n_max.toLocaleString()+' 条，'+n.missing_folds+'/15 折缺少至少一个训练类别。RF '+(rf==='full'?'固定在完整开发区训练。':'按所选比例训练。');
+ el('reading').textContent='joint 加列 '+pp(r.u_joint)+'，GB 加列 '+pp(r.u_gb)+'，两者相差 '+pp(r.d)+' 个百分点。'+(active===100?'此列用于计算各自的全量基准。':'与 100% 相比，joint 的增量变化 '+pp(r.du_joint)+'，GB 相对 joint 的差距变化 '+pp(r.dd)+'。三项同向 '+r.simultaneous_seeds+'/5 个种子。');
+ const stats=data.summary.filter(z=>show(z)&&z.p===active);
+ setTable('scores',['方法','Macro-F1 ± 标准差','加列收益','胜/平/负','低频召回','正常误报','交叉熵 (bit/条)'],methods.map(m=>{
+ const v=stats.find(x=>x.method===m);return [tags[m],fmt(v.macro_f1,4)+' ± '+fmt(v.macro_f1_sd,4),m==='prefix'?'—':pp(v.u),m==='prefix'?'—':[v.u_wins,v.u_ties,v.u_losses].join('/'),pct(v.rare),pct(v.far),fmt(v.loss_bits,3)];}));
+ setTable('seeds',['种子','U joint','U GB','D','ΔD','joint 增量变化','三项同向'],data.seed.filter(z=>show(z)&&z.p===active).map(x=>[x.seed,pp(x.u_joint),pp(x.u_gb),pp(x.d),pp(x.dd),pp(x.du_joint),active===100?'—':x.simultaneous?'是':'否']));
+ const a=data.support.find(z=>keep(z)&&z.p===active);
+ el('supportNote').textContent=a?'按 joint 分组，'+pct(a.mixed_mass)+' 的训练记录落在含多类标签的组内。其中还有候选取值变化的组覆盖全部训练记录的 '+pct(a.varying_mass)+'，每折中位数为 '+a.varying_median.toLocaleString()+' 条。全部候选零分的折数为 '+a.zero_folds+'/15。':'';
+ el('chosenNote').textContent=a?'同一 GB 入选列的训练增益在球内为 '+fmt(a.gb_top_gain,3)+' bit，在完整联合组内为 '+fmt(a.gb_under_joint,3)+' bit。后者有 '+a.gb_zero_folds+'/15 折为零，其中 '+a.gb_determined_folds+' 折的候选分箱取值已由前缀决定。两种条件下的得分差不能直接解释为估计偏差。':'';
+ const parts=data.parts.filter(z=>keep(z)&&z.p===active), fields=data.fields.filter(z=>keep(z)&&z.p===active);
+ setTable('support',['方法','组数','小组覆盖','未见率','子组未见率','并列折数','同 GB','入选字段'],['joint','GB','KM','Tree','GB_min'].map(m=>{
+ const v=parts.find(z=>z.method===m);
+ return [tags[m],v.groups,pct(v.small),pct(v.unseen),pct(v.child_unseen),v.tie_folds,v.match_gb+'/15',fields.filter(x=>x.method===m).map(x=>x.field+' × '+x.n).join('，')];}));
+}
+sizes.forEach(p=>{const b=document.createElement('button');b.value=p;b.textContent=p+'%';b.onclick=()=>{active=p;render()};el('scales').appendChild(b)});
+document.querySelectorAll('select').forEach(e=>e.onchange=render);
+render();
+</script></body></html>

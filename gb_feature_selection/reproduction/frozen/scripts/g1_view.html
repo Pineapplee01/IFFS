@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 备用二分提案 · 逐折核验</title>
+<style>
+:root{--ink:#142f40;--muted:#4d6676;--line:#d6e0e4;--mint:#007369;--blue:#325b98;--clay:#ad4022;--light:#f0f5f6}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:var(--ink);font:14px/1.62 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1300px;padding:34px clamp(12px,3vw,38px) 52px;margin:auto}
+header, .flex{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+a{color:var(--blue);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3vw,31px);line-height:1.4}h2{font-size:19px}h3{font-size:15px}small{font-size:12px;font-weight:700;letter-spacing:1.4px;color:var(--mint)}
+.hint,footer,label{font-size:13px;color:var(--muted)}.hint{margin-top:7px}.hint b{color:var(--ink)}section{margin-top:18px;padding:19px 21px;background:white;border:1px solid var(--line);border-radius:10px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:11px 18px;align-items:end;margin-top:18px}
+label{display:flex;align-items:center;gap:6px}button,select{font:600 14px "Microsoft YaHei",sans-serif;color:var(--ink);background:white;border:1px solid #a6bbc6;border-radius:6px;padding:8px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible{outline:3px solid #76bcb5}button.jump{background:var(--ink);color:white}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;gap:12px}
+.card{border-radius:9px;padding:15px 17px;background:#fff;border:1px solid var(--line);font-variant-numeric:tabular-nums}.card strong{display:block;font-size:24px;margin:2px 0}.card span{font-size:12px;color:var(--muted)}
+.scroll{overflow:auto;max-width:100%;margin:12px 0 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}td,th{padding:7px 10px;text-align:right;border-bottom:1px solid #e7edef}th{font-size:12px;background:#eaf1f3;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:none}td.method,td.field{text-align:left}tr.active td{background:#def1ed;color:#13514e;font-weight:600}tr.main td{background:#f1f8fa}td button{padding:1px 4px;font-size:13px;background:none;color:var(--blue);border:0;text-decoration:underline;text-underline-offset:3px}.pos{color:var(--mint);font-weight:700}.neg{color:var(--clay);font-weight:700}.highlight{background:#fff3df;font-weight:700}
+details{margin-top:10px}summary{cursor:pointer;color:var(--blue);font-weight:600}#prefix{overflow-wrap:anywhere}#explain{border-left:3px solid var(--mint);background:#f2f9f7;padding:12px 14px;margin-top:10px}#methodBox{max-height:525px}#candidates{max-height:560px}#foldBox{max-height:440px}#classes{max-height:380px}
+footer{margin-top:18px}.split{display:grid;grid-template-columns:1.12fr 1fr;gap:14px}#caseNote{max-width:880px}
+@media(max-width:850px){.cards,.split{grid-template-columns:repeat(2,1fr)}.split{display:block}main{padding-top:18px}section{padding:13px}td,th{padding:6px 8px}.card{padding:12px}.card strong{font-size:21px}}
+@media(max-width:440px){.card strong{font-size:18px}label{font-size:12px}.filters{gap:8px}}
+</style></head>
+<body>
+<main>
+<header><div><small>IFFS　/　G1　·　固定前缀消融</small><h1>备用二分提案改变了哪些选择？</h1></div>
+<nav><a href="README.md">研究解读</a>　<a href="tables.md">完整表</a>　<a href="folds.csv">逐折 CSV</a></nav></header>
+<p class="hint">固定 CMIM 的前 4 或 7 列，每次只增一列。主比较为原始 GB 与仅改生成的 G1，二者都不用联合条件复核。</p>
+<div class="filters">
+<label>数据集<select id="ds"></select></label><label>开发规模<select id="scale"></select></label>
+<label>总字段数<select id="budget"></select></label><label>查看方法<select id="method"></select></label>
+<button class="jump" id="edge1">Edge 1%</button><button class="jump" id="edge3">Edge 3%</button>
+</div>
+<div class="cards" id="cards"></div>
+<section><div class="flex"><h2>01　同折预测收益</h2><label><input type="checkbox" id="more">显示全部 21 项</label></div>
+<p class="hint">点击方法名切换下方明细。各差值均以 Macro-F1 百分点表示，胜/平/负按种子均值相对原 GB 统计。</p>
+<div class="scroll" id="methodBox"></div>
+<p class="hint" id="groupNote"></p>
+<details><summary>方法与计数说明</summary>
+<p class="hint">prefix 为不加列。GB、KM、Tree 使用原球数作为目标。G1 尝试备用起点，KM1、Tree1 使用新球数作为目标。guard 筛查近复制并降权，review 在原首选触发时转交 joint 复核，只有 review 使用这项回退。实际占用数见 <a href="partitions.csv">分区记录</a>。</p>
+<p class="hint">HTTP 统计新增字段补齐请求方法与版本的折数。TCP 为 tcp.checksum，ICMP/UDP 为 icmp.checksum 或 udp.stream。互误率的分母为两类 DDoS 样本总数。近复制为外层单列预测探针，属于事后诊断。少数类为每个全开发区样本数最少的三种攻击。</p></details>
+</section>
+<section><div class="flex"><h2>02　逐折检查选了哪一列</h2><label>种子与折<select id="case"></select></label></div>
+<p id="foldTitle" class="hint"></p><div class="scroll" id="foldBox"></div></section>
+<section><div class="flex"><h2>03　这一折的候选排名</h2><label>排序依据<select id="sort"></select></label></div>
+<p id="prefix" class="hint"></p><p id="explain"></p><p id="caseNote" class="hint"></p>
+<div class="scroll" id="candidates"></div><p class="hint">增益单位为 bit。前五组均为开发区分数，排名不分并列先后。浅黄色表示列在该规则下并列第一。最后两列用开发区学到的原树和新树路由外层数据后重新计数，仅作事后诊断。</p></section>
+<div class="split"><section><h2>04　该折的分裂去向</h2><div id="stops" class="scroll"></div><p class="hint">只计原树首次二均值提案不合法的叶。每个原叶只归属一次，接受后可以继续递归。熵差描述相对完整离散条件丢失的经验标签差异。</p></section>
+<section><h2>05　该规模的类别收益</h2><p class="hint" id="classTitle"></p><div id="classes" class="scroll"></div><p class="hint">类别贡献为该类 F1 百分点变化除以类别数。全部贡献之和等于 Macro-F1 的百分点变化。</p></section></div>
+<footer>固定前缀选择属于探索性验证。原始划分在 P1 和 P2 已使用，跨折样本有重叠。<a href="candidates.csv">候选原始量</a>　<a href="events.csv">逐节点提案</a>　<a href="cross_summary.csv">内部核验</a>　<a href="terminal_summary.csv">新树终止原因</a></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const esc=s=>String(s??'—').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const opts=(items,sel)=>items.map(([v,n])=>'<option value="'+esc(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+esc(n)+'</option>').join('');
+const fit=t=>t.ds===val('ds')&&t.p===+val('scale')&&t.k===+val('budget');
+const id=t=>t.seed+'_'+t.fold;
+const exact=t=>fit(t)&&id(t)===val('case');
+const num=(n,d=2)=>n==null?'—':Number(n).toFixed(d).replace('-','−');
+const pct=v=>v==null?'—':num(v)+'%';
+const color=x=>x>1e-10?'pos':x< -1e-10?'neg':'';
+const delta=x=>x==null?'—':'<span class="'+color(x)+'">'+(x>=.005?'+':'')+num(Math.abs(x)<.005?0:x)+'</span>';
+const w=t=>[t.vs_gb_wins,t.seeds-t.vs_gb_wins-t.vs_gb_losses,t.vs_gb_losses].join('/');
+const button=(key,n,attr)=>'<button data-'+attr+'="'+esc(key)+'">'+esc(n)+'</button>';
+const makeTable=(box,headers,rows)=>{
+ const table='<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([style,cells])=>'<tr class="'+style+'">'+cells.map(x=>Array.isArray(x)?'<td class="'+x[1]+'">'+x[0]+'</td>':'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ el(box).innerHTML=table;
+};
+const card=(name,value,sub)=>'<div class="card"><span>'+esc(name)+'</span><strong>'+value+'</strong><span>'+esc(sub)+'</span></div>';
+const which=()=>data.summary.filter(fit).find(t=>t.method===val('method'));
+const current=()=>data.rank.filter(fit).sort((a,b)=>a.seed-b.seed||a.fold-b.fold);
+const where=t=>t.ds+' · '+t.p+'% · '+t.k+' 字段';
+function summary(){
+ const t=which(),active=t.method,edge=t.ds==='Edge',e=data.effect.find(fit);
+ const items=data.summary.filter(fit),base=items.find(x=>x.method==='GB'),next=items.find(x=>x.method==='G1');
+ el('cards').innerHTML=card('当前方法 · '+active,num(t.f1,4),'Macro-F1　种子标准差 '+num(t.f1_sd,4))+
+   card('相对原 GB · 百分点',delta(t.vs_gb),'种子胜 / 平 / 负　'+w(t))+
+   card('相对联合条件 · 百分点',delta(t.d),'与 joint 同选 '+t.match_joint_n+' / '+t.n+' 折')+
+   card('新增一列 · 百分点',delta(t.u),'与原 GB 同选 '+t.match_gb_n+' / '+t.n+' 折');
+ const core=['prefix','CMIM','joint','GB','G1','GB_guard','G1_guard','GB_review','G1_review','KM1','Tree1'];
+ const order=data.order.filter(a=>el('more').checked||core.includes(a)||a===active);
+ const head=['设置','Macro-F1','加列收益','相对 GB','胜/平/负','相对 joint',...(edge?['HTTP','TCP','ICMP/UDP','互误率']:['目的端口','进程统计']),'近复制','少数召回','误报率'];
+ makeTable('methodBox',head,order.map(name=>{
+  const a=items.find(x=>x.method===name),count=n=>name==='prefix'?'—':String(a[n+'_n']);
+  return [name===active?'active':name==='GB'||name==='G1'?'main':'',
+    [button(name,name,'method'),num(a.f1,4),delta(a.u),delta(a.vs_gb),w(a),delta(a.d),
+    ...(edge?[count('http'),count('tcp'),count('icmp_udp'),pct(a.pair)]:[count('port'),count('process')]),
+    count('near'),pct(a.rare),pct(a.far)]];
+ }));
+ el('groupNote').innerHTML='原树 → 新树，平均叶数 <b>'+num(e.old_leaves,1)+' → '+num(e.new_leaves,1)+'</b>。只改生成的差为 '+delta(next.vs_gb)+' 个百分点。两版都降权时，改生成的差为 '+delta(e.G1_guard_vs_guard)+' 个百分点。';
+ const rows=data.classes.filter(q=>fit(q)&&q.method===active).sort((a,b)=>Math.abs(b.contribution_vs_gb)-Math.abs(a.contribution_vs_gb));
+ el('classTitle').textContent=where(t)+'，'+active+' 相对 GB。按贡献绝对值排序。';
+ makeTable('classes',['类别','F1','F1 变化','宏平均贡献','召回变化'],rows.map(z=>['',[esc(z.label),num(z.f1,4),delta(z.f1_vs_gb),delta(z.contribution_vs_gb),delta(z.recall_vs_gb)]]));
+}
+function fold(){
+ const t=which(),values=data.folds.filter(x=>fit(x)&&x.method===t.method);
+ el('foldTitle').textContent=where(t)+'，共 '+values.length+' 折。点击左侧折号，查看对应的候选名次与分裂记录。';
+ const rows=current().map(a=>{
+   const v=values.find(b=>id(a)===id(b));
+   return [id(a)===val('case')?'active':'',[button(id(a),a.seed+' / '+a.fold,'case'),[esc(a.GB),'field'],[esc(a.G1),'field'],[esc(a.joint),'field'],[esc(v.field),'field'],num(v.f1,4),delta(v.u),delta(v.vs_gb),pct(v.rare),pct(v.far),...(t.ds==='Edge'?[pct(v.pair)]:[])]];
+ });
+ makeTable('foldBox',['种子 / 折','原 GB','新 G1','joint','所选方法 · '+t.method,'F1','加列收益','相对 GB','少数召回','误报率',...(t.ds==='Edge'?['互误率']:[])],rows);
+ candidates();
+}
+function candidates(){
+ const a=data.rank.find(exact),g=data.groups.find(exact);
+ el('prefix').textContent='已选 '+(a.k-1)+' 列　'+a.prefix.split('|').join(' · ');
+ el('explain').innerHTML='原 GB 选择 <b>'+esc(a.GB)+'</b>，G1 选择 <b>'+esc(a.G1)+'</b>。这一折只改生成的 Macro-F1 变化为 '+delta(a.G1_vs_gb)+' 个百分点。'+(a.ds==='Edge'?'两类 DDoS 互误率为 '+pct(a.GB_pair)+' → '+pct(a.G1_pair)+'。':'');
+ el('caseNote').textContent='旧树 '+a.old_leaves+' 叶，新树 '+a.new_leaves+' 叶。外层 '+pct(100*a.test_accepted_mass)+' 的样本进入被细分的原叶。外层经验条件熵差从 '+num(a.test_lost_old,3)+' 变为 '+num(a.test_lost_new,3)+' bit。';
+ const key=val('sort');
+ const rows=data.cand.filter(exact).sort((x,y)=>x[key+'_rank']-y[key+'_rank']||y[key]-x[key]);
+ const rank=(r,n)=>[r[n+'_rank']+'　'+num(r[n],4),r[n+'_rank']===1?'highlight':''];
+ makeTable('candidates',['候选字段','GB 排名与得分','G1 排名与得分','联合条件排名与得分','原树降权后','新树降权后','外层 GB','外层 G1'],
+  rows.map(z=>[z.field===a.G1?'main':'',[esc(z.field),...['GB','G1','joint','GB_guard','G1_guard'].map(m=>rank(z,m)),num(z.test_GB,4),num(z.test_G1,4)]]));
+ el('candidates').scrollTop=0;
+ makeTable('stops',['原叶的处理结果','叶数'],[
+  ['',['相同前缀块外样本不足',g.indivisible]],['',['没有合法单轴起点',g.no_axis]],['',['迭代后没有合法解',g.no_valid]],
+  ['',['合法但被 BIC 拒绝',g.rejected]],['active',['接受并继续细分',g.accepted]],['',['首次提案不合法合计',g.old_no_split]]]);
+}
+function render(){
+ const a=current(),sel=a.some(t=>id(t)===val('case'))?val('case'):id(a[0]);
+ el('case').innerHTML=opts(a.map(t=>[id(t),t.seed+' · 第 '+t.fold+' 折']),sel);
+ summary();fold();
+}
+el('ds').innerHTML=opts([['Edge','Edge'],['X','X']],'Edge');
+el('scale').innerHTML=opts([...new Set(data.summary.map(t=>t.p))].sort((a,b)=>a-b).map(x=>[x,x+'%']),3);
+el('budget').innerHTML=opts([[5,'5'],[8,'8']],8);
+el('method').innerHTML=opts(data.order.map(n=>[n,n]),'G1');
+el('sort').innerHTML=opts(['GB','G1','joint','GB_guard','G1_guard'].map(n=>[n,n]),'G1');
+for(const name of ['ds','scale','budget','method'])el(name).addEventListener('change',render);
+el('sort').addEventListener('change',candidates);el('more').addEventListener('change',summary);el('case').addEventListener('change',fold);
+el('methodBox').addEventListener('click',e=>{if(e.target.dataset.method){el('method').value=e.target.dataset.method;render()}});
+el('foldBox').addEventListener('click',e=>{if(e.target.dataset.case){el('case').value=e.target.dataset.case;fold()}});
+for(const p of [1,3])el('edge'+p).onclick=()=>{el('ds').value='Edge';el('scale').value=p;el('budget').value=8;el('method').value='G1';render()};
+render();
+</script></body></html>

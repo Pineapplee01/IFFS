@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2 交叉拟合 · 排名复现与选列收益</title>
+<style>
+:root{--ink:#132f40;--sub:#4b6271;--paper:#fff;--grid:#d5e0e5;--gb:#00766a;--j:#a34412;--blue:#205882}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.65 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;background:#f2f6f7}
+main{max-width:1260px;margin:auto;padding:29px 38px 70px}
+small,.note,footer{color:var(--sub);font-size:13px}h1{font-size:clamp(23px,3vw,33px);line-height:1.35;margin:7px 0 9px}
+h2{font-size:18px;line-height:1.4;margin:0 0 10px}h3{font-size:16px;margin:0 0 9px}
+p{margin:5px 0 8px}a{color:var(--blue);text-underline-offset:3px}header small{color:var(--gb);font-weight:700;letter-spacing:.1em}
+.filters,.row{display:flex;flex-wrap:wrap;gap:10px 21px;align-items:center}
+.filters{margin:20px 0 8px}.row{justify-content:space-between;margin-bottom:8px}
+label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+select{font:600 14px 'Microsoft YaHei',sans-serif;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid #b5c9d4;padding:8px 11px;border-radius:6px;max-width:100%}
+select:focus-visible{outline:3px solid #7bc5bb}section{background:var(--paper);border:1px solid var(--grid);border-radius:10px;padding:20px 23px;margin:15px 0}
+.scroll{width:100%;overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #e0e9ed}td:first-child,th:first-child{text-align:left}
+th{color:var(--sub);font-weight:600;background:#f3f7f8;font-size:13px}
+tr.GB{background:#ebf8f5;color:var(--gb);font-weight:600}tr.joint{background:#fff5ed;color:var(--j);font-weight:600}
+#headline{font-size:16px;line-height:1.65;border-left:4px solid var(--gb);padding:10px 15px;margin:16px 0;background:#e2f1ed}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;margin:16px 0 0}.grid>div{min-width:0}
+#bars{display:grid;gap:3px;margin:5px 0;font-size:12px}.bar{display:grid;grid-template-columns:minmax(120px,1.5fr) 2fr 62px;align-items:center;gap:10px}
+.bar strong{font-weight:500;overflow-wrap:anywhere}.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.track{background:linear-gradient(to right,#edf2f4 49.6%,#8ca2ad 49.6%,#8ca2ad 50.4%,#edf2f4 50.4%);position:relative;height:12px}.fill{position:absolute;height:12px;border-radius:2px}
+#prefix{color:var(--sub);font-size:13px;overflow-wrap:anywhere;padding:8px 0}
+footer{padding-top:12px}.badge{font-weight:600;color:var(--gb)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}main{padding:19px 12px 42px}section{padding:16px 12px}.filters{gap:8px}select{padding:7px}.row{gap:7px}}
+</style></head><body><main>
+<header><small>IFFS　/　P2　/　分组交叉拟合</small>
+<h1>候选排名能复现，新增字段就能改善预测吗？</h1>
+<p>选择器只看拟合半区。另一半核验排序和预测收益。每个条件由 5 个种子、3 折及每折 2 个交叉方向组成。</p></header>
+<div class="filters">
+<label>数据集<select id="ds"><option value="Edge">Edge-IIoTset</option><option value="X">X-IIoTID</option></select></label>
+<label>原开发区比例<select id="scale"><option value="1">1%</option><option value="3">3%</option><option value="100">100%</option></select></label>
+<label>字段预算<select id="budget"><option>5</option><option selected>8</option><option id="twelve">12</option></select></label>
+</div>
+<div id="sample" class="note"></div><div id="headline" aria-live="polite"></div>
+<section>
+<div class="row"><h2>排名复现</h2><label>比较<select id="cmp"><option value="fixed">拟合与核验 · 冻结分区</option><option value="independent">拟合与核验 · 重建分区</option><option value="partition">同一核验样本 · 冻结与重建</option></select></label></div>
+<div class="scroll"><table id="st"></table></div><p class="note" id="cmpNote"></p>
+<p class="note">MAE 为所有候选经验增益的平均绝对差。ρ 为 Spearman 秩相关，常量向量留空。± 为种子标准差。唯一一致只统计两侧第一名均唯一的方向。并列时按原列序取第一列。</p>
+</section>
+<section id="effect"><div class="row"><h2>选第八列的实际收益</h2><label>分类器输入<select id="mode"><option value="raw">常规 RF 输入</option><option value="binned">只将新增列换成分箱值</option></select></label></div>
+<div class="scroll"><table id="scores"></table></div><p id="pair" class="note"></p>
+<div class="grid"><div><h3>五个种子的配对结果</h3><div class="scroll"><table id="seeds"></table></div>
+<p class="note">U 为相对同一七字段前缀的 Macro-F1 增量，D 为 GB 减 joint，单位均为百分点。两个输入模式的字段名相同。下游 RF 只使用拟合半区的选择。</p>
+<h3>把一个已选字段放回粒球条件</h3><div class="scroll"><table id="restore"></table></div><p class="note">每个方向在拟合侧选出使 GB 入选列增益最低的单个前缀字段 s。固定同一 s，对两列在核验半区计算增益（bit）。</p>
+</div><div><h3>各类别对 D 的贡献（百分点）</h3><div id="bars"></div><p class="note">按绝对值排序。右侧表示 GB 较高，左侧表示 joint 较高。各类 F1 差除以总类别数，相加等于 D。</p></div></div>
+</section>
+<section><h2>分区与冗余</h2><div class="scroll"><table id="support"></table></div>
+<p class="note">组数为拟合侧中位数。ARI 比较同一核验半区上的冻结和重建分组。ΔH 是冻结分组比完整联合条件多出的标签熵。核验增益与联合增益均对拟合侧选中的同一列计算。“已决定”表示在本次核验样本中，前缀分箱组合已能确定新增列的分箱值。</p></section>
+<section><div class="row"><h2>逐方向复核</h2><label>外层折与拟合半区<select id="dir"></select></label></div>
+<div id="prefix"></div><div class="scroll"><table id="detail"></table></div>
+<p class="note">核验首选只用来判断能否复现，不进入内部 RF。更换方向会在另一半重新拟合前缀、编码与分区。</p></section>
+<footer><a href="README.md">实验解读</a>　<a href="tables.md">完整结果表</a>　<a href="candidates.csv">逐候选增益</a>　<a href="winners.csv">八字段获选列</a>　<a href="rf_seeds.csv">种子成绩</a></footer>
+</main><script>
+const data=/*P2DATA*/;
+
+const el=id=>document.getElementById(id);
+const order=['joint','GB','KM','Tree'],tags={prefix:'七字段前缀',GB:'GB',joint:'joint',KM:'K-means',Tree:'决策树'};
+const fmt=(n,d=2)=>n==null?'—':(Math.abs(n)<.5*10**(-d)?0:n).toFixed(d);
+const pp=(n,d=2)=>(n>=.5*10**(-d)?'+':'')+fmt(n,d),pct=n=>fmt(n*100)+'%';
+function table(name,head,rows){
+ const tb=el(name);tb.replaceChildren();
+ for(const [i,row] of [head,...rows].entries()){
+  const tr=document.createElement('tr');
+  if(i>0&&['joint','GB'].includes(row[0]))tr.className=row[0];
+  for(const item of row){const td=document.createElement(i>0?'td':'th');td.textContent=item;tr.appendChild(td)}
+  tb.appendChild(tr);
+ }
+}
+for(const s of [42,123,2024,3407,7777])for(const f of [1,2,3])for(const side of ['A','B']){
+ const o=document.createElement('option');o.value=[s,f,side].join('-');o.textContent='种子 '+s+' · 第 '+f+' 折 · '+(side==='A'?'A → B':'B → A');el('dir').appendChild(o)
+}
+function render(){
+ const ds=el('ds').value,p=+el('scale').value,cmp=el('cmp').value,mode=el('mode').value;
+ el('twelve').disabled=ds==='X';
+ if(ds==='X'&&el('budget').value==='12')el('budget').value='8';
+ const k=+el('budget').value;
+ const selected=t=>t.ds===ds&&t.p===p,caseMatch=t=>selected(t)&&t.k===k;
+ const by=(d,m)=>d.find(t=>t.method===m);
+ const n=data.sample.find(selected);
+ el('sample').textContent='每方向使用 '+n.fit_min.toLocaleString()+' 至 '+n.fit_max.toLocaleString()+' 条拟合记录。'+n.missing+'/30 个拟合半区有缺类。原外层测试记录未进入 P2。';
+ const sr=data.st.filter(t=>caseMatch(t)&&t.comparison===cmp),base=data.st.filter(t=>caseMatch(t)&&t.comparison==='fixed');
+ table('st',['方法','MAE（bit）','ρ ± SD','ρ 有效','首选相同','唯一一致','并列 左/右','全零 左/右'],order.map(m=>{
+  const t=by(sr,m);
+  return [tags[m],fmt(t.mae,5),fmt(t.rho,3)+' ± '+fmt(t.rho_sd,3),t.rho_valid+'/30',t.first_n+'/30',t.unique?t.unique_correct+'/'+t.unique:'—',t.left_tied+'/'+t.right_tied,t.left_zero+'/'+t.right_zero]
+ }));
+ el('cmpNote').textContent={fixed:'仅更换计数用的样本。前缀、候选、分箱和分区规则均冻结。',independent:'核验侧用自己的样本重建分区。前缀、候选和分箱保持不变。',partition:'两边使用相同的核验样本，只比较冻结与重建分区。joint 的条件规则不随重建变化。'}[cmp];
+ const part=data.groups.filter(caseMatch);
+ table('support',['方法','组数','ARI','ΔH（bit）','核验增益','联合增益','联合零分','已决定'],order.map(m=>{
+  const t=by(part,m);return [tags[m],t.groups,fmt(t.ari,3),fmt(t.frozen_lost,3),fmt(t.frozen_choice_gain,4),fmt(t.frozen_choice_joint,4),t.frozen_joint_zero_n+'/30',t.frozen_determined_n+'/30']
+ }));
+ const picks=data.choices.filter(t=>caseMatch(t)&&[t.seed,t.fold,t.side].join('-')===el('dir').value);
+ el('prefix').textContent='已选前缀　'+picks[0].prefix.split('|').join(' · ');
+ table('detail',['方法','拟合首选','拟合得分','同列核验得分','同列联合得分','核验首选','核验首位并列数'],order.map(m=>{
+   const z=by(picks,m);return [tags[m],z.field,fmt(z.fit_choice_gain,5),fmt(z.frozen_choice_gain,5),fmt(z.frozen_choice_joint,5),z.frozen_top,z.frozen_top_count]
+ }));
+ let title='冻结分区后，GB 首选相同 '+by(base,'GB').first_n+'/30，joint 为 '+by(base,'joint').first_n+'/30。';
+ el('effect').hidden=k!==8;
+ if(k===8){
+  const scores=data.rf.filter(t=>selected(t)&&t.mode===mode);
+  const d=by(scores,'GB').d;
+  title+='当前 RF 输入下，GB 相对 joint 的 Macro-F1 差为 '+pp(d)+' 个百分点。';
+  table('scores',['方法','Macro-F1 ± SD','加列收益 U','相对 joint 的差'],['prefix',...order].map(m=>{
+   const z=by(scores,m);return [tags[m],fmt(z.macro_f1,4)+' ± '+fmt(z.macro_f1_sd,4),m==='prefix'?'—':pp(z.u),m==='prefix'?'—':pp(z.d)]
+  }));
+  const seeds=data.seed.filter(t=>selected(t)&&t.mode===mode&&t.method==='GB');
+  table('seeds',['种子','U joint','U GB','D','GB − KM'],seeds.map(t=>[t.seed,pp(t.u-t.d),pp(t.u),pp(t.d),pp(t.vs_km)]));
+  const a=data.ctrl.filter(selected);
+  table('restore',['获选列来源','G','G + s','完整前缀'],['GB','joint'].map(m=>[tags[m],fmt(by(a,m).frozen_gb,4),fmt(by(a,m).frozen_with,4),fmt(by(part,m).frozen_choice_joint,4)]));
+  const pair=data.pair.filter(t=>t.protocol==='P2'&&t.mode===mode&&t.p===p);
+  el('pair').textContent='同档 P1 外层 GB 减 joint 为 '+pp(data.p1.find(selected).p1_delta)+' 个百分点。两轮拟合量和评价集不同。'+(ds==='Edge'?'P2 两类 DDoS 互误率为前缀 '+pct(by(pair,'prefix').pair_error)+'、GB '+pct(by(pair,'GB').pair_error)+'、joint '+pct(by(pair,'joint').pair_error)+'。':'');
+  const classes=data.classes.filter(t=>selected(t)&&t.mode===mode).sort((a,b)=>Math.abs(b.contribution)-Math.abs(a.contribution));
+  const max=Math.max(.001,...classes.map(c=>Math.abs(c.contribution)));
+  el('bars').replaceChildren();
+  for(const c of classes){
+   const div=document.createElement('div');div.className='bar';div.innerHTML='<strong></strong><div class="track"><div class="fill"></div></div><em></em>';
+   div.querySelector('strong').textContent=c.label;
+   const fill=div.querySelector('.fill'),w=50*Math.abs(c.contribution)/max;
+   fill.style.cssText='width:'+w+'%;left:'+(c.contribution>=0?50:50-w)+'%;background:'+(c.contribution>=0?'var(--gb)':'var(--j)');
+   div.querySelector('em').textContent=pp(c.contribution,3);
+   div.title='该类 F1 差 '+pp(c.delta_pp)+' 个百分点';el('bars').appendChild(div)
+  }
+ }else{title+='本预算只核验排名和分区，没有另行训练内部 RF。'}
+ el('headline').textContent=title;
+}
+for(const e of document.querySelectorAll('select'))e.onchange=render;
+render();
+</script></body></html>

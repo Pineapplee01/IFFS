@@ -45,26 +45,34 @@ def allocate(y, g, fractions, rng, trials=96):
     return win[inverse]
 
 
-def make(ds):
+def canonical_tokens(s):
+    """Collapse integer-valued decimal literals, preserving protocol strings and hex flags."""
+    return s.str.replace(r'^([+-]?\d+)\.0+$',r'\1',regex=True)
+
+
+def cohort(ds, deduplicate=False, canonical=False):
     fname,n,C,digest=SOURCES[ds]
     src=ROOT/fname
     assert file_hash(src)==digest
     roles=policy(ds,pd.read_csv(src,nrows=0).columns)
     names=[k for k,v in roles.items() if v=='candidate' and k not in EXCLUDE]
     label='Attack_type' if ds=='Edge' else 'class1'
-    d=pd.read_csv(src,dtype=str,keep_default_na=False,usecols=names+[label])
+    d=pd.read_csv(src,dtype=str,keep_default_na=False,
+                  usecols=None if deduplicate else names+[label])
+    keep=np.flatnonzero(~d.duplicated()) if deduplicate else np.arange(n)
     target=d.pop(label).str.strip()
+    d=d[names]
     root=Path('runs/full3')/ds
     card=json.loads((root/'card.json').read_text())
     old,y=[np.load(root/(k+'.npy')) for k in ('g','y')]
     assert len(d)==n and len(names)==(61 if ds=='X' else 46)
     assert card['sha256']==digest and np.array_equal(pd.Categorical(target,categories=card['labels']).codes,y)
     raw=pd.factorize(pd.util.hash_pandas_object(d,index=False))[0]
-    path=OUT/ds
-    path.mkdir()
     for j,col in enumerate(names):
         s=d[col].str.strip()
         if col in CATS:
+            if canonical and ds=='Edge':
+                s=canonical_tokens(s)
             s=s.replace({'':None,'?':None,'-':None})
             codes,vocab=pd.factorize(s,sort=True)
             x=codes.astype(float)
@@ -78,9 +86,17 @@ def make(ds):
         d[col]=x
     h=pd.factorize(pd.util.hash_pandas_object(d,index=False))[0]
     g=union(union(old,raw),h)
-    for key,arr in [('data',d.to_numpy(float).T.copy()),('y',y),('groups',g)]:
+    return names,card['labels'],d.to_numpy(float).T.copy(),y,g,old,raw,h,keep
+
+
+def make(ds):
+    _,n,C,digest=SOURCES[ds]
+    names,labels,data,y,g,old,raw,h,_=cohort(ds)
+    path=OUT/ds
+    path.mkdir()
+    for key,arr in [('data',data),('y',y),('groups',g)]:
         np.save(path/key,arr)
-    meta=dict(names=names,labels=card['labels'],sha256=digest,n=n,groups=len(np.unique(g)),
+    meta=dict(names=names,labels=labels,sha256=digest,n=n,groups=len(np.unique(g)),
               min_class_groups=int(pd.Series(g).groupby(y).nunique().min()),splits={})
     for seed in SEEDS:
         rng=np.random.default_rng(seed)

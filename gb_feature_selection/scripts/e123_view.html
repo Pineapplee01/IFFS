@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>粒球生成 · 双数据集特征空间</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f6;margin:0;color:#14324a;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1160px;margin:auto;padding:30px 28px}h1{font-size:31px;line-height:1.25;margin:10px 0}p{margin:8px 0 18px;color:#47647a}small{color:#087569;font-weight:bold;letter-spacing:.12em}section,.bar{display:flex;gap:16px}.bar{flex-wrap:wrap;align-items:center;background:#173b53;color:white;padding:14px 18px;border-radius:10px;margin:21px 0 16px}select,button{border:0;padding:8px 12px;border-radius:5px;background:white;color:#16344d;font:inherit;cursor:pointer}input{accent-color:#56cebb;flex:1;min-width:90px}article{flex:1;min-width:0;background:white;border-radius:10px;padding:16px 20px;border:1px solid #d6e3e8}h2{margin:0;font-size:21px}svg{width:100%;display:block}polygon{cursor:pointer;stroke:#476a80;stroke-width:1.1}polygon:hover,polygon:focus{fill:#f5a452;outline:none}circle{pointer-events:none}output{font-weight:bold;color:#007168}aside{background:#eaf5f3;border-radius:6px;padding:9px 12px;margin:8px 0;min-height:44px}footer{font-size:13px;color:#4f687a;padding:14px 0}a{color:#006b62}article p{font-size:13px;margin:4px 0}a:focus,button:focus{outline:3px solid #ef9b44}@media(max-width:780px){section{display:block}article{margin-bottom:12px}main{padding:14px}.bar{gap:8px}}
+</style>
+<main><small>IFFS　/　E1　　全量分组三折 · 种子 42 · 第一折</small><h1>从一个根节点到多个局部区域</h1>
+<p>选择第 3 个字段之前，用前两个已选字段建球。切换停止规则并拖动深度，观察相同数据怎样被逐层划分。</p>
+<div class="bar"><select id="mode" aria-label="停止规则"><option value="bic">BIC 信息准则</option><option value="gain">V5 纯度增益</option><option value="geometry">Geometry 几何划分</option></select>
+<button id="prev" aria-label="上一层">−</button><label for="depth" id="step"></label><input id="depth" type="range" min="0" max="10" value="3"><button id="next" aria-label="下一层">＋</button><button id="last">最终划分</button></div>
+<section id="plots"></section>
+<footer id="why"></footer>
+<footer>彩色多边形表示实际二均值路由区域。深色点按 1/150 网格汇总，点越大代表样本越多。网格中心可能跨越边界，区域数量以原始路由统计为准。不同颜色可重复。两个坐标均由训练折归一化，类别编码间距不代表语义距离。<br>高维建球过程另见 <a href="projection5.pdf">第五步投影</a> 和 <a href="projection8.pdf">第八步投影</a>。<a href="space2d.pdf">下载静态分区图</a></footer></main>
+<script>
+const data=__SPACE__, $=s=>document.getElementById(s),fmt=x=>x.toLocaleString('zh-CN'),colors=['#dcebef','#ffe1b5','#a7d8ce','#cec9ec','#fac1b4','#bed9f3','#ead1dc','#d7e7ae'];
+function clip(poly,e,f){
+ const out=[],dist=([x,y])=>2*(x*(f[0]-e[0])+y*(f[1]-e[1]))-f[0]**2-f[1]**2+e[0]**2+e[1]**2;
+ poly.forEach((a,i)=>{let b=poly[(i+1)%poly.length],u=dist(a),v=dist(b);if(u<=0)out.push(a);if((u<=0)!=(v<=0))out.push(a.map((x,j)=>x+(b[j]-x)*u/(u-v)))});
+ return out
+}
+function regions(tree,depth){
+ const cells=[],node=i=>tree.nodes[i],size=i=>typeof node(i)==='number'?tree.size[node(i)]:size(node(i)[2])+size(node(i)[3]);
+ function walk(i,poly,h,path){const n=node(i);if(typeof n==='number'||h===depth){cells.push({poly,n:size(i),id:i,path:path||'根',terminal:typeof n==='number'});return}
+ const [a,b,l,r]=n;walk(l,clip(poly,a,b),h+1,path+'左');walk(r,clip(poly,b,a),h+1,path+'右')}
+ walk(0,[[0,0],[1,0],[1,1],[0,1]],0,'');return cells
+}
+function draw(){
+ let depth=+$('depth').value,mode=$('mode').value;
+ $('step').textContent='深度 '+depth+' / 10';
+ $('why').textContent={gain:'V5 在较纯子球相对父球的纯度增幅不足 0.07 时停止。X 的根节点没有通过这一门槛。',bic:'BIC 要求分裂带来的类别熵下降足以抵偿新增参数的代价。',geometry:'Geometry 不使用类别标签，由样本数、最大深度和合法二分条件决定何时停止。'}[mode]+'　所有规则的最小叶样本量为 32。';
+ $('plots').innerHTML=data.map((r,t)=>{
+ let tree=r.trees[mode],cells=regions(tree,depth),svg='',X=x=>62+394*x,Y=y=>340-305*y;
+ if(cells.reduce((s,c)=>s+c.n,0)!==r.n)throw Error('样本量不守恒');
+ cells.forEach((c,i)=>{let note='路径 '+c.path+' · '+fmt(c.n)+' 条 · '+(100*c.n/r.n).toFixed(2)+'% · '+(c.terminal?'终止':'可继续分裂');svg+='<polygon tabindex="0" aria-label="'+note+'" data-i="'+t+'" points="'+c.poly.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'" fill="'+colors[i*3%8]+'"/>'});
+ r.points.forEach(([x,y,n])=>svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+(1.8+Math.log10(n)*1.08)+'" fill="#173b53" stroke="white" stroke-width=".55"/>');
+ for(let u of [0,.25,.5,.75,1])svg+='<text x="'+X(u)+'" y="363">'+u+'</text><text x="37" y="'+(Y(u)+4)+'">'+u+'</text>';
+ let stops=Object.entries(tree.stops).filter(([k,v])=>v).map(([k,v])=>({depth:'深度上限',gain:'增益不足',size:'样本不足',no_split:'二分不合法',bic:'BIC 未通过'}[k]||k)+' '+v).join('　');
+ return '<article><h2>'+(t?'Edge-IIoTset':'X-IIoTID')+'</h2><p>训练样本 '+fmt(r.n)+'　 <output>当前 '+cells.length+' 球 / 最终 '+tree.size.length+' 球</output></p><svg viewBox="0 0 488 405" text-anchor="middle" font-size="13" fill="#31516a">'+svg+'<text x="259" y="391">'+r.fields[0]+'</text><text transform="translate(12 189) rotate(-90)">'+r.fields[1]+'</text></svg><aside id="note'+t+'">指向或点选区域，查看路径和样本占比</aside><p>最终停止原因　'+stops+'</p></article>'
+ }).join('');
+ document.querySelectorAll('polygon').forEach(p=>{p.onfocus=p.onmouseenter=p.onclick=()=>$('note'+p.dataset.i).textContent=p.getAttribute('aria-label')})
+}
+$('prev').onclick=()=>{$('depth').stepDown();draw()};$('next').onclick=()=>{$('depth').stepUp();draw()};$('last').onclick=()=>{$('depth').value=10;draw()};$('mode').onchange=$('depth').oninput=draw;draw()
+</script></html>

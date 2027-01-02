@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P1-BIC · 五种子对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#142e35;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:40px 24px}header{padding-bottom:22px;border-bottom:2px solid #143740}
+small,.muted{color:#526b70}header small{font-weight:700;letter-spacing:.17em}h1{font-size:32px;line-height:1.3;margin:12px 0}h2{font-size:20px;margin:0 0 12px}p{margin:10px 0}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:14px}select,button{background:white;border:1px solid #bfd0cf;border-radius:6px;font:inherit;color:inherit;padding:6px 12px;cursor:pointer}button.on{background:#123d43;color:white}
+section{background:white;border:1px solid #d7e1df;border-radius:12px;margin:18px 0;padding:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid section{margin:0;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:8px 9px;border-bottom:1px solid #e7eeeb}th{color:#526b70;font-size:13px}td:first-child,th:first-child{text-align:left}
+tr.sel{background:#e5f4ed}tr.pick{cursor:pointer}tr.pick:hover{background:#edf4f3}.scroll{overflow:auto}.positive{color:#00774e}.negative{color:#aa4327}
+strong{color:#095c57}.bar{display:grid;grid-template-columns:52px 1fr 65px;align-items:center;gap:8px;margin:12px 0}
+.track{position:relative;background:#eef2f1;border-radius:4px;padding:3px 0}.track i{display:block;height:8px;border-radius:2px;margin:3px 0}.base{background:#8198aa}.next{background:#05847a}.legend{display:inline-block;width:12px;height:10px;margin:0 5px 0 10px}code{overflow-wrap:anywhere}#details{min-height:110px}.note{font-size:13px;color:#526b70}.em{font-size:26px;line-height:1.4;font-weight:600}#balls{max-height:385px}#balls th{position:sticky;top:0;background:#f5f8f6}#balls td:nth-child(4){background:linear-gradient(to right,#d5efe8 var(--r),transparent var(--r))}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:18px 10px}section{padding:13px}h1{font-size:25px}}
+</style>
+<main>
+<header><small>IFFS　/　粒球特征选择　·　五种子分组留出</small><h1>换一个粒球划分，第五个字段会变吗？</h1>
+<p>前四列由 CMIM 固定。选择数据集与任务，点击表格行可切换方法和种子。</p>
+<div class="row"><select id="ds" aria-label="数据集"><option value="Edge">Edge-IIoTset ML</option><option value="X">X-IIoTID</option></select><select id="task" aria-label="任务"><option value="multiclass">多分类</option><option value="binary">二分类</option></select><div class="muted">主预算 5　·　随机森林 64 棵树　·　Macro-F1 单位为 %</div></div></header>
+<section><h2>分步消融</h2><div id="models" class="scroll"></div><p class="note">ARI 衡量共同测试样本的粒球划分一致性。ρ 是这些样本所属粒球训练贡献的秩相关，常量序列不计。Jaccard 衡量五字段集合重合度。高相关可能来自单个非零贡献球。</p></section>
+<div class="grid"><section><h2 id="title"></h2><small><span class="legend base"></span>原 P1-BIC <span class="legend next"></span>当前方法　·　差值单位为百分点</small><div id="bars"></div></section>
+<section><h2>每次选中了什么？</h2><div id="fields" class="scroll"></div><div id="details"></div></section></div>
+<section><h2>按训练贡献排序的粒球</h2><div id="context"></div><div id="balls" class="scroll"></div><p class="note">每个球只在本次划分中有意义。训练份额由当前方法的评分归一化得到，测试份额用测试标签事后计算球内经验互信息，仅用于核验。有效组数用组频数平方和的倒数计算，按球内频率归一化。无可用值时显示 —。</p></section>
+<p class="note">测试集未用于拟合分箱、生成粒球或选择候选。不同种子之间有重叠样本。局部信息和特征交换描述模型行为，不能据此作因果推断。</p>
+</main>
+<script>
+const D=__CONTENT__,el=id=>document.getElementById(id),fmt=(x,n=3)=>x==null?'—':x.toFixed(n),names={P1:'原 P1-BIC',Generate:'候选切分',Stop:'切分＋末端合并',ScoreOnly:'仅贡献校正',Reliable:'切分＋合并＋校正'};
+let method='Stop',seed=3407;
+const table=(head,body)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+const delta=x=>'<span class="'+(x<0?'negative':'positive')+'">'+(x>0?'+':'')+fmt(x,2)+'</span>';
+function draw(){
+ const ds=el('ds').value,task=el('task').value,ok=r=>r.dataset===ds&&r.task===task,rows=D.trials.filter(ok),all=D.summary.filter(ok),cur=rows.filter(r=>r.method===method).sort((a,b)=>a.seed-b.seed),r=cur.find(a=>a.seed===seed);
+ el('models').innerHTML=table(['方法','Macro-F1 ± SD','较原版','平均球数','ARI','ρ','Jaccard'],Object.keys(names).map(m=>{const a=all.find(t=>t.method===m);return '<tr class="pick '+(method===m?'sel':'')+'" onclick="method=\''+m+'\';draw()"><td>'+names[m]+'</td><td>'+fmt(a.f1,2)+' ± '+fmt(a.std,2)+'</td><td>'+delta(a.delta)+'</td><td>'+fmt(a.balls,1)+'</td><td>'+fmt(a.ari)+'</td><td>'+fmt(a.rho)+'</td><td>'+fmt(a.jaccard)+'</td></tr>'}).join(''));
+ el('title').textContent=names[method]+' · 测试分数';
+ el('bars').innerHTML=cur.map(a=>'<div class="bar"><b>'+a.seed+'</b><div class="track"><i class="base" title="'+fmt(a.p1)+'" style="width:'+a.p1+'%"></i><i class="next" title="'+fmt(a.f1)+'" style="width:'+a.f1+'%"></i></div>'+delta(a.delta)+'</div>').join('');
+ el('fields').innerHTML=table(['种子','第五个字段','球数','Macro-F1'],cur.map(a=>'<tr class="pick '+(a.seed===seed?'sel':'')+'" onclick="seed='+a.seed+';draw()"><td>'+a.seed+'</td><td>'+a.field+'</td><td>'+a.balls+'</td><td>'+fmt(a.f1,2)+'</td></tr>').join(''));
+ let details='<p><strong>种子 '+seed+'</strong>　';
+ if(r.high!=null) details+='每组交换 '+r.matched+' 行，重复五次。Macro-F1 平均下降（百分点）</p><div class="row">高贡献 '+fmt(r.high)+'　低贡献 '+fmt(r.low)+'　随机 '+fmt(r.random)+'</div>';
+ else {details+='没有足够的异值样本进行等量高低对照。</p>';const t=D.probes.find(x=>x.seed===seed&&x.method===method);if(ds==='Edge'&&task==='multiclass'&&t)details+='另做最高贡献球内 2,000 行交换，平均下降 '+fmt(t.mean)+' 个百分点。'}
+ el('details').innerHTML=details;
+ const balls=D.balls[[ds,task,method,seed].join('_')].slice().sort((a,b)=>b[3]-a[3]),train=balls.reduce((s,b)=>s+b[3],0),test=balls.reduce((s,b)=>s+b[4],0);
+ el('context').innerHTML='<p>'+names[method]+'　/　'+seed+'　/　<code>'+r.field+'</code>　·　非零贡献球 '+balls.filter(b=>b[3]>1e-10).length+' / '+balls.length+'　·　贡献分布总变差 '+fmt(r.tv)+'</p>';
+ el('balls').innerHTML=table(['球编号','训练行数','测试行数','训练份额 %','测试份额 %','有效组数'],balls.map(b=>'<tr><td>'+b[0]+'</td><td>'+b[1]+'</td><td>'+b[2]+'</td><td style="--r:'+100*b[3]/(train||1)+'%">'+(train?fmt(100*b[3]/train):'—')+'</td><td>'+(test?fmt(100*b[4]/test):'—')+'</td><td>'+fmt(b[5],1)+'</td></tr>').join(''));
+ el('balls').scrollTop=0;
+}
+el('ds').onchange=el('task').onchange=draw;draw();
+</script></html>
